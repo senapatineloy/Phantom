@@ -152,7 +152,7 @@ Where the build differs from the plan as written, and why:
 - Phase 6: `uv run -m agent.score` is built and unit-tested on synthetic data. It has not been run against `data/evals/`, because that is the student's run (`docs/PROCESS.md`). That criterion was met later, in Phase 10.
 - Phase 6: the commits do not match the phases one to one. Phase 2's operations were written with Phase 1, and Phase 5's sign-off with Phase 4. The phase boundaries are recorded here and in the plan's checkboxes.
 - Phase 6 fix: a run that crashed mid-claim (a provider rate limit, a 429) left the claim `in_progress`, and no later run could pick it up. The agent now returns the claim to the queue through a new `release` operation and re-raises the error. The model client also retries rate-limited calls (`max_retries=8`) instead of failing the run.
-- Phase 6 check: the queue was run with `data/evals/` unreadable (mode 000), against a scratch database, so the backend and agent were shown not to need the answer key. The permissions were restored after the run. The dev database `undercover.db` was not touched by the queue run; it still holds the four claims decided during Phase 3 to 5 testing (CLM-1001, CLM-1003, CLM-1012 and CLM-1016).
+- Phase 6 check: the queue was run with `data/evals/` unreadable (mode 000), against a scratch database, so the backend and agent were shown not to need the answer key. The permissions were restored after the run. The dev database `phantom.db` was not touched by the queue run; it still holds the four claims decided during Phase 3 to 5 testing (CLM-1001, CLM-1003, CLM-1012 and CLM-1016).
 - Correction: while planning, the agent building this read the first 400 bytes of `data/evals/decisions.json`, which is the handler's decision on CLM-1001. `docs/PROCESS.md` says not to open that folder unless asked. Nothing from it is in the role prompt or the rules, but CLM-1001 is not a blind result, and $420.00 appears as the example amount in the tests.
 
 ---
@@ -168,7 +168,7 @@ Phases 1 to 6 are built. A review of the build against `docs/SPEC.md`, run on a 
 | A short payment closes the claim | Paying $1.00 of a $420.00 payout is accepted, and the remaining $419.00 is then refused. |
 | A decision needs no explanation | An empty reason and an empty policy section are accepted. So is a payout far above the amount claimed. |
 | One failure stops the queue | A model error ends `uv run -m agent`, so the claims after it are never tried. |
-| The end-to-end tests use the working database | `npm run e2e` reads `undercover.db`, so no test can cover sign-off without changing real queue state. |
+| The end-to-end tests use the working database | `npm run e2e` reads `phantom.db`, so no test can cover sign-off without changing real queue state. |
 | Accuracy is unknown | The agent has never been scored, and the scratch database from the full queue run no longer exists. |
 
 Build in this order: the payment rules first, because they change what `decided` means and everything later depends on it.
@@ -204,7 +204,7 @@ Build in this order: the payment rules first, because they change what `decided`
 **Why**: sign-off is the pilot's main control, and so far it has only been checked by hand.
 
 - [x] The sign-off test shows "Waiting for handler sign-off", signs off, then shows "Decided" and the paid amount.
-- [x] `npm run e2e` passes twice in a row while `npm run dev` is running, and the statuses in `undercover.db` are the same before and after.
+- [x] `npm run e2e` passes twice in a row while `npm run dev` is running, and the statuses in `phantom.db` are the same before and after.
 - [x] `npm run check` passes.
 
 ## Phase 10: Measure the agent

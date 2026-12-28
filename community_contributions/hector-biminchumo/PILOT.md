@@ -1,4 +1,4 @@
-# UnderCover claims pilot: Hector Biminchumo
+# Phantom claims pilot: Hector Biminchumo
 
 - **My build:** https://github.com/hectorbiminchumo/undercover/tree/week1day3-hector
 - **The plan it followed:** [PLAN.md](./PLAN.md)

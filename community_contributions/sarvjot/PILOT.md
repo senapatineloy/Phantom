@@ -1,6 +1,6 @@
-# The UnderCover pilot (by Sarvjot)
+# The Phantom pilot (by Sarvjot)
 
-Below is my version of the Undercover Pilot. I decided to let the user start the agent inside the app, while showing its work, and making few visual enhancements, while keeping the core of the app similar.
+Below is my version of the Phantom Pilot. I decided to let the user start the agent inside the app, while showing its work, and making few visual enhancements, while keeping the core of the app similar.
 
 My build can be checked at: https://github.com/sarvjot23/undercover/tree/week1day3-sarvjot
 
@@ -13,7 +13,7 @@ My build can be checked at: https://github.com/sarvjot23/undercover/tree/week1da
   - option to check the exact steps which agent is performing
   - agent's final decision
   - the instructions
-- the UnderCover agent (LangChain agent with access to 4 tools)
+- the Phantom agent (LangChain agent with access to 4 tools)
 - the backend (with FastAPI and SQLite)
 - the checks with tests
 

@@ -1,4 +1,4 @@
-# UnderCover pilot: Rodney Reed
+# Phantom pilot: Rodney Reed
 
 My build of the claims pilot from `docs/SPEC.md`, made with Claude Code.
 
@@ -9,7 +9,7 @@ My build of the claims pilot from `docs/SPEC.md`, made with Claude Code.
 
 1. Records and the read API: FastAPI on SQLite, seeded from `data/`
 2. Decisions, payments and the sign-off rule, enforced in the backend
-3. The UnderCover Agent, with six tools on the API and its steps posted as it works
+3. The Phantom Agent, with six tools on the API and its steps posted as it works
 4. The dashboard's look and the queue, in light and dark modes
 5. The claim page with the agent's steps live, a sign-off panel, and the read-only instructions
 6. A run of the whole queue on the real model, and the handover

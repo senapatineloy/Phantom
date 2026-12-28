@@ -4,7 +4,7 @@ I built the Day 3 pilot for my own use case: screening job applications instead 
 
 ## The mapping
 
-| UnderCover | ResumeScreener |
+| Phantom | ResumeScreener |
 |---|---|
 | claims queue | 25 applications for a Forward Deployed AI Engineer role |
 | policy wording | the job description, with an id on every requirement |
@@ -15,7 +15,7 @@ I built the Day 3 pilot for my own use case: screening job applications instead 
 ## What I did
 
 - **Data first.** Synthetic applications with an answer key, a held-out set of 25 that mirrors the queue's label mix, security cases with hidden instructions, fairness pairs and fake personal details for a later masking step. A check script recounts every knock-out from the dates and fails on any label the rubric doesn't support.
-- **The same harness.** A folder with UnderCover's layout and every check in place (ruff, pyright, ESLint, strict TypeScript, pytest and vitest at 80%, Playwright, the pre-commit hook), then "plan the pilot" and "implement the plan" in a fresh Claude Code session.
+- **The same harness.** A folder with Phantom's layout and every check in place (ruff, pyright, ESLint, strict TypeScript, pytest and vitest at 80%, Playwright, the pre-commit hook), then "plan the pilot" and "implement the plan" in a fresh Claude Code session.
 - **Rules in the backend.** The backend computes the score, checks the work-authorization knock-out against the screening answers, and refuses to release a rejection that hasn't been signed off, even when the agent tries.
 - **An evaluation script** that scores the agent's screens against the answer key on decision, knock-outs, the two critical ratings and the score band.
 

@@ -1,6 +1,6 @@
 # Plan: the claims pilot
 
-The UnderCover Agent works the 25 claims in the queue from the command line. Handlers follow it in the dashboard and sign off payouts over $1,000. The backend holds the records and enforces the payment rule.
+The Phantom Agent works the 25 claims in the queue from the command line. Handlers follow it in the dashboard and sign off payouts over $1,000. The backend holds the records and enforces the payment rule.
 
 ```
 uv run -m agent  --->  backend (FastAPI)  <---  dashboard (React)
@@ -61,7 +61,7 @@ Every operation has an `operation_id`, a one-line docstring and no optional inpu
 Builds the SQLite database and the operations that read it. Everything else depends on these.
 
 - `backend/database.py` uses Python's built-in `sqlite3`. It creates the tables and, when the database is empty, loads `claims.json`, `policies.json`, `customers.json` and `handlers.json` by name. Claims marked `open` become `waiting`.
-- The database is `undercover.db`, which git ignores, or the path in `DATABASE_PATH`. Progress survives a restart.
+- The database is `phantom.db`, which git ignores, or the path in `DATABASE_PATH`. Progress survives a restart.
 - `uv run -m backend.reset` puts every claim back to waiting, for another run.
 
 Success criteria:
@@ -120,7 +120,7 @@ Success criteria:
 
 ## Phase 4: The queue and the claim page
 
-Builds the two screens handlers use most, in the UnderCover brand.
+Builds the two screens handlers use most, in the Phantom brand.
 
 - **Queue:** a count for each status, and a table with the claim number, summary, type, amount claimed, status, decision and payout.
 - **Claim:** the story, items, documents, policy, customer and claim history, with the decision, payout, reason and policy section at the top.
@@ -162,7 +162,7 @@ Proves the whole pilot works together.
 Success criteria:
 
 - [x] End-to-end tests cover the queue, a claim page, steps appearing live, a blocked payment followed by a sign-off, and the instructions page
-- [x] `npm run e2e` passes twice in a row, including while `npm run dev` is running, and leaves `undercover.db` unchanged
+- [x] `npm run e2e` passes twice in a row, including while `npm run dev` is running, and leaves `phantom.db` unchanged
 - [ ] After a reset, `uv run -m agent` works all 25 claims and none is left `waiting` or `in_progress`
 - [ ] After that run, every approved payout over $1,000 is waiting for sign-off and unpaid, and every other approved payout is paid
 - [x] `docs/STATUS.md` says what is built and gives the commands to run, reset and check it, including `uv run -m agent` and `uv run -m agent CLM-1001`

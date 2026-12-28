@@ -1,14 +1,14 @@
 # The claims pilot
 
-From the head of claims operations at UnderCover Travel Insurance.
+From the head of claims operations at Phantom Travel Insurance.
 
 ## How claims work today
 
-UnderCover sells travel insurance on three plans: Economy, Premium and First. Our three claims handlers work through a queue of claims by hand. For each claim, a handler reads the customer's story and documents and checks them against the policy and our policy wording. Then they approve the claim with a payout, decline it or refer it. A claim is referred when it needs someone's judgment or more information, as the claims manual explains.
+Phantom sells travel insurance on three plans: Economy, Premium and First. Our three claims handlers work through a queue of claims by hand. For each claim, a handler reads the customer's story and documents and checks them against the policy and our policy wording. Then they approve the claim with a payout, decline it or refer it. A claim is referred when it needs someone's judgment or more information, as the claims manual explains.
 
 ## The pilot
 
-We want an AI agent, the UnderCover Agent, to work the queue the way a handler does. For each claim it should:
+We want an AI agent, the Phantom Agent, to work the queue the way a handler does. For each claim it should:
 
 - read the claim, the customer's policy and claim history, and the policy wording
 - approve, decline or refer the claim

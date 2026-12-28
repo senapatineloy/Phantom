@@ -1,8 +1,8 @@
-"""The UnderCover backend."""
+"""The Phantom backend."""
 
 from fastapi import FastAPI
 
-app = FastAPI(title="UnderCover")
+app = FastAPI(title="Phantom")
 
 
 @app.get("/api/health", operation_id="health")

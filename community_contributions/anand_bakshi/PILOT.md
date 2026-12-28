@@ -1,4 +1,4 @@
-# Anand Bakshi: the UnderCover pilot
+# Anand Bakshi: the Phantom pilot
 
 My build of the Week 1 Day 3 pilot is on the `week1day3-AB` branch of my fork:
 https://github.com/anandbakshi76/undercover/tree/week1day3-AB
@@ -9,8 +9,8 @@ I planned the pilot from `docs/SPEC.md` with my coding agent (the plan is in `PL
 
 1. Records and the read API: FastAPI and SQLite, seeded from `data/`, leaving out the eval answer key
 2. Decisions, payments and sign-off: claim states, with payouts over $1,000 held for a handler's sign-off
-3. The UnderCover Agent: `create_agent` on OpenRouter, with tools that call the backend and post each step
-4. Dashboard shell, queue and instructions: React, Vite and TypeScript in the UnderCover brand
+3. The Phantom Agent: `create_agent` on OpenRouter, with tools that call the backend and post each step
+4. Dashboard shell, queue and instructions: React, Vite and TypeScript in the Phantom brand
 5. The claim page: the policy, the decision and its reason, the payment, the agent's steps as it works, and sign-off
 6. End-to-end Playwright tests, live checks and the handover in `docs/STATUS.md`
 

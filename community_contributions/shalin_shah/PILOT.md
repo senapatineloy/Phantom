@@ -1,4 +1,4 @@
-# UnderCover pilot - Shalin Shah
+# Phantom pilot - Shalin Shah
 
 My Week 1 Day 3 build of the pilot, built with Claude Code on Claude Opus 5.5 from the documents in `docs/`, following the plan in [PLAN.md](PLAN.md): six phases, every success criterion checked and ticked.
 
@@ -22,7 +22,7 @@ With `openai/gpt-6-luna` on the 25 claims: 15 approved, 6 declined, 4 referred. 
 
 ## My dashboard redesign
 
-I went past the brief and redesigned the dashboard, keeping UnderCover's brand palette and fonts but giving it depth, data and motion.
+I went past the brief and redesigned the dashboard, keeping Phantom's brand palette and fonts but giving it depth, data and motion.
 
 ![The claims queue](dashboard-queue.png)
 

@@ -1,6 +1,6 @@
-# Undercover - Aditya Sawant
+# Phantom - Aditya Sawant
 
-I used Claude Opus 5.5 with extra high efforts to build the undercover agent. 
+I used Claude Opus 5.5 with extra high efforts to build the phantom agent. 
 
 ## My changes
 - Edited the BRAND.md and added my own color palettes.

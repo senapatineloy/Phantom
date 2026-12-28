@@ -35,7 +35,7 @@ uv run --env-file ../../../.env python durable_dispatcher.py cleanup         # d
 
 The keys are read from `.env` at the root of the repo, which git ignores. Nothing here prints or saves a key: the files the runs write to `results/` hold only synthetic data, thread ids, trace ids and measurements.
 
-The checkpoints go in their own schema, `w2d4_feyisa_durable`, never in the product's `undercover` schema. The demo opens one connection for each process, so at most two at a time against the free plan's 15.
+The checkpoints go in their own schema, `w2d4_feyisa_durable`, never in the product's `phantom` schema. The demo opens one connection for each process, so at most two at a time against the free plan's 15.
 
 ## 1. Commercial assignment: loan decisioning
 

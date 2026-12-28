@@ -1,6 +1,6 @@
-# UnderCover dev container
+# Phantom dev container
 
-This folder holds a dev container for the UnderCover repo. The container gives you Python 3.12, uv, Node.js 26, and the VS Code Python and Jupyter extensions. The first build runs `uv sync` and `npm install`. The course packages and the dashboard packages are then ready when the container starts.
+This folder holds a dev container for the Phantom repo. The container gives you Python 3.12, uv, Node.js 26, and the VS Code Python and Jupyter extensions. The first build runs `uv sync` and `npm install`. The course packages and the dashboard packages are then ready when the container starts.
 
 ## Before you start
 
@@ -21,7 +21,7 @@ This folder holds a dev container for the UnderCover repo. The container gives y
    The setup notebook `setup/setup.ipynb` shows how to make the account and the key.
 4. Open a lab notebook in `labs/`. Choose the `.venv` kernel.
 
-The container serves the whole repo at `/workspaces/undercover`. The `.env` file is not in git, so it stays when you change branches.
+The container serves the whole repo at `/workspaces/phantom`. The `.env` file is not in git, so it stays when you change branches.
 
 ## What the build runs
 

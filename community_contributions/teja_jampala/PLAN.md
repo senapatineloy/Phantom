@@ -1,6 +1,6 @@
 # Plan: the claims pilot
 
-This plan builds the pilot in `docs/SPEC.md`: a backend that holds UnderCover's claims, the UnderCover Agent that decides them through the backend's API, and a dashboard where the handlers watch the queue, read each decision, follow the agent step by step, read its instructions and sign off large payouts.
+This plan builds the pilot in `docs/SPEC.md`: a backend that holds Phantom's claims, the Phantom Agent that decides them through the backend's API, and a dashboard where the handlers watch the queue, read each decision, follow the agent step by step, read its instructions and sign off large payouts.
 
 ## The shape of the build
 
@@ -8,7 +8,7 @@ This plan builds the pilot in `docs/SPEC.md`: a backend that holds UnderCover's 
 data/ (not evals/) --seed--> SQLite <--> FastAPI backend <--> dashboard (React)
                                               ^
                                               | HTTP only
-                                      UnderCover Agent (CLI)
+                                      Phantom Agent (CLI)
 ```
 
 - **The backend is the system of record and enforces the rules.** The $1,000 sign-off rule lives in the backend's pay operation, not in the agent's instructions, so the payment is blocked even if the agent tries to pay.
@@ -20,7 +20,7 @@ data/ (not evals/) --seed--> SQLite <--> FastAPI backend <--> dashboard (React)
 | Decision | Choice | Why |
 |---|---|---|
 | Database access | Python's built-in `sqlite3`, one connection per request | No new dependency, and the data is small. Nested records (stories, items, documents, trips) go in JSON columns, the way they arrive in `data/` |
-| Database file | `backend/undercover.db` by default, or the path in `UNDERCOVER_DB` | Tests and the end-to-end run each get a database of their own. `*.db` is already in `.gitignore` |
+| Database file | `backend/phantom.db` by default, or the path in `PHANTOM_DB` | Tests and the end-to-end run each get a database of their own. `*.db` is already in `.gitignore` |
 | Seeding | The backend seeds an empty database from `data/` on startup, and `uv run -m backend.seed` rebuilds it from scratch | You can reset the queue and run the agent again from a clean start |
 | Approval limit | Read from `data/company.json` (`payout_approval_limit`) | The business owns that figure, so it isn't hard-coded |
 | Instructions | `backend/instructions.md`, served read only by `GET /api/instructions` | The tech stack says the agent reaches its instructions only through the API, and the dashboard shows the same text |
@@ -86,7 +86,7 @@ Builds the SQLite database, seeded from `data/`, and the read operations for the
 
 **Why first:** everything else reads these records. Getting the data model and seeding right first means the agent and the dashboard build on something real.
 
-- `backend/db.py`: connects to the database at `UNDERCOVER_DB` or `backend/undercover.db`, creates the tables (claims, policies, customers, plans, add-ons, handlers, decisions, payments, steps) and seeds them from `claims.json`, `policies.json`, `customers.json`, `plans.json`, `handlers.json` and `company.json`. It reads nothing under `data/evals/`.
+- `backend/db.py`: connects to the database at `PHANTOM_DB` or `backend/phantom.db`, creates the tables (claims, policies, customers, plans, add-ons, handlers, decisions, payments, steps) and seeds them from `claims.json`, `policies.json`, `customers.json`, `plans.json`, `handlers.json` and `company.json`. It reads nothing under `data/evals/`.
 - `backend/seed.py`: `uv run -m backend.seed` deletes the database and seeds it again.
 - `backend/main.py`: the read routes in the API table, apart from `get_instructions` (Phase 3) and `list_steps` (Phase 2).
 - `backend/tests/`: a fixture that gives each test a fresh seeded database in a temporary folder.
@@ -130,7 +130,7 @@ Success criteria:
 - [x] `sign_off_claim` with HND-01 records the sign-off, records a payment of $1,250.00 and moves the claim to `decided`. Signing off an unknown handler returns 404, and signing off a claim that isn't awaiting sign-off returns 409
 - [x] `npm run check:python` passes
 
-## Phase 3: The UnderCover Agent
+## Phase 3: The Phantom Agent
 
 Builds the agent from the skeleton: tools that call the API, instructions from the backend, a recorded step for each thing it does, and the command line.
 
@@ -162,11 +162,11 @@ Builds the dashboard's look and its first two pages: the queue and the agent's i
 - `dashboard/index.html`: Instrument Sans, Instrument Serif and JetBrains Mono from Google Fonts.
 - `dashboard/src/styles.css`: the brand colors as CSS variables, light and dark mode via `prefers-color-scheme`, and rounded panels with no outline. Status colors: decided in Sea Green, in progress in Marigold, waiting for sign-off in Coral, waiting in Cerulean. Raspberry for alerts. Small text in Sea Green or Marigold is darkened on light backgrounds and lightened on dark ones.
 - `dashboard/src/api.ts`: types for the API's responses and a small typed `getJson` and `postJson`.
-- `dashboard/src/App.tsx`: the header with the UnderCover name and navigation, and hash routing.
+- `dashboard/src/App.tsx`: the header with the Phantom name and navigation, and hash routing.
 - `dashboard/src/Queue.tsx`: a table of every claim with its id, customer, type, amount claimed, submitted date, status, decision and payout, plus counts for each status. It polls every two seconds. Each row links to the claim.
 - `dashboard/src/Instructions.tsx`: the instructions, read only.
 - `vite.config.ts`: the proxy's target is `BACKEND_URL` if set, else `http://127.0.0.1:8000`.
-- `playwright.config.ts`: Playwright starts a backend on port 8100 with a fresh database (`uv run -m backend.seed`, then uvicorn, with `UNDERCOVER_DB` at `e2e/undercover-e2e.db`) and a dashboard on port 5174 pointed at it.
+- `playwright.config.ts`: Playwright starts a backend on port 8100 with a fresh database (`uv run -m backend.seed`, then uvicorn, with `PHANTOM_DB` at `e2e/phantom-e2e.db`) and a dashboard on port 5174 pointed at it.
 
 Success criteria:
 

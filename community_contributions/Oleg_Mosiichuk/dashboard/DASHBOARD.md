@@ -1,4 +1,4 @@
-# UnderCover: Dashboard Improvements — Oleg Mosiichuk
+# Phantom: Dashboard Improvements — Oleg Mosiichuk
 
 **Code:** https://github.com/omotsart/undercover/tree/harness
 

@@ -1,4 +1,4 @@
-# Maimaiti Aimaier: the UnderCover pilot
+# Maimaiti Aimaier: the Phantom pilot
 
 My build of the Week 1 Day 3 pilot is on the `week1day3-omar` branch of my fork:
 https://github.com/omarkusan/undercover/tree/week1day3-omar
@@ -9,8 +9,8 @@ I planned the pilot from `docs/SPEC.md` with my coding agent (the plan is in [PL
 
 1. The records: FastAPI on SQLite through Python's built-in `sqlite3`, seeded from `data/`. Tests check that no code reaches `data/evals/` and that no response returns a customer's contact details.
 2. The claim workflow and the payment rule: start, steps, decide, pay and sign-off. The backend refuses any payment over $1,000 until a handler signs off, and the sign-off makes the payment, so a claim can't end up signed off but unpaid.
-3. The UnderCover Agent: `create_agent` on OpenRouter, with tools that go only through the backend's API. The instructions live in the backend, which serves them with the policy wording added at the end as the agent's whole system prompt. The agent reports each tool call, result and reply to the backend as a step.
-4. The dashboard and the queue: React in the UnderCover brand, in light and dark mode, with hash addresses and state counts that refresh every 2 seconds. The Playwright tests run their own backend, dashboard and database, so `npm run check` never touches the dev data.
+3. The Phantom Agent: `create_agent` on OpenRouter, with tools that go only through the backend's API. The instructions live in the backend, which serves them with the policy wording added at the end as the agent's whole system prompt. The agent reports each tool call, result and reply to the backend as a step.
+4. The dashboard and the queue: React in the Phantom brand, in light and dark mode, with hash addresses and state counts that refresh every 2 seconds. The Playwright tests run their own backend, dashboard and database, so `npm run check` never touches the dev data.
 5. The claim page with the agent's steps as they happen, sign-off with a handler's name, and the instructions page, read only.
 6. Working the queue: `npm run agent` decides every waiting claim in order, and `docs/STATUS.md` says how to run it all.
 

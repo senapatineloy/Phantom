@@ -1,8 +1,8 @@
-# UnderCover Pilot — Built with DeepSeek Harness
+# Phantom Pilot — Built with DeepSeek Harness
 
 ## Overview
 
-I completed the UnderCover pilot from Week 1 Day 3 of Ed Donner's AI FDE course using **DeepSeek Harness (DSH) with DeepSeek-V4-Pro**, instead of Claude Code.
+I completed the Phantom pilot from Week 1 Day 3 of Ed Donner's AI FDE course using **DeepSeek Harness (DSH) with DeepSeek-V4-Pro**, instead of Claude Code.
 
 The goal was to explore Agentic Development Life Cycle (ADLC) practices using an alternative coding agent while following the project's existing specifications, development process, and quality standards.
 
@@ -49,7 +49,7 @@ DSH_WORKSPACE="$PWD" \
 npx @deepseek-ai/dsh web --no-open
 ```
 
-This allowed me to select the UnderCover project directory and continue development.
+This allowed me to select the Phantom project directory and continue development.
 
 My main takeaway is that coding agents can implement substantial features when provided with clear specifications, a documented development process, and automated verification. Reviewing the plan before implementation helped maintain control over the work.
 
@@ -57,6 +57,6 @@ My main takeaway is that coding agents can implement substantial features when p
 
 The complete pilot implementation is available in my fork:
 
-[UnderCover pilot — eduardo_guerrero_week1day2](https://github.com/EduardoGuerreroIniguez/undercover/tree/eduardo_guerrero_week1day2)
+[Phantom pilot — eduardo_guerrero_week1day2](https://github.com/EduardoGuerreroIniguez/undercover/tree/eduardo_guerrero_week1day2)
 
 The implementation follows the original project's technology stack and does not introduce real payments or deployment infrastructure.

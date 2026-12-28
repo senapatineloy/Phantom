@@ -1,4 +1,4 @@
-# Cesar Nasr's UnderCover pilot
+# Cesar Nasr's Phantom pilot
 
 This is my Week 1 pilot for Ed Donner's AI FDE course, built from the project
 brief with Codex as my coding agent.

@@ -1,6 +1,6 @@
 # The claims pilot: what I did
 
-I created the UnderCover pilot using Claude Code — a fictional travel insurer used in the AI FDE course.
+I created the Phantom pilot using Claude Code — a fictional travel insurer used in the AI FDE course.
 
 I built it with a coding agent (Claude Code) over one session. It was a collaboration: the agent wrote the code, and I decided what was built, reviewed the plan and the assumptions behind it, checked the running product in a browser, and signed off on the payments that needed human approval. Below is what I did and what came of it.
 
@@ -9,7 +9,7 @@ I built it with a coding agent (Claude Code) over one session. It was a collabor
 1. Installed the Claude CLI to access Claude Code.
 2. Configured Claude Code for a pay-as-you-go strategy using my OpenRouter API key (since I didn't have a Claude Code subscription).
 3. Updated the Claude Code JSON configuration with the required API keys.
-4. Forked the UnderCover repository, cloned it locally, and opened it in VS Code.
+4. Forked the Phantom repository, cloned it locally, and opened it in VS Code.
 5. Used **Claude Fable** to generate the 6-stage implementation plan and saved it in `plan.md` (available in this repository).
 6. Reviewed the 6-stage plan and its underlying assumptions.
 7. Created a new feature branch for the pilot implementation.
@@ -21,7 +21,7 @@ I built it with a coding agent (Claude Code) over one session. It was a collabor
 13. Created a standalone repository and pushed the feature branch directly to `main` instead of pushing to the forked repo.
 14. Cleaned up unused labs and community files before pushing the final changes.
 
-**Repository:** [mudassarlodhi/undercover-travel-agent-fde](https://github.com/mudassarlodhi/undercover-travel-agent-fde)
+**Repository:** [mudassarlodhi/phantom-travel-agent-fde](https://github.com/mudassarlodhi/undercover-travel-agent-fde)
 
 ## What was unique
 

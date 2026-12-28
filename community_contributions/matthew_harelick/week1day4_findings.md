@@ -8,7 +8,7 @@ Model and inference services are chosen by accuracy, cost, and speed. As the exp
 
 ## What we did
 
-I ran the lab's models on the 20 UnderCover claims, then changed the prompt to send fewer tokens and ran the models again.
+I ran the lab's models on the 20 Phantom claims, then changed the prompt to send fewer tokens and ran the models again.
 
 - **Initial:** three full runs with the Limits table in the system prompt.
 - **Shortened:** two full runs with the Limits table removed.

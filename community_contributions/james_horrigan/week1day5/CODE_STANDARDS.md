@@ -11,7 +11,7 @@
 
 ## Structure
 
-9. No hard-coded addresses. A URL, host, port or file path comes from an environment variable with a local default, set in one place, and the same name is used everywhere: `UNDERCOVER_API` for the backend's address, `UNDERCOVER_DB` for the database.
+9. No hard-coded addresses. A URL, host, port or file path comes from an environment variable with a local default, set in one place, and the same name is used everywhere: `PHANTOM_API` for the backend's address, `PHANTOM_DB` for the database.
 10. One way to reach each service. The agent reaches the backend only through `agent/backend.py`, and the dashboard only through `dashboard/src/api.ts`. Nothing else opens a connection. Never decide what to do by parsing an error string meant for a model or a person; check the status.
 11. Keep the layers apart, each in one place:
     - Business rules (statuses, the cap, retries, sign-off, what counts as missed) live in the backend.

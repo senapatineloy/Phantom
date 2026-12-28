@@ -1,6 +1,6 @@
 # Plan: the claims pilot
 
-Builds what `docs/SPEC.md` asks for: a backend that holds the claims queue, the UnderCover Agent that decides claims through the backend's API, and a dashboard for the handlers. Six phases, each building on the last.
+Builds what `docs/SPEC.md` asks for: a backend that holds the claims queue, the Phantom Agent that decides claims through the backend's API, and a dashboard for the handlers. Six phases, each building on the last.
 
 ## Approach
 
@@ -49,7 +49,7 @@ A decision is `{decision: approve | decline | refer, payout, reason, policy_sect
 
 Builds the SQLite store, seeds it from `data/`, and serves the records the agent and dashboard read.
 
-- `backend/db.py`: connection, schema (claims, policies, customers, plans, handlers, decisions, payments, steps). Claims, policies and customers keep their JSON as a column with the fields we filter on alongside. The database file is `backend/undercover.db` (git-ignored), overridable with `UNDERCOVER_DB` for tests.
+- `backend/db.py`: connection, schema (claims, policies, customers, plans, handlers, decisions, payments, steps). Claims, policies and customers keep their JSON as a column with the fields we filter on alongside. The database file is `backend/phantom.db` (git-ignored), overridable with `PHANTOM_DB` for tests.
 - `backend/seed.py`: loads `claims.json`, `policies.json`, `customers.json`, `plans.json`, `handlers.json`, `company.json` and `policy_wording.md` on startup when the database is empty. Maps status `open` to `waiting`.
 - `backend/instructions.md`: the agent's instructions, served read only.
 - Read routes from the API table: `list_claims`, `get_claim`, `get_policy`, `get_customer`, `list_plans`, `list_handlers`, `get_policy_wording`, `get_instructions`.
@@ -59,7 +59,7 @@ Builds the SQLite store, seeds it from `data/`, and serves the records the agent
 - [x] `GET /api/claims` returns 25 claims, all `waiting`.
 - [x] `GET /api/claims/CLM-1001` returns the claim with its story, items and documents.
 - [x] `GET /api/claims/CLM-9999` returns 404.
-- [x] `GET /api/policy-wording` returns the wording starting `# UnderCover Travel Insurance: Policy Wording`.
+- [x] `GET /api/policy-wording` returns the wording starting `# Phantom Travel Insurance: Policy Wording`.
 - [x] A test proves the seed never opens a path under `data/evals/` or `data/security/`, and no route returns a claim from either.
 - [x] Every route in `app.openapi()` has an `operation_id` and a summary, checked by a test.
 - [x] `npm run check:python` passes.
@@ -79,7 +79,7 @@ Builds the write operations and the $1,000 rule.
 - [x] With `curl`, `POST /api/claims/CLM-1001/payment` with `{"amount": 1500}` after an approve of $1,500 returns 403.
 - [x] `npm run check:python` passes with coverage of 80% or more.
 
-## Phase 3: The UnderCover Agent
+## Phase 3: The Phantom Agent
 
 Replaces the hello-world agent with one that decides claims.
 
@@ -130,9 +130,9 @@ Builds the rest of what the team needs to see.
 ## Phase 6: End-to-end tests and wrap-up
 
 - Playwright tests (no model calls; they seed decisions through the API): the queue lists 25 claims; a claim page shows its details; an over-limit approval is blocked until sign-off, then paid; the instructions page is read only.
-- The Playwright backend runs on its own fresh database (`UNDERCOVER_DB=e2e/test.db`, cleared by a small `.mjs` script before start, so it works on Windows) and never reuses the dev server's data.
+- The Playwright backend runs on its own fresh database (`PHANTOM_DB=e2e/test.db`, cleared by a small `.mjs` script before start, so it works on Windows) and never reuses the dev server's data.
 - Replace `e2e/health.spec.ts` with these.
-- Update `docs/STATUS.md` with what is built and how to run it. The `*.db` rule in `.gitignore` already covers `backend/undercover.db` and `e2e/test.db`.
+- Update `docs/STATUS.md` with what is built and how to run it. The `*.db` rule in `.gitignore` already covers `backend/phantom.db` and `e2e/test.db`.
 
 **Success criteria**
 - [x] `npm run e2e` passes.

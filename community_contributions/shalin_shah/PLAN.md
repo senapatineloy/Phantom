@@ -1,6 +1,6 @@
 # Plan: the claims pilot
 
-This plan builds the pilot in `docs/SPEC.md`: a backend that holds UnderCover's records and enforces the payment rule, the UnderCover Agent that decides claims through the backend's API, and a dashboard for the handlers. It follows `docs/TECH_STACK.md`, `docs/CODE_STANDARDS.md`, `docs/PROCESS.md` and `docs/BRAND.md`.
+This plan builds the pilot in `docs/SPEC.md`: a backend that holds Phantom's records and enforces the payment rule, the Phantom Agent that decides claims through the backend's API, and a dashboard for the handlers. It follows `docs/TECH_STACK.md`, `docs/CODE_STANDARDS.md`, `docs/PROCESS.md` and `docs/BRAND.md`.
 
 ## The approach
 
@@ -28,7 +28,7 @@ A claim whose run ends without a decision stays `in_progress` and can be run aga
 
 **Starting a run.** The dashboard's Run agent button calls `run_agent`, which starts the agent in a FastAPI background task and returns the thread id. `uv run -m agent CLM-1001` runs it from the command line, and `uv run -m agent all` works through every waiting claim in the queue.
 
-**Storage.** SQLite through Python's `sqlite3`, no ORM. The database file comes from `UNDERCOVER_DB`, defaulting to `backend/undercover.db` (git-ignored). The backend seeds an empty database from `data/` on startup, and `uv run -m backend.seed` resets it to the seed data. Lists and nested records (items, documents, add-ons, travelers, earlier claims) are stored as JSON text in their row; the pilot never queries inside them.
+**Storage.** SQLite through Python's `sqlite3`, no ORM. The database file comes from `PHANTOM_DB`, defaulting to `backend/phantom.db` (git-ignored). The backend seeds an empty database from `data/` on startup, and `uv run -m backend.seed` resets it to the seed data. Lists and nested records (items, documents, add-ons, travelers, earlier claims) are stored as JSON text in their row; the pilot never queries inside them.
 
 **Tests never call a model.** Agent tests use the stub chat model already in `agent/tests/`, with the backend reached through FastAPI's `TestClient`. End-to-end tests play the agent's part by calling the API directly. I check one real run myself in Phase 3 and Phase 6, which costs a few cents on `openai/gpt-6-luna`, or nothing with `MODEL_NAME=openrouter/free`.
 
@@ -60,7 +60,7 @@ Errors: 404 for an unknown id, 409 for an action the claim's state doesn't allow
 
 Builds the database, the seed and every read operation, so the agent and the dashboard have something to read.
 
-- `backend/db.py`: the schema (claims, policies, customers, plans, add-ons, handlers, decisions, payments, sign-offs, steps) and a connection per request from `UNDERCOVER_DB`.
+- `backend/db.py`: the schema (claims, policies, customers, plans, add-ons, handlers, decisions, payments, sign-offs, steps) and a connection per request from `PHANTOM_DB`.
 - `backend/seed.py`: loads `company.json`, `plans.json`, `policies.json`, `customers.json`, `handlers.json` and `claims.json` from `data/`, and nothing else. Runnable as `uv run -m backend.seed`.
 - The read routes in the table above, `backend/instructions.md` with a first version of the instructions, and Pydantic response models.
 
@@ -71,7 +71,7 @@ Success criteria:
 - [x] `GET /api/claims/CLM-1001` returns the claim with its 3 items, its documents and `"decision": null`
 - [x] `GET /api/policies/POL-2001` returns the Premium plan with a trip delay maximum of 800 and a deductible of 50
 - [x] `GET /api/customers/CUS-3001/history` returns Maya Patel and CLM-0412, and no email, phone, address or date of birth
-- [x] `GET /api/policy-wording` returns text that starts with `# UnderCover Travel Insurance: Policy Wording`
+- [x] `GET /api/policy-wording` returns text that starts with `# Phantom Travel Insurance: Policy Wording`
 - [x] `GET /api/agent/instructions` returns the contents of `backend/instructions.md`
 - [x] `GET /api/claims/CLM-9999` returns 404
 - [x] Every route in `/openapi.json` has an `operation_id` and a summary, and no optional parameters (a pytest test checks this)
@@ -101,7 +101,7 @@ Success criteria:
 - [x] `run_agent` returns a thread id and calls the agent once with the claim id and that thread id (stubbed)
 - [x] `npm run check:python` passes with coverage of at least 80%
 
-## Phase 3: The UnderCover Agent
+## Phase 3: The Phantom Agent
 
 Replaces the hello-world agent with one that decides claims. Its tools are thin wrappers over the API, so the backend stays the only way in.
 
@@ -123,7 +123,7 @@ Success criteria:
 
 ## Phase 4: The dashboard: queue and instructions
 
-Builds the dashboard's frame in UnderCover's brand, the queue and the instructions page.
+Builds the dashboard's frame in Phantom's brand, the queue and the instructions page.
 
 - Instrument Sans, Instrument Serif and JetBrains Mono from Google Fonts; brand colors as CSS variables; light and dark mode from the system setting.
 - A small hash router (`#/`, `#/claims/CLM-1001`, `#/instructions`), about twenty lines, rather than adding a routing library for three pages.
@@ -161,7 +161,7 @@ Success criteria:
 
 Puts the whole flow under Playwright tests, isolated from the data a student is working with, and brings the documents up to date.
 
-- Playwright starts its own backend on port 8001 with `UNDERCOVER_DB=e2e/undercover-e2e.db`, deleted before each run, and its own Vite on port 5174. The Vite proxy target comes from an environment variable that defaults to port 8000. This keeps `npm run e2e` from wiping the dev database.
+- Playwright starts its own backend on port 8001 with `PHANTOM_DB=e2e/phantom-e2e.db`, deleted before each run, and its own Vite on port 5174. The Vite proxy target comes from an environment variable that defaults to port 8000. This keeps `npm run e2e` from wiping the dev database.
 - E2E tests play the agent's part through the API: start a claim, post steps, record a decision, try to pay.
 - `docs/STATUS.md` describes what's built and how to run it; a short `README` section in `backend/` and `agent/` only if needed.
 
@@ -173,7 +173,7 @@ Success criteria:
 - [x] An e2e test declines a claim and sees the decision and its reason on the claim page
 - [x] An e2e test opens the instructions page
 - [x] The existing health test is replaced or kept passing
-- [x] Running `npm run e2e` leaves `backend/undercover.db` unchanged
+- [x] Running `npm run e2e` leaves `backend/phantom.db` unchanged
 - [x] `uv run -m agent all` works through the queue for real, and the dashboard shows every claim decided or waiting for sign-off (checked by me; about 25 runs of spend, or free with `MODEL_NAME=openrouter/free`)
 - [x] `docs/STATUS.md` is up to date
 - [x] `npm run check` passes in full

@@ -1,6 +1,6 @@
-# The UnderCover claims pilot
+# The Phantom claims pilot
 
-This is my Week 1 Day 3 build for Ed Donner's course, AI FDE: The Forward Deployed Engineer & Agentic AI Architect. I'm UnderCover's forward deployed engineer, and I directed Claude Code (Opus 5.5 at extra high effort) through the course's process. First "Please plan the pilot" wrote a plan in six phases, each with success criteria. Then "Please implement the plan for the pilot" built it phase by phase, with tests and a commit for each phase.
+This is my Week 1 Day 3 build for Ed Donner's course, AI FDE: The Forward Deployed Engineer & Agentic AI Architect. I'm Phantom's forward deployed engineer, and I directed Claude Code (Opus 5.5 at extra high effort) through the course's process. First "Please plan the pilot" wrote a plan in six phases, each with success criteria. Then "Please implement the plan for the pilot" built it phase by phase, with tests and a commit for each phase.
 
 My build: https://github.com/Feyisa-Diba/undercover/tree/week1day3-feyisa
 
@@ -8,18 +8,18 @@ The plan it followed: https://github.com/Feyisa-Diba/undercover/blob/week1day3-f
 
 ## What I built
 
-UnderCover is a fictional travel insurer whose three claims handlers work a queue of 25 claims by hand. The pilot gives them the UnderCover Agent, which decides claims, and a dashboard to watch it work.
+Phantom is a fictional travel insurer whose three claims handlers work a queue of 25 claims by hand. The pilot gives them the Phantom Agent, which decides claims, and a dashboard to watch it work.
 
 ```
-dashboard (React, :5173) ──/api──▶ backend (FastAPI, :8000) ──▶ SQLite (undercover.db)
+dashboard (React, :5173) ──/api──▶ backend (FastAPI, :8000) ──▶ SQLite (phantom.db)
                                         ▲                       seeded from data/
-UnderCover Agent (uv run -m agent) ─────┘ HTTP only
+Phantom Agent (uv run -m agent) ─────┘ HTTP only
 LangChain create_agent on OpenRouter
 ```
 
 - **Backend:** FastAPI and SQLite with 14 operations. Each has an `operation_id`, a one-line docstring and no optional inputs, and a test checks this. The backend owns each claim's status, its decision, its payment and the agent's steps.
 - **Agent:** LangChain's `create_agent` on GPT-6 Luna at low effort, or the model in `MODEL_NAME`. Its system prompt is its instructions plus the policy wording, both fetched from the API. It has five tools: `get_claim`, `get_policy`, `get_claim_history`, `record_decision` and `pay_claim`. Every tool call, result and final message is posted to the backend as a step. `uv run -m agent` works the queue, and `uv run -m agent CLM-1001` works one claim.
-- **Dashboard:** React, Vite and TypeScript in UnderCover's brand, in light and dark mode. It has three pages:
+- **Dashboard:** React, Vite and TypeScript in Phantom's brand, in light and dark mode. It has three pages:
   - the queue, with a count for each status
   - each claim in full, with the agent's decision, its steps as they happen, and a sign-off form when a payout waits for a handler
   - the agent's instructions, read only
@@ -43,7 +43,7 @@ Each phase was built with tests, checked against its success criteria, and commi
 | 1. The database and the seed | SQLite tables and `uv run -m backend.seed` | 6 |
 | 2. The read API | The queue, claims, policies, claim history, policy wording and handlers | 9 |
 | 3. Decisions, payments and sign-off | The status rules and the $1,000 block, built and tested before any agent existed | 5 |
-| 4. The UnderCover Agent | The instructions, five tools bound to the claim, and steps posted as it works | 10 |
+| 4. The Phantom Agent | The instructions, five tools bound to the claim, and steps posted as it works | 10 |
 | 5. The dashboard's pages | The queue, the claim and the instructions in the brand look, with isolated end-to-end tests | 5 |
 | 6. Live steps, sign-off and a full run | The steps timeline, the sign-off form, and the real model over the whole queue | 8 |
 

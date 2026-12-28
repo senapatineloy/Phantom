@@ -36,7 +36,7 @@ DATA = ROOT / "data"
 
 
 def load(name):
-    """Read one of UnderCover's JSON files."""
+    """Read one of Phantom's JSON files."""
     return json.loads((DATA / name).read_text(encoding="utf-8"))
 
 
@@ -45,7 +45,7 @@ policy_wording = (DATA / "policy_wording.md").read_text(encoding="utf-8")
 APPROVAL_LIMIT = load("company.json")["payout_approval_limit"]
 MAX_REJECTIONS = 2
 
-INSTRUCTIONS = """You are a claims handler at UnderCover Travel Insurance.
+INSTRUCTIONS = """You are a claims handler at Phantom Travel Insurance.
 Decide the claim you are given, using the policy wording below and the customer's policy record.
 
 Choose one decision:
@@ -80,7 +80,7 @@ class ClaimDecision(BaseModel):
 
 @tool(parse_docstring=True)
 def calculate_payout(policy_id: str, benefit: Benefit, lines: list[Line], paid_by_others: float = 0.0) -> Payout:
-    """Work out the payout on an approved claim with UnderCover's payout rules.
+    """Work out the payout on an approved claim with Phantom's payout rules.
 
     Args:
         policy_id: The customer's policy id

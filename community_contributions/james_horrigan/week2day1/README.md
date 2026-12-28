@@ -2,7 +2,7 @@
 
 ### What I ran
 
-Two experiments on UnderCover's 25 harder claims, each run 3 times with GPT-6 Luna, reasoning off, both using the payout tool:
+Two experiments on Phantom's 25 harder claims, each run 3 times with GPT-6 Luna, reasoning off, both using the payout tool:
 
 - **Full wording:** the agent with `data/policy_wording.md`
 - **Short wording:** the agent with the concise `data/policy_wording_short.md` from Week 1 Day 4
@@ -43,7 +43,7 @@ Even leaving out the $1,500 decline, the short wording averages about $474 a run
 | $5,000           | $293 | $2,140 |
 | $10,000          | $293 | $3,807 |
 
-The full wording made no wrongful declines, so its cost doesn't change. The short wording made one in three runs, so its cost rises with the figure. The choice stays the same at every value, and the gap grows the more UnderCover weighs wrongful declines.
+The full wording made no wrongful declines, so its cost doesn't change. The short wording made one in three runs, so its cost rises with the figure. The choice stays the same at every value, and the gap grows the more Phantom weighs wrongful declines.
 
 ### Conclusion
 

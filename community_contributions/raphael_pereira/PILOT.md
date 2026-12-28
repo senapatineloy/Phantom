@@ -1,4 +1,4 @@
-# UnderCover Claims Pilot: raphaelvn
+# Phantom Claims Pilot: raphaelvn
 
 - **Branch**: `week1day3-rapha` (not pushed to a fork yet)
 - **Build plan**: [PLAN.md](./PLAN.md)
@@ -22,7 +22,7 @@ I built the Week 1 Day 3 claims pilot from `docs/SPEC.md` in six phases, one com
 - `uv run -m agent` works every waiting claim in queue order. `uv run -m agent CLM-1001` works one claim. A claim that's already decided is refused without calling the model.
 
 ### Dashboard (`dashboard/`)
-- React with hash routes, in the UnderCover brand: Instrument Sans, JetBrains Mono for ids and amounts, and light and dark modes from the system setting.
+- React with hash routes, in the Phantom brand: Instrument Sans, JetBrains Mono for ids and amounts, and light and dark modes from the system setting.
 - Queue (`#/`): a count for each state and every claim in queue order, refreshing every 3 seconds.
 - Claim (`#/claims/CLM-1001`): the story, items and documents, the policy and plan limits, the claim history, the decision with its reasons and policy section, and the payment. The agent's steps refresh every second while the claim is being worked. A claim waiting for sign-off shows a handler picker and a Sign off button.
 - Instructions (`#/instructions`): the agent's instructions and the policy wording, read only.

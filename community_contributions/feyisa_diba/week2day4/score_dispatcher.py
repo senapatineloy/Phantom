@@ -42,7 +42,7 @@ def is_right(answer: dict, expected: dict) -> bool:
 
 
 def mistake_cost(answer: dict, expected: dict) -> float:
-    """What the agent's answer costs UnderCover, against the handler's decision."""
+    """What the agent's answer costs Phantom, against the handler's decision."""
     if answer["decision"] == expected["decision"]:
         return abs(answer["payout"] - expected["payout"]) if answer["decision"] == "approve" else 0
     if answer["decision"] == "decline":

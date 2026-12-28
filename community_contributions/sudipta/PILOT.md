@@ -1,20 +1,20 @@
 # The claims pilot: what we built and what we learned
 
-The pilot is the first build of UnderCover's claims platform, from `docs/SPEC.md`. It was planned in `docs/PLAN.md`, built in six phases, and checked against 43 success criteria, all of which pass. `docs/STATUS.md` says how to run it.
+The pilot is the first build of Phantom's claims platform, from `docs/SPEC.md`. It was planned in `docs/PLAN.md`, built in six phases, and checked against 43 success criteria, all of which pass. `docs/STATUS.md` says how to run it.
 
 ## What we built
 
-UnderCover's three handlers work a queue of 25 claims by hand. The pilot gives them an AI agent that works the queue the way a handler does, and a dashboard to watch it.
+Phantom's three handlers work a queue of 25 claims by hand. The pilot gives them an AI agent that works the queue the way a handler does, and a dashboard to watch it.
 
 ```
-Dashboard (React)  --HTTP-->  Backend (FastAPI + SQLite)  <--HTTP--  UnderCover Agent (LangChain)
+Dashboard (React)  --HTTP-->  Backend (FastAPI + SQLite)  <--HTTP--  Phantom Agent (LangChain)
   queue, claim,                 the records and the                    reads, decides, pays,
   activity, sign-off            business rules                         records each step
 ```
 
 - **The backend** holds the claims, policies, customers' claim history and handlers, seeded from `data/`. It is the only source of truth, and it enforces the rules: a claim moves through `waiting`, `in_progress`, `awaiting_sign_off` and `decided`, and a payout over $1,000.00 cannot be paid until a handler signs off, whatever the agent does.
-- **The UnderCover Agent** reaches everything through the backend's API, including its own instructions (`backend/instructions.md`). For each claim it reads the claim, the policy, the claim history and the policy wording; approves, declines or refers; works out the payout; explains the decision in two or three sentences with the policy section; and pays when the payout is $1,000.00 or less. Each tool call, result and its final reply is recorded as a step.
-- **The dashboard** shows the queue with a count in each state; each claim in full with the agent's decision and reasons; the agent's activity, step by step, while it works; a "Sign off and pay" control for large payouts; and the agent's instructions, read only. It follows UnderCover's brand in light and dark mode.
+- **The Phantom Agent** reaches everything through the backend's API, including its own instructions (`backend/instructions.md`). For each claim it reads the claim, the policy, the claim history and the policy wording; approves, declines or refers; works out the payout; explains the decision in two or three sentences with the policy section; and pays when the payout is $1,000.00 or less. Each tool call, result and its final reply is recorded as a step.
+- **The dashboard** shows the queue with a count in each state; each claim in full with the agent's decision and reasons; the agent's activity, step by step, while it works; a "Sign off and pay" control for large payouts; and the agent's instructions, read only. It follows Phantom's brand in light and dark mode.
 
 ### The build in numbers
 
@@ -31,7 +31,7 @@ Dashboard (React)  --HTTP-->  Backend (FastAPI + SQLite)  <--HTTP--  UnderCover 
 
 1. **The backend's records and read API.** SQLite seeded from `data/`, with routes to read claims, policies, claim history, the policy wording, the instructions and the handlers.
 2. **Decisions, payments and the sign-off rule.** The state changes and the payment guard, proven with no model involved.
-3. **The UnderCover Agent.** Tools over the API, step recording, a command line and a way for the backend to start the agent.
+3. **The Phantom Agent.** Tools over the API, step recording, a command line and a way for the backend to start the agent.
 4. **The dashboard's queue and claim pages.** Read-only pages in the brand.
 5. **The agent at work.** The run button, live activity, sign-off and the instructions page.
 6. **End-to-end tests and handover.** Playwright tests and the documents.

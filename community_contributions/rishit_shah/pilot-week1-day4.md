@@ -1,4 +1,4 @@
-# UnderCover pilot: running the agent on Ollama, Cerebras or RunPod
+# Phantom pilot: running the agent on Ollama, Cerebras or RunPod
 
 By Rishit Shah
 

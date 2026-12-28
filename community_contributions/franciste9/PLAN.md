@@ -1,6 +1,6 @@
 # Plan: the pilot
 
-This plan builds what `docs/SPEC.md` asks for: a backend that holds the claims and enforces the rules, the UnderCover Agent that works a claim from reading it to deciding it, and a dashboard where the team watches the queue, reads a decision and signs off a large payout.
+This plan builds what `docs/SPEC.md` asks for: a backend that holds the claims and enforces the rules, the Phantom Agent that works a claim from reading it to deciding it, and a dashboard where the team watches the queue, reads a decision and signs off a large payout.
 
 The repo already has a hello-world skeleton in `backend/`, `agent/`, `dashboard/` and `e2e/`, with every check and the pre-commit hook in place. Each phase below grows that skeleton and leaves it green: six phases, each one a working product that does more than the last.
 
@@ -82,15 +82,15 @@ Every operation has an `operation_id`, a one-line docstring and no optional inpu
 
 ### The data
 
-`uv run -m backend.seed` builds `backend/undercover.db` from `data/`: the 25 claims, 50 policies, 49 customers, the three plans and their add-ons, the three handlers and the company settings, including the $1,000 limit. The backend seeds itself on startup when the database is missing. Running the seed again rebuilds it, which is how we reset the queue after a demo.
+`uv run -m backend.seed` builds `backend/phantom.db` from `data/`: the 25 claims, 50 policies, 49 customers, the three plans and their add-ons, the three handlers and the company settings, including the $1,000 limit. The backend seeds itself on startup when the database is missing. Running the seed again rebuilds it, which is how we reset the queue after a demo.
 
 ---
 
 ## Phase 1: the claims store and the read API
 
-The backend holds UnderCover's records and serves them. No decisions yet.
+The backend holds Phantom's records and serves them. No decisions yet.
 
-**Build:** `backend/schema.sql`, `backend/db.py` (one connection helper, the database path from `UNDERCOVER_DB`), `backend/seed.py`, `backend/models.py` (the Pydantic responses), and the read operations in `backend/main.py`. Lists and documents are stored as JSON columns. Tests get a temporary database through a fixture in `backend/tests/conftest.py`.
+**Build:** `backend/schema.sql`, `backend/db.py` (one connection helper, the database path from `PHANTOM_DB`), `backend/seed.py`, `backend/models.py` (the Pydantic responses), and the read operations in `backend/main.py`. Lists and documents are stored as JSON columns. Tests get a temporary database through a fixture in `backend/tests/conftest.py`.
 
 **Success criteria**
 
@@ -99,7 +99,7 @@ The backend holds UnderCover's records and serves them. No decisions yet.
 - [x] `curl -s localhost:8000/api/claims/CLM-1001 | jq '[.amount_claimed, (.items | length), (.documents | length)]'` returns `[420, 3, 4]`
 - [x] `curl -s localhost:8000/api/policies/POL-2001 | jq '[.plan, .plan_limits.per_item_limit, .plan_limits.deductible]'` returns `["premium", 300, 50]`
 - [x] `curl -s localhost:8000/api/customers/CUS-3001 | jq '[.name, (.previous_claims | length)]'` returns `["Maya Patel", 1]`
-- [x] `curl -s localhost:8000/api/policy-wording | jq -r '.text' | head -1` returns `# UnderCover Travel Insurance: Policy Wording`
+- [x] `curl -s localhost:8000/api/policy-wording | jq -r '.text' | head -1` returns `# Phantom Travel Insurance: Policy Wording`
 - [x] `curl -s -o /dev/null -w '%{http_code}' localhost:8000/api/claims/CLM-9999` returns `404`
 - [x] A test walks `app.routes` and asserts every operation has an `operation_id`, a one-line docstring and no optional inputs
 - [x] `uv run pytest -q` passes with coverage at or above 80%
@@ -127,7 +127,7 @@ Each of these is a test as well as a command I run against a seeded database.
 - [x] `stop_claim` on an `in_progress` claim returns it to `waiting`; on a decided claim it returns 409
 - [x] `uv run pytest -q` passes with coverage at or above 80%
 
-## Phase 3: the UnderCover Agent
+## Phase 3: the Phantom Agent
 
 The agent works a claim end to end, through the API alone.
 
@@ -148,7 +148,7 @@ The agent works a claim end to end, through the API alone.
 
 ## Phase 4: the dashboard shell and the queue
 
-The team gets the queue, in UnderCover's brand.
+The team gets the queue, in Phantom's brand.
 
 **Build:** `dashboard/src/styles.css` with the brand's fonts and colors as variables, light and dark through `prefers-color-scheme`, rounded panels and no outlines; a small hash router (`#/`, `#/claims/{id}`, `#/instructions`) so pages can be linked and tested without adding a dependency; `api.ts` for the typed calls; the queue page: every claim with its id, customer, type, amount, stage chip, outcome and payout, a filter by stage in the browser, a "Run agent" button on a waiting claim, and a refresh every two seconds while anything is in progress.
 
@@ -182,12 +182,12 @@ Everything the spec asks the team to see, on one page.
 
 The whole product checked the way the team will use it.
 
-**Build:** `playwright.config.ts` gets its own ports and `UNDERCOVER_DB`, and reseeds before the run; `dashboard/vite.config.ts` takes the backend's URL from the environment. End-to-end specs: the queue, a claim in full, the live steps, the sign-off then the payment, the blocked payment, and the instructions page. `docs/STATUS.md` is rewritten to describe the pilot and how to run it.
+**Build:** `playwright.config.ts` gets its own ports and `PHANTOM_DB`, and reseeds before the run; `dashboard/vite.config.ts` takes the backend's URL from the environment. End-to-end specs: the queue, a claim in full, the live steps, the sign-off then the payment, the blocked payment, and the instructions page. `docs/STATUS.md` is rewritten to describe the pilot and how to run it.
 
 **Success criteria**
 
 - [x] `npm run e2e` passes, and the specs above all appear in the output
-- [x] The end-to-end run leaves `backend/undercover.db` untouched: the queue in `npm run dev` is as it was
+- [x] The end-to-end run leaves `backend/phantom.db` untouched: the queue in `npm run dev` is as it was
 - [x] `npm run check` is green end to end, with the output pasted into my report
 - [x] A real run over five claims, including CLM-1003 and CLM-1012, from the command line: every claim ends `decided` or `awaiting_signoff`, each with a payout, a reason and a section, reported as a table
 - [x] A handler's path in the browser once more: queue, open an approved claim over the limit, sign off, pay, see it paid

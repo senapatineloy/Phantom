@@ -3,7 +3,7 @@
 My own build of the Week 1 Day 3 pilot, made with a coding agent: [pilot branch](https://github.com/AndreIvanov79/undercover/tree/pilot).
 
 - A FastAPI and SQLite backend that blocks payment of a payout over $1,000 until a handler signs off
-- The UnderCover Agent, which works claims through the backend's API, with an option to use a model on another OpenAI-compatible server
+- The Phantom Agent, which works claims through the backend's API, with an option to use a model on another OpenAI-compatible server
 - A React dashboard with the queue, each claim, the agent's steps as it works and sign-off
 - Phases 1 to 5 of 6 are done. In phase 6, the free route's limit of 50 model requests a day covered 11 of the 25 claims in a day.
 
@@ -69,7 +69,7 @@ A decision is `approve`, `decline` or `refer`, with a payout (above zero for an 
 
 Seed SQLite from `data/` and serve the read operations. First because everything else reads these records.
 
-- `backend/db.py` (schema and seed), `backend/main.py` (routes). The database is seeded on startup when empty. Its path is `backend/undercover.db`, or `UNDERCOVER_DB`.
+- `backend/db.py` (schema and seed), `backend/main.py` (routes). The database is seeded on startup when empty. Its path is `backend/phantom.db`, or `PHANTOM_DB`.
 - `uv run -m backend.reset` puts the data back to the start.
 - `backend/instructions.md` holds the agent's instructions.
 
@@ -136,7 +136,7 @@ Success criteria:
 Success criteria:
 
 - [x] `npm run e2e` passes: queue to claim, steps appearing without a reload, and an over-limit claim signed off to `decided`
-- [x] The end-to-end tests leave `backend/undercover.db` unchanged
+- [x] The end-to-end tests leave `backend/phantom.db` unchanged
 - [x] Vitest covers polling and the sign-off button, including a refused request
 - [x] In the browser, during a real `uv run -m agent` run on one claim, steps appear without a reload
 

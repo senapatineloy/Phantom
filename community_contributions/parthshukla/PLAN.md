@@ -1,6 +1,6 @@
 # Plan: the claims pilot
 
-From `docs/SPEC.md`. The pilot gives UnderCover a claims platform: a backend over the records in `data/`, a dashboard for the handlers, and the UnderCover Agent that works the queue by reading each claim and deciding it under the policy wording.
+From `docs/SPEC.md`. The pilot gives Phantom a claims platform: a backend over the records in `data/`, a dashboard for the handlers, and the Phantom Agent that works the queue by reading each claim and deciding it under the policy wording.
 
 Out of scope, per the spec: the claims manual, sign-in, real payments, messages to customers. The answer key in `data/evals/` is never read by the agent and is not part of this build; checking the agent's accuracy against it comes later.
 
@@ -33,7 +33,7 @@ Transitions: `waiting` → `in_progress`. A clear decline becomes `declined`; un
 
 FastAPI and SQLite. The database is seeded from `data/` on startup when it is empty: claims, policies, customers, plans, add-ons, handlers and company settings (including the $1,000 `payout_approval_limit`). Never `data/evals/`, `data/security/` or the claims manual. `data/policy_wording.md` and the agent's instructions are files the backend serves; they never need to change.
 
-The database file is `undercover.db` at the repo root (already gitignored as `*.db`), overridable with the `UNDERCOVER_DB` environment variable so tests can seed fresh databases in temporary directories.
+The database file is `phantom.db` at the repo root (already gitignored as `*.db`), overridable with the `PHANTOM_DB` environment variable so tests can seed fresh databases in temporary directories.
 
 Every operation has an `operation_id`, a one-line docstring and no optional inputs. Request bodies are Pydantic models with all fields required.
 
@@ -90,7 +90,7 @@ The following pilot and completion phases record the earlier build. Their refere
 
 ## Phase 1: the backend's database and seed
 
-Build `backend/database.py` (SQLite connection, schema, `UNDERCOVER_DB` override) and `backend/seed.py` (load `data/` into an empty database: 25 claims, 50 policies, 49 customers, 3 plans, 3 add-ons, 3 handlers, company settings). Seed on startup when the database is empty. Add `undercover.db` handling to `.gitignore` (already covered by `*.db`).
+Build `backend/database.py` (SQLite connection, schema, `PHANTOM_DB` override) and `backend/seed.py` (load `data/` into an empty database: 25 claims, 50 policies, 49 customers, 3 plans, 3 add-ons, 3 handlers, company settings). Seed on startup when the database is empty. Add `phantom.db` handling to `.gitignore` (already covered by `*.db`).
 
 - [x] `uv run pytest backend/tests` passes with tests asserting the seeded counts, the company's `payout_approval_limit` of 1000, and that each claims row keeps its items and documents as JSON
 - [x] A test asserts the seed never reads `data/evals/`, `data/security/` or `claims_manual.md` (the seed only opens the seven seed files)

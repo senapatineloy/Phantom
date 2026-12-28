@@ -1,4 +1,4 @@
-# UnderCover claims pilot
+# Phantom claims pilot
 
 A handler should be able to follow a claim from the queue to a policy-backed decision and see whether payment needs their approval. The pilot uses the 25 queue claims and the policy wording alone.
 
@@ -95,7 +95,7 @@ interface Text { text: string }
 
 ## 1. Load the queue and expose claim records
 
-Seed a local SQLite database when it is empty, preserving the order in `claims.json` and turning the seed's `open` status into Waiting. The database is `backend/undercover.db`, or the path in `DATABASE_PATH`. Seed from an explicit list: `claims.json`, `policies.json`, `customers.json`, `plans.json`, `handlers.json`, `company.json` and `policy_wording.md`, read as UTF-8.
+Seed a local SQLite database when it is empty, preserving the order in `claims.json` and turning the seed's `open` status into Waiting. The database is `backend/phantom.db`, or the path in `DATABASE_PATH`. Seed from an explicit list: `claims.json`, `policies.json`, `customers.json`, `plans.json`, `handlers.json`, `company.json` and `policy_wording.md`, read as UTF-8.
 
 `company.json` also holds figures from the claims manual, such as the meal allowance without receipts. Take only the payout approval limit from it.
 

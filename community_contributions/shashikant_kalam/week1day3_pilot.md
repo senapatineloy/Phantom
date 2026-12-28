@@ -2,7 +2,7 @@
 
 *Shashikant Kalam*
 
-My build of the claims pilot, made with Claude Code, is on [my fork](https://github.com/shashik1990/undercover/tree/week1day3-shashikant). It has the backend, the dashboard and the UnderCover Agent from the spec. I also added two guides to the code and a dark mode switch.
+My build of the claims pilot, made with Claude Code, is on [my fork](https://github.com/shashik1990/undercover/tree/week1day3-shashikant). It has the backend, the dashboard and the Phantom Agent from the spec. I also added two guides to the code and a dark mode switch.
 
 ## Two guides to how it works
 

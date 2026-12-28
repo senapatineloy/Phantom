@@ -1,6 +1,6 @@
 # Plan: getting ready for harder claims
 
-This plan builds what `docs/HARNESS.md` asks for. One run of the UnderCover Agent plans and works the whole queue, hands each claim to a fresh helper, looks up the claims manual, and recovers from failures on its own. It takes six phases, each building on the last.
+This plan builds what `docs/HARNESS.md` asks for. One run of the Phantom Agent plans and works the whole queue, hands each claim to a fresh helper, looks up the claims manual, and recovers from failures on its own. It takes six phases, each building on the last.
 
 ## Where we start
 

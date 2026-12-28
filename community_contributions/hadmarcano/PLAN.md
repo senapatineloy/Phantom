@@ -1,12 +1,12 @@
 # Plan: the claims pilot
 
-This plan builds what `docs/SPEC.md` asks for: a backend that holds the claims queue, the UnderCover Agent that works it, and a dashboard where the claims team watches it work. It follows `docs/TECH_STACK.md`, `docs/CODE_STANDARDS.md` and `docs/BRAND.md`.
+This plan builds what `docs/SPEC.md` asks for: a backend that holds the claims queue, the Phantom Agent that works it, and a dashboard where the claims team watches it work. It follows `docs/TECH_STACK.md`, `docs/CODE_STANDARDS.md` and `docs/BRAND.md`.
 
 ## The approach
 
 **The backend is the single source of truth.** The agent sees claims, policies, the policy wording and its own instructions only through the backend's API, and records its work only through that API. The dashboard reads the same API. Because of this, the backend can enforce the rules itself, so a payout over $1,000 can't be paid without sign-off, whatever the agent does.
 
-**The SQLite database is seeded from `data/`.** On startup the backend creates `backend/undercover.db` (ignored by git) if it doesn't exist and loads the plans, policies, customers, handlers, company settings and the claims queue into it. Each record is kept as its JSON, with the claim's status, decision, payment and steps in their own tables. That keeps the code close to the data and avoids a big schema that the pilot doesn't need. The path comes from the environment variable `DATABASE_PATH`, so tests and the e2e run each use their own database. `uv run -m backend.reset` rebuilds the database from `data/`. The backend never reads `data/evals/` or `data/security/`.
+**The SQLite database is seeded from `data/`.** On startup the backend creates `backend/phantom.db` (ignored by git) if it doesn't exist and loads the plans, policies, customers, handlers, company settings and the claims queue into it. Each record is kept as its JSON, with the claim's status, decision, payment and steps in their own tables. That keeps the code close to the data and avoids a big schema that the pilot doesn't need. The path comes from the environment variable `DATABASE_PATH`, so tests and the e2e run each use their own database. `uv run -m backend.reset` rebuilds the database from `data/`. The backend never reads `data/evals/` or `data/security/`.
 
 **A claim moves through four states.** In `data/claims.json` every claim is `open`. On loading, that becomes `waiting`.
 
@@ -74,7 +74,7 @@ Build the database, the seeding and every read operation, so the queue and its r
 - `backend/main.py`: the `GET` operations from the table above
 - `backend/reset.py`: `uv run -m backend.reset`
 - `backend/instructions.md`: a first version of the agent's instructions
-- `.gitignore`: `backend/undercover.db`
+- `.gitignore`: `backend/phantom.db`
 - Tests against a temporary database
 
 Success criteria:
@@ -113,7 +113,7 @@ Success criteria:
 - [x] Steps posted with `add_step` come back in order from `list_steps`
 - [x] `npm run check:python` passes with coverage of 80% or more
 
-## Phase 3: The UnderCover Agent
+## Phase 3: The Phantom Agent
 
 Replace the hello-world agent with the claims agent and its command line.
 

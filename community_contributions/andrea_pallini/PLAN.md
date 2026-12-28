@@ -3,7 +3,7 @@
 This plan builds the claims pilot in `docs/SPEC.md` on top of the hello-world skeleton. It has three parts:
 
 - a backend that holds the claims queue and enforces the rules
-- the UnderCover Agent, which decides claims through the backend's API
+- the Phantom Agent, which decides claims through the backend's API
 - a dashboard where the handlers watch the queue, read each claim and the agent's decision, follow the agent's work live, read its instructions and sign off large payouts
 
 There are six phases. Phases 1 and 2 build the backend, phase 3 the agent, phases 4 and 5 the dashboard, and phase 6 runs the pilot end to end with a real model.
@@ -23,9 +23,9 @@ There are six phases. Phases 1 and 2 build the backend, phase 3 the agent, phase
 
 **Starting the agent.** On the dashboard, a "Run the agent" button on a waiting claim starts the agent in the background, so a handler can watch it work. From the terminal, `npm run agent` works through every waiting claim in turn, the way a handler works the queue, and `npm run agent -- CLM-1001` works one claim.
 
-**Storage.** SQLite through Python's built-in `sqlite3`, in `undercover.db` at the repo root (git already ignores `*.db`). The backend creates the database from `data/` the first time it starts, and `npm run reset` rebuilds it. The records from `data/` are stored as JSON in tables keyed by their ids. The things the pilot creates (runs, steps, decisions and payments) get proper columns. The backend never reads `data/evals/` or `data/security/`, and a test proves the first.
+**Storage.** SQLite through Python's built-in `sqlite3`, in `phantom.db` at the repo root (git already ignores `*.db`). The backend creates the database from `data/` the first time it starts, and `npm run reset` rebuilds it. The records from `data/` are stored as JSON in tables keyed by their ids. The things the pilot creates (runs, steps, decisions and payments) get proper columns. The backend never reads `data/evals/` or `data/security/`, and a test proves the first.
 
-**End-to-end tests get their own servers.** Playwright starts its own backend on port 8001 with a fresh database at `e2e/undercover.db`, and its own dashboard on port 5174. `npm run check` then never touches the database you use with `npm run dev`, and it can run while `npm run dev` is up. The tests play the agent's part through the API, so they never call a model.
+**End-to-end tests get their own servers.** Playwright starts its own backend on port 8001 with a fresh database at `e2e/phantom.db`, and its own dashboard on port 5174. `npm run check` then never touches the database you use with `npm run dev`, and it can run while `npm run dev` is up. The tests play the agent's part through the API, so they never call a model.
 
 ## A claim's life
 
@@ -69,7 +69,7 @@ Refusals return 409 with a plain-English `detail`, such as "A payout over $1,000
 
 Builds the database, loads it from `data/` and serves the read-only operations: `list_claims`, `get_claim`, `get_policy`, `get_claim_history`, `get_policy_wording` and `list_handlers`.
 
-- `backend/db.py`: connects to the database at `DATABASE_PATH` (default `undercover.db`) and creates the tables.
+- `backend/db.py`: connects to the database at `DATABASE_PATH` (default `phantom.db`) and creates the tables.
 - `backend/seed.py`: loads claims, policies, customers, handlers and the company settings from `data/`. Each claim starts as waiting. `uv run -m backend.seed` rebuilds the database, and `npm run reset` runs it. On startup the backend seeds the database if the file doesn't exist yet.
 - `backend/main.py`: the routes, with Pydantic models for every response.
 - A root `conftest.py` gives each test a fresh database in a temporary folder.
@@ -77,13 +77,13 @@ Builds the database, loads it from `data/` and serves the read-only operations: 
 Success criteria:
 
 - [x] `npm run check:python` passes: ruff, pyright and pytest with at least 80% coverage
-- [x] `npm run reset` prints that it loaded 25 claims, 50 policies, 49 customers and 3 handlers, and creates `undercover.db`
+- [x] `npm run reset` prints that it loaded 25 claims, 50 policies, 49 customers and 3 handlers, and creates `phantom.db`
 - [x] `GET /api/claims` returns 25 claims, each with `"status": "waiting"` and a customer name, and CLM-1001 shows Maya Patel, trip delay and 420.0
 - [x] `GET /api/claims/CLM-1001` returns the story, 3 items, 4 documents and status `waiting`
 - [x] `GET /api/claims/CLM-9999` returns 404
 - [x] `GET /api/policies/POL-2001` returns the Premium plan and the Rome trip from 2026-06-10 to 2026-06-18
 - [x] `GET /api/customers/CUS-3001/history` returns Maya Patel with one earlier claim, CLM-0412, and has no `email`, `phone`, `address` or `date_of_birth`
-- [x] `GET /api/policy-wording` returns version `2026.1` and text that starts with `# UnderCover Travel Insurance: Policy Wording`
+- [x] `GET /api/policy-wording` returns version `2026.1` and text that starts with `# Phantom Travel Insurance: Policy Wording`
 - [x] `GET /api/handlers` returns HND-01, HND-02 and HND-03
 - [x] A test records every file the seed opens and confirms none is under `data/evals/`
 - [x] A test reads `/openapi.json` and confirms every operation has an `operationId` and a description, and every parameter and request field is required
@@ -111,7 +111,7 @@ Success criteria:
 - [x] `finish_run` on a run with no decision puts its claim back to `waiting`, and `start_run` on a decided claim returns 409
 - [x] With the clock fixed, two finished runs of 20 and 40 seconds and a current run 10 seconds old give `seconds_remaining` of 20. A finished run gives null
 
-## Phase 3: the UnderCover Agent
+## Phase 3: the Phantom Agent
 
 Replaces the hello-world agent with one that decides claims.
 
@@ -138,7 +138,7 @@ The live checks call the model in `MODEL_NAME`. It isn't set in `.env` now, so t
 
 ## Phase 4: the dashboard's queue, claims and instructions
 
-Builds the dashboard's pages in the UnderCover brand, reading from the API.
+Builds the dashboard's pages in the Phantom brand, reading from the API.
 
 - `dashboard/src/api.ts`: types for every response and a function for every operation the dashboard calls.
 - Pages, chosen by the address (`#/`, `#/claims/CLM-1001`, `#/instructions`) without a routing library:
@@ -147,12 +147,12 @@ Builds the dashboard's pages in the UnderCover brand, reading from the API.
   - **Agent instructions**: the instructions as plain text, read only.
 - The brand: Instrument Sans, Instrument Serif and JetBrains Mono from Google Fonts, the colors as CSS variables, light and dark modes, and rounded panels with no outlines. The statuses use Marigold for waiting, Cerulean for in progress, Coral for waiting for sign-off and Sea Green for decided. Money shows as $1,250.00.
 - If the backend doesn't answer, the page says "The backend is not responding."
-- The end-to-end tests move to their own backend and dashboard, as described in "Choices to review". `npm run e2e` reseeds `e2e/undercover.db` before it starts the backend. The vite proxy reads the backend's address from `BACKEND_URL`, with port 8000 by default.
+- The end-to-end tests move to their own backend and dashboard, as described in "Choices to review". `npm run e2e` reseeds `e2e/phantom.db` before it starts the backend. The vite proxy reads the backend's address from `BACKEND_URL`, with port 8000 by default.
 
 Success criteria:
 
 - [x] `npm run check:ts` passes: Prettier, ESLint, tsc in strict mode with no `any`, and vitest with at least 80% coverage
-- [x] `npm run e2e` passes while `npm run dev` is running, and the decisions in `undercover.db` are unchanged afterwards
+- [x] `npm run e2e` passes while `npm run dev` is running, and the decisions in `phantom.db` are unchanged afterwards
 - [x] End-to-end: the queue shows 25 claims and "Waiting 25". Opening CLM-1001 shows its story, 3 items totaling $420.00, 4 documents, the Premium plan and the earlier claim CLM-0412
 - [x] End-to-end: the instructions page shows the start of `backend/instructions.md` and has no input fields
 - [x] Unit test: with the backend down, the queue says "The backend is not responding."

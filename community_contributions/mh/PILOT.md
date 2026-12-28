@@ -1,4 +1,4 @@
-# Pilot: the UnderCover claims platform
+# Pilot: the Phantom claims platform
 
 mh, Week 1 Day 3. The plan is in [PLAN.md](PLAN.md), a copy of `docs/PLAN.md` from my build.
 

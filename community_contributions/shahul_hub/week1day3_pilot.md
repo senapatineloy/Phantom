@@ -1,6 +1,6 @@
 # Week 1 Day 3: my build of the claims pilot
 
-My version of the UnderCover claims pilot, planned and built with Claude Code from the documents in `docs/`.
+My version of the Phantom claims pilot, planned and built with Claude Code from the documents in `docs/`.
 
 Code: https://github.com/shahul-hub/undercover/tree/week1day3-shahul
 

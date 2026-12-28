@@ -1,4 +1,4 @@
-# UnderCover claims pilot (Week 1 Day 3)
+# Phantom claims pilot (Week 1 Day 3)
 
 The full build changes far more than a pull request here allows, so this contribution is a single write-up that describes the changes and links to the documents in my fork. This keeps the pull request within the line and file limits. It shares documents only, not code.
 

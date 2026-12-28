@@ -1,4 +1,4 @@
-# My pilot: the UnderCover claims platform
+# My pilot: the Phantom claims platform
 
 My build of the Week 1 pilot, made with a coding agent from `docs/SPEC.md`. The plan I reviewed before building is in `PLAN.md` next to this file.
 

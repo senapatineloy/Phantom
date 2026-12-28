@@ -1,4 +1,4 @@
-# Pilot: migrating the UnderCover claims pilot from Python to .NET
+# Pilot: migrating the Phantom claims pilot from Python to .NET
 
 Ahmed Elhawary, Week 1 Day 3. Contact: [Ahmad.hwry@gmail.com](mailto:Ahmad.hwry@gmail.com)
 
@@ -104,12 +104,12 @@ Why it was worth switching:
 - **It is the default database for .NET.** EF Core and SQL Server are the pairing most .NET teams already run in production, so the pilot looks like the system it would become.
 - **Concurrency.** The agent can call several tools in parallel, and the dashboard polls every two seconds while the agent writes steps. SQL Server handles concurrent readers and writers without the cross-thread problems SQLite can hit.
 - **The payment rule is also a database rule.** A unique index on the payment's claim id means a second payment fails even if two requests race past the API check.
-- **Tests use the real engine.** Each test class creates and drops its own `UnderCover_Test_*` database, so tests cover the actual SQL Server provider, JSON columns and constraints, not an in-memory stand-in.
+- **Tests use the real engine.** Each test class creates and drops its own `Phantom_Test_*` database, so tests cover the actual SQL Server provider, JSON columns and constraints, not an in-memory stand-in.
 
 The connection string is in `.env`, for example:
 
 ```text
-ConnectionStrings__UnderCover=Server=(localdb)\MSSQLLocalDB;Database=UnderCover;Trusted_Connection=True;TrustServerCertificate=True
+ConnectionStrings__Phantom=Server=(localdb)\MSSQLLocalDB;Database=Phantom;Trusted_Connection=True;TrustServerCertificate=True
 ```
 
 To reset the database and work the queue again: `dotnet ef database drop --project backend --force`, then start the backend, which migrates and seeds it.
@@ -222,7 +222,7 @@ OpenRouter speaks the OpenAI Chat Completions protocol, so the only OpenRouter-s
 ### 5.3 .NET: tools from typed methods
 
 ```csharp
-public sealed class ClaimTools(UnderCoverApi api)
+public sealed class ClaimTools(PhantomApi api)
 {
     [Description("Get a claim in full: story, items, documents and status.")]
     public Task<string> GetClaim(string claimId) => api.GetClaimAsync(claimId);
@@ -331,4 +331,4 @@ Configuration lives in `.env` at the repo root: `OPENROUTER_API_KEY`, optional `
 
 Questions or feedback about the .NET version: Ahmed Elhawary, [Ahmad.hwry@gmail.com](mailto:Ahmad.hwry@gmail.com).
 
-Source code: [github.com/AhmedHawary1986/MyUnderCover](https://github.com/AhmedHawary1986/MyUnderCover)
+Source code: [github.com/AhmedHawary1986/MyPhantom](https://github.com/AhmedHawary1986/MyUnderCover)

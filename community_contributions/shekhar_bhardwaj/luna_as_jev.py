@@ -8,7 +8,7 @@ from dotenv import load_dotenv
 from openai import OpenAI
 from pydantic import BaseModel, Field
 
-INSTRUCTIONS = """You are a claims handler at UnderCover Travel Insurance.
+INSTRUCTIONS = """You are a claims handler at Phantom Travel Insurance.
 Decide the claim you are given, using the policy wording below and the
 customer's policy record.
 

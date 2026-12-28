@@ -1,6 +1,6 @@
-# UnderCover pilot
+# Phantom pilot
 
-The Week 1 Day 3 pilot turned the health-check skeleton into a local claims desk. The UnderCover Agent works a 25-claim queue and records decisions in SQLite. Claims handlers can review the evidence, follow the agent's progress, and sign off on larger simulated payouts from the dashboard.
+The Week 1 Day 3 pilot turned the health-check skeleton into a local claims desk. The Phantom Agent works a 25-claim queue and records decisions in SQLite. Claims handlers can review the evidence, follow the agent's progress, and sign off on larger simulated payouts from the dashboard.
 
 ## What is built
 
@@ -12,7 +12,7 @@ The Week 1 Day 3 pilot turned the health-check skeleton into a local claims desk
 - Kept workflow stage, decision outcome, and payment as separate records or fields. The four workflow stages are Waiting, In progress, Waiting for sign-off, and Decided. The agent can approve, decline, or refer a claim.
 - Enforced the $1,000 boundary in the payment operation. An approval of exactly $1,000 can proceed without sign-off. A payout above $1,000 requires sign-off by an eligible handler. The API checks the approved amount in integer cents and records one simulated payment per claim, even when requests are retried or arrive concurrently.
 
-### UnderCover Agent
+### Phantom Agent
 
 - Implemented single-claim processing in `run(claim_id, thread_id)`. The agent reads its system instructions, policy wording, and claim evidence through the backend API. The case evidence includes the customer's story, supporting documents, plan terms, add-ons, and previous claims.
 - Used LangChain's `create_agent` with OpenRouter. The default is `openai/gpt-6-luna` with low reasoning effort. A user can set `MODEL_NAME` to choose another supported model.
@@ -43,6 +43,6 @@ The student also shared a live CLI run covering all 25 claims. The terminal show
 
 From the repository root, run `uv sync`, `npm install`, and `npm run dev`. Open [the dashboard](http://localhost:5173) or [the interactive API docs](http://localhost:8000/docs). Put `OPENROUTER_API_KEY` in `.env` before running the agent against OpenRouter.
 
-The backend creates `undercover.sqlite3` at the repository root on first startup. `UNDERCOVER_DB` can point to a separate database. The pilot operates locally with simulated payments and a shared handler dashboard. 
+The backend creates `phantom.sqlite3` at the repository root on first startup. `PHANTOM_DB` can point to a separate database. The pilot operates locally with simulated payments and a shared handler dashboard. 
 
 The [pilot plan](PLAN.md) contains the completed acceptance checklist.

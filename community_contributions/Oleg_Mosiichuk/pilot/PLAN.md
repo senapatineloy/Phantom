@@ -1,6 +1,6 @@
 # Plan: the claims pilot
 
-This plan builds the pilot in `docs/SPEC.md`. It has three parts: a backend that holds the claims queue and enforces the rules, the UnderCover Agent that decides claims through the backend's API, and a dashboard where the handlers watch the queue, read decisions and sign off large payouts.
+This plan builds the pilot in `docs/SPEC.md`. It has three parts: a backend that holds the claims queue and enforces the rules, the Phantom Agent that decides claims through the backend's API, and a dashboard where the handlers watch the queue, read decisions and sign off large payouts.
 
 It follows `docs/TECH_STACK.md`, `docs/CODE_STANDARDS.md`, `docs/PROCESS.md` and `docs/BRAND.md`. Each phase builds on the one before and ends with a commit.
 
@@ -70,7 +70,7 @@ Every operation has an `operation_id`, a one-line docstring and only required in
 
 ### The data
 
-SQLite through Python's built-in `sqlite3`, with no ORM: a handful of tables doesn't need one. The database file is `backend/undercover.db` (git ignores `*.db`), or the path in `DATABASE_PATH`, which the tests and the end-to-end run use for their own copies. It sits in `backend/` so it doesn't collide with the `undercover.db` left at the repo root by an earlier attempt.
+SQLite through Python's built-in `sqlite3`, with no ORM: a handful of tables doesn't need one. The database file is `backend/phantom.db` (git ignores `*.db`), or the path in `DATABASE_PATH`, which the tests and the end-to-end run use for their own copies. It sits in `backend/` so it doesn't collide with the `phantom.db` left at the repo root by an earlier attempt.
 
 - `claims`: the claim as seeded (stored as JSON), its status, and the decision, payout, reason, policy section, sign-off and payment
 - `policies`, `customers`: seeded from `data/` as JSON
@@ -95,7 +95,7 @@ Builds the database, the seeding and every read operation, so that later phases 
 Success criteria:
 
 - [x] `uv run pytest -q backend` passes, with tests for every read operation, including 404s for unknown ids
-- [x] `uv run -m backend.seed` creates `backend/undercover.db` with 25 claims, 50 policies and 49 customers
+- [x] `uv run -m backend.seed` creates `backend/phantom.db` with 25 claims, 50 policies and 49 customers
 - [x] With `npm run dev` running, `GET /api/claims` returns 25 claims, all `waiting`
 - [x] `GET /api/claims/CLM-1001` returns the full claim with its story, items and documents
 - [x] `GET /api/customers/CUS-3001/history` returns Maya Patel's earlier claim CLM-0412 and no email, phone, address or date of birth
@@ -127,7 +127,7 @@ Success criteria:
 - [x] The same over-limit flow through `curl` against the running backend gives the same responses
 - [x] `npm run check:python` passes with coverage of at least 80%
 
-### Phase 3: The UnderCover Agent
+### Phase 3: The Phantom Agent
 
 Builds the agent on LangChain's `create_agent`, replacing the hello-world tool. It reads everything through the API and decides by calling `record_decision`, so the decision is structured and the backend validates it.
 

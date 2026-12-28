@@ -70,7 +70,7 @@ Why it happened: the process only checked behavior, the code standards were too 
 
 The agent carried out every recommendation from the review:
 
-- **Three agent modules:** `backend.py` (the one API client, its address from `UNDERCOVER_API`), `tools.py` (every tool) and `harness.py` (the model, middleware, both agents and the entry points).
+- **Three agent modules:** `backend.py` (the one API client, its address from `PHANTOM_API`), `tools.py` (every tool) and `harness.py` (the model, middleware, both agents and the entry points).
 - **State through the context**, so a claim agent can only act on its own claim.
 - **Middleware** for step logging (`wrap_tool_call`) and the finish reminder (`after_model`), with no stream parsing and no loop.
 - **Short, goal-based instructions** for both agents.

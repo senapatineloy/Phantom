@@ -39,11 +39,11 @@ In these nine runs no claim failed. One, CLM-1201 in baseline run 1, got a 502 f
 
 **Is a difference real?** Both wordings decided the same claims, so I compared them claim by claim. For each claim I took its average over the three runs with each wording, then resampled the 25 claims 10,000 times to get a 95% interval for each difference. When the interval includes zero, these runs can't tell the two apart.
 
-**`WRONGFUL_DECLINE`.** Nothing in the repo says what a wrongful decline really costs UnderCover. The course uses $1,500 throughout Week 2, including in the Week 2 Day 4 scoreboard, so I kept it as the agreed figure. Then I scored the same answers again, with no new model calls:
+**`WRONGFUL_DECLINE`.** Nothing in the repo says what a wrongful decline really costs Phantom. The course uses $1,500 throughout Week 2, including in the Week 2 Day 4 scoreboard, so I kept it as the agreed figure. Then I scored the same answers again, with no new model calls:
 
 - I worked out the break-even figure where the choice of wording would flip. This uses Arthur JZL's observation that the cost of mistakes is a straight line in `WRONGFUL_DECLINE`.
 - I scored five flat figures: $0, $500, $1,500, $5,000 and $10,000.
-- I scored a claim-size scenario: $500 for the complaint and the appeal, plus half of what the handler would have paid. This and the flat figures are assumptions to test, not UnderCover's figures.
+- I scored a claim-size scenario: $500 for the complaint and the appeal, plus half of what the handler would have paid. This and the flat figures are assumptions to test, not Phantom's figures.
 
 Each scenario's cost is added to every run in Langfuse as another score: `cost_of_mistakes_wd_0`, `cost_of_mistakes_wd_500`, `cost_of_mistakes_wd_5000`, `cost_of_mistakes_wd_10000` and `cost_of_mistakes_claim_size`. They show beside the original scores in Langfuse's comparison view.
 
@@ -144,7 +144,7 @@ The figure never changes the choice. But the last column shows the gap in cost o
 
 - 25 claims and three runs, on one model at one reasoning setting.
 - The interval for time per claim is too narrow, as explained above.
-- The scenario figures are assumptions, not UnderCover's.
+- The scenario figures are assumptions, not Phantom's.
 - The model costs are what OpenRouter reported, and the caching is the provider's own.
 
 ## Running it

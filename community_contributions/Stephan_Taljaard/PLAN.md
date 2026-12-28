@@ -1,6 +1,6 @@
 # Plan: the claims pilot
 
-Builds the pilot in `docs/SPEC.md`: a backend that holds UnderCover's records and enforces the payment rule, the UnderCover Agent that works the queue from the command line, and a dashboard where the team watches it.
+Builds the pilot in `docs/SPEC.md`: a backend that holds Phantom's records and enforces the payment rule, the Phantom Agent that works the queue from the command line, and a dashboard where the team watches it.
 
 ## Approach
 
@@ -23,7 +23,7 @@ Builds the pilot in `docs/SPEC.md`: a backend that holds UnderCover's records an
 
 The database, the seed and the operations that read records.
 
-- `backend/db.py`: SQLite at `backend/undercover.db` (gitignored), tables for claims, policies, customers, plans, handlers, decisions, payments, steps.
+- `backend/db.py`: SQLite at `backend/phantom.db` (gitignored), tables for claims, policies, customers, plans, handlers, decisions, payments, steps.
 - `backend/seed.py`: `uv run -m backend.seed` rebuilds the database from `data/claims.json`, `policies.json`, `customers.json`, `plans.json`, `handlers.json` and `company.json`. Every claim starts `waiting`.
 - `backend/instructions.md`: the agent's instructions, served by the API.
 - Read operations, each with an `operation_id`, a one-line docstring and no optional inputs: `list_claims`, `get_claim`, `get_policy`, `get_customer_history` (claim history only, no contact details), `get_plan`, `get_policy_wording`, `get_instructions`, `list_handlers`.
@@ -61,7 +61,7 @@ Success criteria:
 - [x] `reset_claim` returns the claim to `waiting` with no decision, payment or steps.
 - [x] `npm run check:python` passes.
 
-## Phase 3: The UnderCover Agent
+## Phase 3: The Phantom Agent
 
 The agent works one claim, or the whole queue, through the API alone.
 

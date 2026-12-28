@@ -1,6 +1,6 @@
-# The UnderCover Agent's harness
+# The Phantom Agent's harness
 
-This is my Week 1 Day 5 build for Ed Donner's course, AI FDE: The Forward Deployed Engineer & Agentic AI Architect. I'm UnderCover's forward deployed engineer, and I directed Claude Code (Claude Opus 5.5) through the course's process: a plan in six phases with success criteria, the build, then Ed's code review in `docs/HUMAN_REVIEW_HARNESS.md` and the fixes it asked for.
+This is my Week 1 Day 5 build for Ed Donner's course, AI FDE: The Forward Deployed Engineer & Agentic AI Architect. I'm Phantom's forward deployed engineer, and I directed Claude Code (Claude Opus 5.5) through the course's process: a plan in six phases with success criteria, the build, then Ed's code review in `docs/HUMAN_REVIEW_HARNESS.md` and the fixes it asked for.
 
 My build: https://github.com/Feyisa-Diba/undercover/tree/week1day5-start
 
@@ -37,7 +37,7 @@ Ed's review found four problems in the first build, and all four were real:
 
 - **Two ways to call the backend.** There were about 20 hard-coded API paths, and `main.py` imported `request` from `tools.py`.
 - **Modules that reached into each other.** `queue_agent.py` imported from `main.py`, and there was no module for the backend's API.
-- **A harness spread across modules.** The model, the middleware and the recovery were spread across `main.py` and `queue_agent.py`, and mixed with UnderCover's own rules.
+- **A harness spread across modules.** The model, the middleware and the recovery were spread across `main.py` and `queue_agent.py`, and mixed with Phantom's own rules.
 - **Scripts, not goals.** Both sets of instructions were numbered, step-by-step scripts.
 
 They got through because every check was green: tests, linters, types and the plan's criteria. None of those can see structure, and nothing asked for a design or a review.

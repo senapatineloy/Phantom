@@ -7,4 +7,4 @@ A hello-world skeleton with every check in place:
 - `dashboard/`: one page that shows whether the backend is up
 - `e2e/`: one test of that page
 
-Nothing of UnderCover is built yet. Update this file as you build.
+Nothing of Phantom is built yet. Update this file as you build.

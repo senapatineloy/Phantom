@@ -121,7 +121,7 @@ works three cases on a stub model, with no network and no key.
 
 ```bash
 git clone https://github.com/ArtemKoval/undercover
-cd undercover
+cd phantom
 git checkout artem_koval-crm-engine
 cd community_contributions/artem_koval/crm
 uv sync && npm install
@@ -130,7 +130,7 @@ npm run seed && npm run dev
 ```
 
 Open `http://127.0.0.1:5173` and sign in with
-`dana.whitfield@undercover.example` and the dev password `crm-dev`. Switch
+`dana.whitfield@phantom.example` and the dev password `crm-dev`. Switch
 the desk with:
 
 ```bash

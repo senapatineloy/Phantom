@@ -1,6 +1,6 @@
 # Pilot plan
 
-Build the pilot from the health-check skeleton: a SQLite claims API, an UnderCover Agent, and a handler dashboard. The agent will read each claim, its policy, the customer's claim history and the policy wording; decide to approve, decline or refer; calculate an approved payout; explain the decision in two or three sentences with the relevant policy section; and give the handler a follow-up question when missing information is behind a decline or referral.
+Build the pilot from the health-check skeleton: a SQLite claims API, an Phantom Agent, and a handler dashboard. The agent will read each claim, its policy, the customer's claim history and the policy wording; decide to approve, decline or refer; calculate an approved payout; explain the decision in two or three sentences with the relevant policy section; and give the handler a follow-up question when missing information is behind a decline or referral.
 
 Seed the 25 claims in `data/claims.json` and their related business records. Do not seed or expose the claims manual, `data/security/` or `data/evals/` to the agent. Use the queue answer key only through a separate evaluator after the agent is built; never put expected decisions in the database, agent context or tool responses. Keep the held-out claims for future generalization checks. Do not add sign-in, customer messages or external payment processing.
 

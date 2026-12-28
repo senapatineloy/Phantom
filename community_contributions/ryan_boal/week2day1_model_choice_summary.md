@@ -1,4 +1,4 @@
-# Experiment 3: choosing a model for the UnderCover agent
+# Experiment 3: choosing a model for the Phantom agent
 
 Five models decided the 25 claims in the `harder-claims` dataset three times each, once as the baseline agent, which works out each payout itself, and once with the payout tool. That makes 30 runs and 750 decisions, each scored against the handler's. The runs took place on 28 November 2026, through OpenRouter, and cost about $2.70 in all.
 
@@ -32,7 +32,7 @@ Prices are OpenRouter's, per million tokens, input and output.
 
 ## Results
 
-**Accuracy** means the decision matches the handler's and the payout is within a dollar. **Decision accuracy** counts the decision alone. **Cost of mistakes** is what the wrong answers would cost UnderCover in a run of 25 claims: the payout difference when the decision is right, the payout when the agent approves a claim the handler didn't, $1,500 for a wrongful decline and $50 for a needless referral.
+**Accuracy** means the decision matches the handler's and the payout is within a dollar. **Decision accuracy** counts the decision alone. **Cost of mistakes** is what the wrong answers would cost Phantom in a run of 25 claims: the payout difference when the decision is right, the payout when the agent approves a claim the handler didn't, $1,500 for a wrongful decline and $50 for a needless referral.
 
 ### With the payout tool
 

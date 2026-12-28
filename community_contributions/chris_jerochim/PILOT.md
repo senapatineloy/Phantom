@@ -1,6 +1,6 @@
-# My UnderCover pilot (Week 1 Day 3)
+# My Phantom pilot (Week 1 Day 3)
 
-My build is on my fork: [cjerochim/undercover, branch chris_jerochim](https://github.com/cjerochim/undercover/tree/chris_jerochim). The plan I worked from is [docs/PLAN.md](https://github.com/cjerochim/undercover/blob/chris_jerochim/docs/PLAN.md) on that branch.
+My build is on my fork: [cjerochim/phantom, branch chris_jerochim](https://github.com/cjerochim/undercover/tree/chris_jerochim). The plan I worked from is [docs/PLAN.md](https://github.com/cjerochim/undercover/blob/chris_jerochim/docs/PLAN.md) on that branch.
 
 ## What I did
 
@@ -8,7 +8,7 @@ I had my coding agent plan the pilot from `docs/SPEC.md`, reviewed the plan, the
 
 1. The records and the read API
 2. The claim workflow and the payment rule
-3. The UnderCover Agent, which reaches everything through the API
+3. The Phantom Agent, which reaches everything through the API
 4. The dashboard's queue and the agent's instructions
 5. The claim page, live steps and sign-off
 6. End-to-end tests on their own servers and database

@@ -1,4 +1,4 @@
-# UnderCover pilot plan
+# Phantom pilot plan
 
 Build a local claims workflow from the seeded queue through a recorded decision and, where applicable, a simulated payment. Claims handlers will use the dashboard to follow a claim while the command-line agent works and sign off on approvals over $1,000.
 
@@ -28,7 +28,7 @@ Keep the decision outcome separate from the queue status and payment record. Sta
 - [x] `POST /api/claims/{claim_id}/pay` accepts an approved payout of exactly `100000` cents without sign-off. An approval of `100001` cents returns `409` before sign-off and leaves no payment row. After a valid `POST /api/claims/{claim_id}/sign-off`, the same payment request succeeds and records exactly one simulated payment.
 - [x] Tests reject payment for declined or referred claims, an amount that differs from the approved amount, and sign-off by an unknown or ineligible handler. Repeating a successful payment returns the existing record, including when duplicate requests arrive together.
 
-## 4. Run the UnderCover Agent from the command line
+## 4. Run the Phantom Agent from the command line
 
 Keep `run(claim_id, thread_id)` as the single-claim entry point. Fetch claim context, policy wording, and the exact system instructions through the backend. Use LangChain `create_agent` on OpenRouter with `openai/gpt-6-luna` and low reasoning effort by default, or the chosen `MODEL_NAME`. Give the model a structured decision to return, with the outcome, payout for an approval, relevant policy section, and a two- or three-sentence explanation. Have the runner submit the validated decision and request the payment when it is eligible. Keep these writes in the runner so a model reply cannot bypass the backend's workflow. Persist timestamped progress as each step happens, using short activity labels such as “Read policy wording” and “Recorded decision.” [LangChain structured output documentation](https://docs.langchain.com/oss/python/langchain/structured-output)
 

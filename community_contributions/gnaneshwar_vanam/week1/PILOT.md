@@ -1,6 +1,6 @@
-# UnderCover pilot — Week 1 Day 3
+# Phantom pilot — Week 1 Day 3
 
-My build of the UnderCover travel-insurance claims pilot.
+My build of the Phantom travel-insurance claims pilot.
 
 - **GitHub project:** [http://github.com/gnani4444/insurance_claims_agent/](http://github.com/gnani4444/insurance_claims_agent/)
 - **Plan:** [PLAN.md](PLAN.md)
@@ -8,7 +8,7 @@ My build of the UnderCover travel-insurance claims pilot.
 ## What I built
 
 - A FastAPI and SQLite backend for the claims queue, claim details, workflow state, decisions, activity, handler sign-off and simulated payments.
-- An UnderCover Agent that reads claim context and instructions through the backend API, then approves, declines or refers a claim with a payout, explanation, policy reference and follow-up question when needed.
+- An Phantom Agent that reads claim context and instructions through the backend API, then approves, declines or refers a claim with a payout, explanation, policy reference and follow-up question when needed.
 - A React, Vite and TypeScript dashboard showing the queue, claim details, step-by-step agent activity, decision reasons and read-only instructions.
 - A separate evaluator for comparing recorded decisions and payouts with the queue answer key without exposing that key to the agent.
 

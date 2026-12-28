@@ -1,6 +1,6 @@
 # Plan: the pilot
 
-The pilot builds what `docs/SPEC.md` asks for: a backend that holds the claims, a dashboard where the team watches the queue and signs off big payouts, and the UnderCover Agent, which works a claim from start to decision.
+The pilot builds what `docs/SPEC.md` asks for: a backend that holds the claims, a dashboard where the team watches the queue and signs off big payouts, and the Phantom Agent, which works a claim from start to decision.
 
 The skeleton already has the checks, the hooks and a hello-world in each of `backend/`, `agent/`, `dashboard/` and `e2e/`. Every phase grows it, and no phase leaves it broken.
 
@@ -67,7 +67,7 @@ Errors: 404 for an unknown id, 409 when the claim is in the wrong state or the p
 
 ### Data
 
-SQLite at `backend/undercover.db` (already git-ignored), or the path in `UNDERCOVER_DB`. The backend seeds it from `data/` when the file does not exist: `claims`, `policies`, `plans`, `customers` (name and claim history only), `handlers` and the company settings (the $1,000 limit). A `steps` table holds the activity. The wording is read from `data/policy_wording.md`. `uv run -m backend.seed` rebuilds the database from scratch, which gives a fresh queue of 25 waiting claims.
+SQLite at `backend/phantom.db` (already git-ignored), or the path in `PHANTOM_DB`. The backend seeds it from `data/` when the file does not exist: `claims`, `policies`, `plans`, `customers` (name and claim history only), `handlers` and the company settings (the $1,000 limit). A `steps` table holds the activity. The wording is read from `data/policy_wording.md`. `uv run -m backend.seed` rebuilds the database from scratch, which gives a fresh queue of 25 waiting claims.
 
 The lint rules are strict (complexity of 10, no magic numbers outside tests, no SQL built from strings, strict hooks and accessibility rules in the dashboard). I will shape the code to fit them and not turn any off.
 
@@ -79,14 +79,14 @@ The lint rules are strict (complexity of 10, no magic numbers outside tests, no 
 
 **Success criteria**
 
-- [x] `uv run -m backend.seed` creates `backend/undercover.db` and prints the counts: 25 claims, 50 policies, 49 customers, 3 plans, 3 handlers. Running it a second time prints the same counts.
+- [x] `uv run -m backend.seed` creates `backend/phantom.db` and prints the counts: 25 claims, 50 policies, 49 customers, 3 plans, 3 handlers. Running it a second time prints the same counts.
 - [x] After `npm run dev`, `curl localhost:8000/api/claims` returns 25 claims, all with `"status": "waiting"`, each with a `customer_name`.
 - [x] `curl localhost:8000/api/claims/CLM-1001` returns the story, 3 items, 4 documents and `null` for the decision fields.
 - [x] `curl localhost:8000/api/policies/POL-2001` returns plan `premium` with `per_item_limit` 300 and `deductible` 50.
 - [x] `curl localhost:8000/api/customers/CUS-3001/claim-history` returns the claim `CLM-0412` and no key named `email`, `phone`, `address` or `date_of_birth`.
-- [x] `curl localhost:8000/api/policy-wording` returns text that starts with `# UnderCover Travel Insurance: Policy Wording`.
+- [x] `curl localhost:8000/api/policy-wording` returns text that starts with `# Phantom Travel Insurance: Policy Wording`.
 - [x] `curl -i localhost:8000/api/claims/CLM-9999` returns 404.
-- [x] A test builds the database in a temporary file, so no test touches `backend/undercover.db`.
+- [x] A test builds the database in a temporary file, so no test touches `backend/phantom.db`.
 - [x] A test walks `app.openapi()` and fails for any operation without an `operationId`, with a multi-line description or with an optional parameter or body field.
 - [x] A test fails if any non-test source in `backend/` or `agent/` mentions `evals`, so the answer key stays out of reach.
 - [x] `npm run check:python` passes: ruff, pyright and pytest with coverage of 80% or more.
@@ -163,7 +163,7 @@ Structure: `api.ts` with the types and a typed fetch for each operation, a small
 
 ## Phase 5: Sign-off, and the end-to-end tests
 
-**Builds:** the sign-off panel on the claim page. For a claim that is `awaiting_signoff` it says the payout is on hold, lists the handlers from `list_handlers`, and has the button "Sign off and pay $X". Afterwards the page shows who signed off, when, and the payment. Then the Playwright tests, set up to run on their own ports and database (decision 9): the config starts the backend on 8100 with `UNDERCOVER_DB=e2e/e2e.db` after a fresh seed, starts the dashboard on 5273 pointing at it, and never reuses a running server. The Vite proxy target reads from an environment variable and keeps 8000 as its default.
+**Builds:** the sign-off panel on the claim page. For a claim that is `awaiting_signoff` it says the payout is on hold, lists the handlers from `list_handlers`, and has the button "Sign off and pay $X". Afterwards the page shows who signed off, when, and the payment. Then the Playwright tests, set up to run on their own ports and database (decision 9): the config starts the backend on 8100 with `PHANTOM_DB=e2e/e2e.db` after a fresh seed, starts the dashboard on 5273 pointing at it, and never reuses a running server. The Vite proxy target reads from an environment variable and keeps 8000 as its default.
 
 In the tests, the browser is the handler and the test's API calls play the agent, so no model is involved.
 
@@ -193,7 +193,7 @@ In the tests, the browser is the handler and the test's API calls play the agent
 - [x] `docs/STATUS.md` says what is built, how to run it (`npm run dev`, `npm run agent`, `uv run -m backend.seed`, `npm run check`), the ports and the databases, and lists the operations.
 - [x] `npm run check` passes. I report the results, with the Python and TypeScript coverage figures.
 - [x] The git log has one commit per phase, none made with `--no-verify`, and nothing is pushed.
-- [x] I leave `backend/undercover.db` freshly seeded, so your first run starts from 25 waiting claims.
+- [x] I leave `backend/phantom.db` freshly seeded, so your first run starts from 25 waiting claims.
 
 ---
 

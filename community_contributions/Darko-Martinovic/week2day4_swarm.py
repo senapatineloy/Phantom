@@ -85,7 +85,7 @@ def is_right(answer, expected):
 
 
 def mistake_cost(answer, expected):
-    """What the agent's answer costs UnderCover, against the handler's decision."""
+    """What the agent's answer costs Phantom, against the handler's decision."""
     if answer["decision"] == expected["decision"]:
         return abs(answer["payout"] - expected["payout"]) if answer["decision"] == "approve" else 0
     if answer["decision"] == "decline":
@@ -258,7 +258,7 @@ def stand_in(claim_id):
     return {"results": [{"claim_id": claim_id, "started": started, "finished": datetime.now()}]}
 
 
-INSTRUCTIONS = """You are a claims handler at UnderCover Travel Insurance.
+INSTRUCTIONS = """You are a claims handler at Phantom Travel Insurance.
 Decide the claim you are given, using the policy wording below and the customer's policy record.
 
 Choose one decision:
@@ -303,7 +303,7 @@ def record_decision(claim_id: str, rationale: str, decision: Literal["approve", 
 
 @tool(parse_docstring=True)
 def calculate_payout(policy_id: str, benefit: Benefit, lines: list[Line], paid_by_others: float = 0.0) -> Payout:
-    """Work out the payout on an approved claim with UnderCover's payout rules.
+    """Work out the payout on an approved claim with Phantom's payout rules.
 
     Args:
         policy_id: The customer's policy id

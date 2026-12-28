@@ -1,9 +1,9 @@
 {
-  "name": "undercover",
+  "name": "phantom",
   "version": 2,
   "managedBy": "CDK",
   "tags": {
-    "project": "undercover"
+    "project": "phantom"
   },
   "runtimes": [
     {
@@ -31,7 +31,7 @@
     },
     {
       "authorizerType": "ApiKeyCredentialProvider",
-      "name": "UNDERCOVER_API_KEY"
+      "name": "PHANTOM_API_KEY"
     },
     {
       "authorizerType": "ApiKeyCredentialProvider",

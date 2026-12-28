@@ -2,7 +2,7 @@
 
 Everyday analogies for the ideas in the Week 1 labs, to read alongside the notebooks. Each one names the lab and the cell it goes with. An analogy is a simplification, so where it breaks down, the lab is right.
 
-## Week 1 Day 2: Introducing UnderCover
+## Week 1 Day 2: Introducing Phantom
 
 ### Reminder: the Chat Completions API
 

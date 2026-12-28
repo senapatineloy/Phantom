@@ -13,7 +13,7 @@ Key choices:
 - **The activity timeline comes from the tools, not the model.** Each tool records a timeline step when it runs, so the steps a maintainer sees are always accurate and complete.
 - **Merging is simulated.** "Merge" means the backend records the pull request as merged. There's no GitHub integration.
 - **The dashboard polls rather than streams.** While a review is in progress, the detail view re-fetches once a second. This is simple and good enough for the pilot.
-- **SQLite is a working copy.** The backend builds `backend/undercover.db` (gitignored) from `data/contributions/` on first start. `POST /api/reset` rebuilds it, which keeps the end-to-end tests repeatable.
+- **SQLite is a working copy.** The backend builds `backend/phantom.db` (gitignored) from `data/contributions/` on first start. `POST /api/reset` rebuilds it, which keeps the end-to-end tests repeatable.
 
 Statuses follow `docs/BRAND.md`: `waiting`, `in_progress`, `waiting_for_signoff` and `decided`. Decisions are `accept`, `request_changes` and `refer`.
 

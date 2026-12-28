@@ -8,7 +8,7 @@ This file sums up the changes described in the four documents in this folder:
 
 | File | What it is |
 |---|---|
-| `HARNESS.md` | The brief: get the UnderCover Agent ready for harder claims |
+| `HARNESS.md` | The brief: get the Phantom Agent ready for harder claims |
 | `PLAN_HARNESS.md` | The six-phase plan that builds the brief |
 | `HUMAN_REVIEW_HARNESS.md` | A human code review of the result, and the fixes it asks for |
 | `PROCESS.md` | The working process: checks, planning, implementing, reviewing and rules |
@@ -57,7 +57,7 @@ Every success criterion in all six phases is ticked off.
 The review found the harness code unfit for a PR and asked for these fixes:
 
 1. **Hard-coded URLs and mixed error handling.** There are over 20 hard-coded URLs across `AgentRunner.cs`, `QueueAgent.cs` and `ClaimAgent.cs`, failures are handled in several different ways, and a raw `HttpClient` is passed down the chain.
-2. **Classes mix their jobs.** API calls, orchestration and business rules are mixed together, with duplicated private response records. Fix: add a typed API client (`UnderCoverApiClient`) that holds every backend call, its records and the base URL.
+2. **Classes mix their jobs.** API calls, orchestration and business rules are mixed together, with duplicated private response records. Fix: add a typed API client (`PhantomApiClient`) that holds every backend call, its records and the base URL.
 3. **The harness is mixed with domain code.** Move the harness into `Harness/` and the tools into `Tools/` as ordinary methods. Pass state through a `RunContext` in an `IServiceProvider` given to `ChatClientBuilder.Build(services)`, not through local functions that capture state.
 4. **The instructions are scripts.** `claim_instructions.md` and `queue_instructions.md` are step-by-step workflows. Rewrite them as goals.
 

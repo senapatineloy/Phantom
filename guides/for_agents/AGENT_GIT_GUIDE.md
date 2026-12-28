@@ -15,7 +15,7 @@ Ed often encourages students to share their work with a PR that adds it to `comm
 The student cloned `ed-donner/undercover`, so `origin` is Ed's repo. Keep it as `origin`: the course pulls from it and reads Ed's branches as `origin/<branch>`. Add the student's fork as a second remote to push to.
 
 1. On GitHub, the student forks https://github.com/ed-donner/undercover to their own account, leaving **Copy the main branch only** ticked.
-2. Add the fork: `git remote add fork https://github.com/<username>/undercover.git`
+2. Add the fork: `git remote add fork https://github.com/<username>/phantom.git`
 3. Check with `git remote -v`: `origin` is `ed-donner/undercover` and `fork` is the student's.
 
 If `origin` is already the student's fork, because they cloned the fork, add Ed's repo with `git remote add upstream https://github.com/ed-donner/undercover.git`. Then read `upstream` wherever this guide says `origin`, and `origin` wherever it says `fork`.
@@ -76,7 +76,7 @@ Afterwards, go back to the branch the student was working on with `git checkout 
 
 When the work is bigger than that, such as the student's own version of a build, the PR adds a single Markdown file instead, in `community_contributions/` or a folder inside it. It describes the change and the student's takeaways, and links to the work in their fork.
 
-1. Push the branch with the work to the fork: `git push -u fork <their-branch>`. The link is `https://github.com/<username>/undercover/tree/<their-branch>`.
+1. Push the branch with the work to the fork: `git push -u fork <their-branch>`. The link is `https://github.com/<username>/phantom/tree/<their-branch>`.
 2. Make the PR with the Markdown file alone, following steps 2 and 4.
 
 ### 6. A fix to a bug in the repo

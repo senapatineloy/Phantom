@@ -1,4 +1,4 @@
-# Week 1 Day 3: the UnderCover pilot
+# Week 1 Day 3: the Phantom pilot
 
 My build of the pilot, planned and built with Claude Code from `docs/SPEC.md`.
 
@@ -8,7 +8,7 @@ The code is on my fork: https://github.com/marcusmayo/undercover/tree/week1day3-
 
 - **Backend:** FastAPI on SQLite, seeded from `data/` without reading `data/evals/`. The rules are enforced in code, not in the prompt: one decision per claim, a payment only for the approved payout, and a payout over $1,000 can't be paid until a handler signs off, even if the agent tries.
 - **Agent:** LangChain's `create_agent` on OpenRouter. It reads the claim, policy, claim history and policy wording only through the API, records a decision and pays approvals up to $1,000. Its instructions are served by the backend, so the dashboard shows exactly what the agent gets. Each step is posted to the backend as it happens.
-- **Dashboard:** React and Vite in the UnderCover brand, light and dark. The queue with a count per state, each claim in full with the agent's decision, reason and policy section, its steps live while it works, and sign-off for large payouts. It refreshes on its own.
+- **Dashboard:** React and Vite in the Phantom brand, light and dark. The queue with a count per state, each claim in full with the agent's decision, reason and policy section, its steps live while it works, and sign-off for large payouts. It refreshes on its own.
 - **Checks:** 49 Python tests, 20 dashboard tests and 5 Playwright tests. The end-to-end tests run their own backend and database and play the agent's part through the API, so no test calls a model.
 
 ## Running the whole queue

@@ -1,6 +1,6 @@
-# UnderCover pilot: Dennis Otto
+# Phantom pilot: Dennis Otto
 
-My pilot build of UnderCover, following the plan in [PLAN.md](PLAN.md).
+My pilot build of Phantom, following the plan in [PLAN.md](PLAN.md).
 
 **Code:** https://github.com/Dennotto2007/undercover/tree/week1day3-DennisOtto
 
@@ -8,7 +8,7 @@ My pilot build of UnderCover, following the plan in [PLAN.md](PLAN.md).
 
 1. Backend records and the read API
 2. Decisions, the payment block and sign-off
-3. The UnderCover Agent and a worker that runs claims one at a time
+3. The Phantom Agent and a worker that runs claims one at a time
 4. Dashboard pages, in light and dark modes
 5. Run agent, live steps and sign-off in the dashboard
 6. A real-model smoke check and the final documents

@@ -1,13 +1,13 @@
 # Plan: the claims pilot
 
-The pilot gives UnderCover's handlers a claims platform with three parts. The backend holds the queue and enforces the rules. The UnderCover Agent decides claims from the policy wording. The dashboard shows the queue, each claim in full, the agent's work step by step, and its instructions.
+The pilot gives Phantom's handlers a claims platform with three parts. The backend holds the queue and enforces the rules. The Phantom Agent decides claims from the policy wording. The dashboard shows the queue, each claim in full, the agent's work step by step, and its instructions.
 
 This plan works from `docs/SPEC.md`, `docs/TECH_STACK.md` and the skeleton described in `docs/STATUS.md`. It adds no new Python or npm dependencies.
 
 ## How it fits together
 
 ```
-data/*.json ──seed──▶ SQLite (backend/undercover.db)
+data/*.json ──seed──▶ SQLite (backend/phantom.db)
                               ▲
                               │
 dashboard (React) ───/api───▶ backend (FastAPI) ◀───/api─── agent (create_agent, OpenRouter)
@@ -62,7 +62,7 @@ An unknown id returns 404. Invalid input returns 422. An operation the claim's s
 
 **What it builds**
 
-- `backend/db.py`: the SQLite database at the path in `UNDERCOVER_DB`, by default `backend/undercover.db` (already ignored by git). It creates the tables and, when the database is empty, seeds it from `data/claims.json`, `policies.json`, `customers.json` and `handlers.json`, with every claim waiting. The backend seeds on startup if needed.
+- `backend/db.py`: the SQLite database at the path in `PHANTOM_DB`, by default `backend/phantom.db` (already ignored by git). It creates the tables and, when the database is empty, seeds it from `data/claims.json`, `policies.json`, `customers.json` and `handlers.json`, with every claim waiting. The backend seeds on startup if needed.
 - `npm run reset` (`uv run -m backend.db`): deletes the database and seeds it again, to start the pilot over.
 - The read operations: `list_claims`, `get_claim`, `get_policy`, `get_claim_history` and `list_handlers`. The queue is ordered by submission date, then claim id. A claim comes back with its customer's name, and with null decision fields until it's decided.
 - A pytest fixture that gives each test its own freshly seeded database in a temporary folder.
@@ -103,7 +103,7 @@ An unknown id returns 404. Invalid input returns 422. An operation the claim's s
 - [x] Against the dev backend with curl: start CLM-1002, approve $1,150.00, then try to pay $1,150.00. The payment returns 409 and the claim shows `waiting_for_sign_off` and unpaid. Sign off as HND-01, and the claim shows `decided`, paid $1,150.00. Then `npm run reset`.
 - [x] `npm run check:python` passes with coverage of at least 80%.
 
-## Phase 3: The UnderCover Agent
+## Phase 3: The Phantom Agent
 
 **What it builds**
 
@@ -135,10 +135,10 @@ An unknown id returns 404. Invalid input returns 422. An operation the claim's s
 **What it builds**
 
 - The brand: Instrument Sans, Instrument Serif and JetBrains Mono from Google Fonts, and the brand colors as CSS variables. Light and dark mode follow the system setting: a `#F0F4F5` page with white panels, or a `#04232E` page with black panels. Panels are rounded with no outlines. JetBrains Mono is used for claim ids, amounts and dates.
-- The page frame: the UnderCover name with a short tagline in Instrument Serif, and links to the Queue and the Instructions. Pages are addressed with the URL hash (`#/`, `#/claims/CLM-1001`, `#/instructions`), which avoids adding a router.
+- The page frame: the Phantom name with a short tagline in Instrument Serif, and links to the Queue and the Instructions. Pages are addressed with the URL hash (`#/`, `#/claims/CLM-1001`, `#/instructions`), which avoids adding a router.
 - `dashboard/src/api.ts`, with typed calls for each operation, and a small hook that fetches data and refreshes it every 2 seconds.
 - The queue page: four tiles with the number of claims in each state, and a table listing claim, customer, type, submitted date, amount claimed, state, decision and payout. Amounts are shown in US dollars, such as $1,150.00. Each claim id links to its page. If the backend can't be reached, the page says so.
-- End-to-end tests on their own servers. Playwright starts a backend on port 8001 with its own database, `e2e/undercover.db`, reset before each run, and a dashboard on port 5174 that sends its API calls to that backend. That way `npm run check` never changes your dev data, and it works while `npm run dev` is running. The health test is replaced by a queue test.
+- End-to-end tests on their own servers. Playwright starts a backend on port 8001 with its own database, `e2e/phantom.db`, reset before each run, and a dashboard on port 5174 that sends its API calls to that backend. That way `npm run check` never changes your dev data, and it works while `npm run dev` is running. The health test is replaced by a queue test.
 
 **Success criteria**
 

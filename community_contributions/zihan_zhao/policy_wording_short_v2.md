@@ -1,4 +1,4 @@
-# UnderCover Travel Insurance: Policy Wording, short version
+# Phantom Travel Insurance: Policy Wording, short version
 
 US dollars. See policy record for plan, add-ons, trip dates and cost, and travelers.
 

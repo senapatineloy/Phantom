@@ -1,4 +1,4 @@
-# UnderCover Agent harness plan
+# Phantom Agent harness plan
 
 This plan follows `docs/HARNESS.md` and builds on the pilot in `docs/STATUS.md`. In the pilot, our code organizes the work: the CLI loops over the queue, the runner hands the model the whole claim and the whole policy wording, and a claim that crashes partway can stay **In progress**. In the harness, the agent organizes its own work:
 

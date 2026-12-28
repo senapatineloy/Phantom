@@ -1,6 +1,6 @@
 # Plan: the claims pilot
 
-This plan builds what `docs/SPEC.md` asks for: the UnderCover Agent works the claims queue from the command line, and the handlers follow its work on the dashboard. It starts from the skeleton in `docs/STATUS.md` and takes six phases, each building on the last.
+This plan builds what `docs/SPEC.md` asks for: the Phantom Agent works the claims queue from the command line, and the handlers follow its work on the dashboard. It starts from the skeleton in `docs/STATUS.md` and takes six phases, each building on the last.
 
 ## Approach
 
@@ -30,7 +30,7 @@ Success criteria:
 - [x] `data/claims.json` has 25 claims, and `data/` matches the reference project file for file (`git diff --no-index` shows nothing)
 - [x] A commit with a deliberately misformatted C# file is rejected by the hook; the fixed file commits
 - [x] `npm run check` passes, and the .NET coverage step fails when the threshold is raised above actual coverage in a scratch run (then restored)
-- [x] `dotnet test` creates and drops its test database; `sqllocaldb` shows no leftover `UnderCover_Test_*` databases
+- [x] `dotnet test` creates and drops its test database; `sqllocaldb` shows no leftover `Phantom_Test_*` databases
 
 ## Phase 2: Domain model, seeding and the read API
 
@@ -92,7 +92,7 @@ Success criteria:
 - [x] Invalid input (unknown decision, negative payout, approve with $0.00, unknown handler) returns 400
 - [x] Backend coverage is at least 80%
 
-## Phase 4: The UnderCover Agent
+## Phase 4: The Phantom Agent
 
 Build the agent and its two command-line modes.
 
@@ -137,7 +137,7 @@ Success criteria:
 
 Lock the behavior down end to end and document it.
 
-- Playwright starts the backend against a fresh `UnderCover_E2E` database and the dashboard, and plays the agent's part through the API: start, steps, decision, payment.
+- Playwright starts the backend against a fresh `Phantom_E2E` database and the dashboard, and plays the agent's part through the API: start, steps, decision, payment.
 - Update `docs/STATUS.md` with what is built and every command, including both agent commands and how to reset the database. Keep `README.md` short.
 
 Success criteria:

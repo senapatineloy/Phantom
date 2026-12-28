@@ -1,4 +1,4 @@
-# Parth Shukla's UnderCover pilot
+# Parth Shukla's Phantom pilot
 
 I built the Week 1 claims pilot with a FastAPI/SQLite backend, a LangChain agent on OpenRouter, and a React dashboard. After trying the queue, I extended the pilot to make claim outcomes clearer, let handlers resolve uncertain cases, and recover from stalled agent runs.
 

@@ -10,7 +10,7 @@ Answer each question with evidence (files, lines, counts):
    internals? Is each module's job clear from its name?
 2. List every way the code calls the backend. Count the hard-coded URLs and
    paths. Is configuration defined once?
-3. Is the agent harness separated from UnderCover's business details? Where
+3. Is the agent harness separated from Phantom's business details? Where
    do the tools live, and how do they get the run's state?
 4. For LangChain 1.x, list built-in features the code rebuilds by hand.
 5. Read backend/instructions/*.md. Do they give each agent a goal and its

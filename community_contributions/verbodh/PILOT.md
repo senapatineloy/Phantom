@@ -1,4 +1,4 @@
-# UnderCover pilot: VerBodh
+# Phantom pilot: VerBodh
 
 My build of the Week 1 Day 3 pilot, planned in `docs/PLAN.md` (copied here) and built with Claude Code.
 

@@ -1,4 +1,4 @@
-# Harness: the UnderCover Agent runs the queue
+# Harness: the Phantom Agent runs the queue
 
 Rongjun Geng, Week 1 Day 5.
 

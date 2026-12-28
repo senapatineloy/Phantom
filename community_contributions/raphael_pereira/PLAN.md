@@ -1,6 +1,6 @@
 # Plan: the claims pilot
 
-This plan builds the pilot in `docs/SPEC.md`: a backend that holds the claims queue and enforces the payment rule, the UnderCover Agent that works the queue, and a dashboard where the handlers watch it and sign off large payouts. It follows `docs/TECH_STACK.md`, `docs/CODE_STANDARDS.md`, `docs/PROCESS.md` and `docs/BRAND.md`.
+This plan builds the pilot in `docs/SPEC.md`: a backend that holds the claims queue and enforces the payment rule, the Phantom Agent that works the queue, and a dashboard where the handlers watch it and sign off large payouts. It follows `docs/TECH_STACK.md`, `docs/CODE_STANDARDS.md`, `docs/PROCESS.md` and `docs/BRAND.md`.
 
 ## The approach
 
@@ -33,7 +33,7 @@ When the agent tries to pay a claim over the limit, it gets a 403 explaining tha
 
 ### Data
 
-SQLite through Python's built-in `sqlite3`, with no ORM. The backend seeds the database from `data/` on startup when it is empty, and `uv run -m backend.seed` rebuilds it from scratch. The path is `UNDERCOVER_DB`, defaulting to `undercover.db` at the repo root (already ignored by git through `*.db`).
+SQLite through Python's built-in `sqlite3`, with no ORM. The backend seeds the database from `data/` on startup when it is empty, and `uv run -m backend.seed` rebuilds it from scratch. The path is `PHANTOM_DB`, defaulting to `phantom.db` at the repo root (already ignored by git through `*.db`).
 
 Claims, policies, customers, plans and handlers are nested records, so each table keeps its id and the columns we filter on (such as a claim's `status` and queue `position`) and holds the rest of the record as JSON. The pilot's own records, which are decisions, payments and agent steps, are ordinary columns. The policy wording is read from `data/policy_wording.md` and the agent's instructions from `backend/instructions.md`.
 
@@ -101,7 +101,7 @@ As the spec says, these are out of scope: the claims manual, sign-in, real payme
 
 Build `backend/db.py` (the connection, schema and seed), `backend/seed.py` (`uv run -m backend.seed`), `backend/models.py` (Pydantic models) and the read routes: `list_claims`, `get_claim`, `get_policy`, `get_claim_history`, `list_handlers`, `get_instructions` and `get_policy_wording`. Write a first draft of `backend/instructions.md`.
 
-- [x] `uv run -m backend.seed` creates `undercover.db` and prints the counts: 25 claims, 50 policies, 49 customers, 3 plans and 3 handlers
+- [x] `uv run -m backend.seed` creates `phantom.db` and prints the counts: 25 claims, 50 policies, 49 customers, 3 plans and 3 handlers
 - [x] `GET /api/claims` returns 25 claims in order from CLM-1001 to CLM-1025, all `waiting`
 - [x] `GET /api/claims/CLM-1001` returns the story, 3 items, 4 documents, the customer name Maya Patel, and no decision or payment
 - [x] `GET /api/policies/POL-2001` returns the Premium plan with its limits (such as a $50 deductible and a $300 per-item limit) and its add-ons
@@ -130,7 +130,7 @@ Add `start_claim`, `add_step`, `list_steps`, `decide_claim`, `pay_claim` and `si
 - [x] Manual check: with `npm run dev:backend` running, a sequence of `curl` calls on CLM-1002 (start, approve $1,100, pay, sign off) gives 200, 200, 403, 200, and `GET /api/claims/CLM-1002` shows it decided and paid. Then `uv run -m backend.seed` resets it
 - [x] `npm run check:python` passes with coverage of 80% or more
 
-## Phase 3: The UnderCover Agent
+## Phase 3: The Phantom Agent
 
 Rewrite `agent/main.py` (the model, the tools and `run`) and add `agent/__main__.py` (the command line). Finish `backend/instructions.md`.
 
@@ -173,12 +173,12 @@ Build the claim view: the claim in full, the policy and the history, the decisio
 
 Update the Playwright config to use its own servers and database, replace the health test with tests of the product, update `docs/STATUS.md`, and run the agent over the whole queue.
 
-- [x] `playwright.config.ts` starts a freshly seeded backend on port 8001 with `UNDERCOVER_DB` set to an e2e database, and Vite on port 5174 proxying to it. Both work on Windows
+- [x] `playwright.config.ts` starts a freshly seeded backend on port 8001 with `PHANTOM_DB` set to an e2e database, and Vite on port 5174 proxying to it. Both work on Windows
 - [x] E2E: the queue shows 25 claims and the state tiles
 - [x] E2E: a claim driven through the API (start, steps, decline) shows its steps, the decision and its reasons on the claim view
 - [x] E2E: a claim approved over $1,000, with a pay attempt refused through the API, shows Waiting for sign-off. Signing off in the browser shows it paid and decided
 - [x] E2E: the instructions page shows the instructions and the policy wording
-- [x] `npm run e2e` passes while `npm run dev` is also running, and leaves `undercover.db` unchanged
+- [x] `npm run e2e` passes while `npm run dev` is also running, and leaves `phantom.db` unchanged
 - [ ] Not run: OpenRouter returned 402 for low credits on GPT-6 Luna, and the free model's daily allowance is too small for 25 claims. Live run (25 claims, well under a dollar on GPT-6 Luna): after `uv run -m backend.seed`, `uv run -m agent` works all 25 claims in order. Each one ends decided or waiting for sign-off, with reasons and a policy section, and no claim over $1,000 is paid without sign-off
 - [x] `docs/STATUS.md` describes what is built and lists the commands: `npm run dev`, `uv run -m backend.seed`, `uv run -m agent`, `uv run -m agent CLM-1001`, `npm run check` and `npm run e2e`
 - [x] `npm run check` passes in full

@@ -1,4 +1,4 @@
-"""Feyisa Diba's Week 2 Day 2 assignment: the UnderCover agent with a memory, five ways.
+"""Feyisa Diba's Week 2 Day 2 assignment: the Phantom agent with a memory, five ways.
 
 The notebook week2day2_memory.ipynb explains the experiments and analyses them. This module holds the agents,
 their tools and the runs, so that the runs can also go from the command line, each saved to
@@ -101,7 +101,7 @@ luna = ChatOpenAI(
     rate_limiter=rate_limiter,
 )
 
-INSTRUCTIONS = """You are a claims handler at UnderCover Travel Insurance.
+INSTRUCTIONS = """You are a claims handler at Phantom Travel Insurance.
 Decide the claim you are given, using the policy wording below and the customer's policy record.
 
 Choose one decision:
@@ -176,7 +176,7 @@ def record_decision(claim_id: str, rationale: str, decision: Literal["approve", 
 
 @tool(parse_docstring=True)
 def calculate_payout(policy_id: str, benefit: Benefit, lines: list[Line], paid_by_others: float = 0.0) -> Payout:
-    """Work out the payout on an approved claim with UnderCover's payout rules.
+    """Work out the payout on an approved claim with Phantom's payout rules.
 
     Args:
         policy_id: The customer's policy id
@@ -274,7 +274,7 @@ def append_note(customer_id, line):
 def start_notes(carried=()):
     """A fresh working copy of the notes for a run: the seed notes, then any lines carried over from earlier runs."""
     global notes_folder
-    notes_folder = Path(tempfile.mkdtemp(prefix="undercover_notes_"))
+    notes_folder = Path(tempfile.mkdtemp(prefix="phantom_notes_"))
     for customer_id, text in SEED_NOTES.items():
         (notes_folder / f"{customer_id}.md").write_text(text, encoding="utf-8")
     for customer_id, line in carried:
@@ -283,7 +283,7 @@ def start_notes(carried=()):
 
 @tool(parse_docstring=True)
 def read_customer_notes(customer_id: str) -> str:
-    """Read UnderCover's notes on a customer, written by handlers and on earlier claims.
+    """Read Phantom's notes on a customer, written by handlers and on earlier claims.
 
     Args:
         customer_id: The customer's id, such as CUS-3301
@@ -347,7 +347,7 @@ async def find_tool(memory):
 
 # The stretch challenge: a research sub-agent with qdrant-find and the notes tools
 
-RESEARCH_INSTRUCTIONS = """You are a research assistant at UnderCover Travel Insurance. You help the claims handlers by searching UnderCover's memory and by keeping its notes on customers.
+RESEARCH_INSTRUCTIONS = """You are a research assistant at Phantom Travel Insurance. You help the claims handlers by searching Phantom's memory and by keeping its notes on customers.
 - To look something up, search the memory, and try another query if the first finds nothing on it. Reply with what you found, quoted word for word with any dates, and say so plainly if you found nothing.
 - When you are asked for a customer's notes, read them and quote them in full.
 - When you are asked to add a note to a customer's notes, add it as it was given to you.
@@ -383,7 +383,7 @@ def searches_in(messages):
 
 @tool(parse_docstring=True)
 async def research(request: str) -> str:
-    """Ask UnderCover's research assistant, who searches UnderCover's memory and keeps its notes on customers.
+    """Ask Phantom's research assistant, who searches Phantom's memory and keeps its notes on customers.
 
     Args:
         request: What you need: the products, events or places to look up, with any dates that matter; or a customer's id, for their notes; or a note to add to a customer's notes
@@ -498,7 +498,7 @@ def is_right(answer, expected):
 
 
 def mistake_cost(answer, expected):
-    """What the agent's answer costs UnderCover, against the handler's decision."""
+    """What the agent's answer costs Phantom, against the handler's decision."""
     if answer["decision"] == expected["decision"]:
         return abs(answer["payout"] - expected["payout"]) if answer["decision"] == "approve" else 0
     if answer["decision"] == "decline":
@@ -516,7 +516,7 @@ def found_fact(answer, expected):
 
 
 def relayed_fact(answer, expected):
-    """For a claim that needs a fact, whether the research assistant's replies passed it on to the UnderCover agent."""
+    """For a claim that needs a fact, whether the research assistant's replies passed it on to the Phantom agent."""
     if not expected["needs"] or not answer["research_calls"]:
         return None
     replies = " ".join(exchange["reply"] for exchange in json.loads(answer["research"]))
@@ -620,7 +620,7 @@ def dataset_items():
     try:
         return langfuse.get_dataset(DATASET).items
     except Exception:
-        langfuse.create_dataset(name=DATASET, description="UnderCover's even harder claims with the handlers' decisions")
+        langfuse.create_dataset(name=DATASET, description="Phantom's even harder claims with the handlers' decisions")
         for claim in claims:
             label = labels[claim["claim_id"]]
             langfuse.create_dataset_item(

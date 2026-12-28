@@ -1,4 +1,4 @@
-# UnderCover Travel Insurance: Policy Wording, shorter version
+# Phantom Travel Insurance: Policy Wording, shorter version
 
 All amounts are in US dollars. Limits are by plan: Economy, Premium, First.
 

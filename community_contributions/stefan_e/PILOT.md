@@ -1,4 +1,4 @@
-# UnderCover Insights · Would you raise the $1,000 limit?
+# Phantom Insights · Would you raise the $1,000 limit?
 
 *Stefan · Week 1, Day 3*
 
@@ -35,8 +35,8 @@ The simulator applies both rules to the same approvals, including claims already
 With the Week 1 tools installed, stop any other pilot using ports 8000 and 5173. From a folder outside your course repo, clone my branch into a separate directory.
 
 ```sh
-git clone --branch week1day3-stefan_e --single-branch https://github.com/Sewald001/undercover.git undercover-insights
-cd undercover-insights
+git clone --branch week1day3-stefan_e --single-branch https://github.com/Sewald001/undercover.git phantom-insights
+cd phantom-insights
 uv sync
 npm install
 npm run dev
@@ -44,7 +44,7 @@ npm run dev
 
 Open [Insights](http://localhost:5173/#/insights). A fresh copy starts with 25 waiting claims. Pick either route to see decisions.
 
-- **Run the queue.** Set `OPENROUTER_API_KEY` in the new folder’s `.env` as in the course setup. In a second terminal in `undercover-insights`, run `uv run -m agent`. Model charges may apply. Your figures may differ from mine.
+- **Run the queue.** Set `OPENROUTER_API_KEY` in the new folder’s `.env` as in the course setup. In a second terminal in `phantom-insights`, run `uv run -m agent`. Model charges may apply. Your figures may differ from mine.
 - **Try one claim without a key.** In the [local API docs](http://127.0.0.1:8000/docs), use **Try it out** and **Execute** for each of the two POST operations below. Use `CLM-1003` as the claim ID both times.
 
   1. Run `/api/claims/{claim_id}/start`.

@@ -1,6 +1,6 @@
 # Plan: the claims pilot
 
-The pilot from `docs/SPEC.md` has three parts. The backend holds UnderCover's claims and enforces the payment rule. The UnderCover Agent works each claim through that backend. The dashboard lets handlers watch the queue, read each claim with the agent's decision and reasons, follow the agent step by step, sign off large payouts and read the agent's instructions.
+The pilot from `docs/SPEC.md` has three parts. The backend holds Phantom's claims and enforces the payment rule. The Phantom Agent works each claim through that backend. The dashboard lets handlers watch the queue, read each claim with the agent's decision and reasons, follow the agent step by step, sign off large payouts and read the agent's instructions.
 
 ## How the pieces fit
 
@@ -72,12 +72,12 @@ The documents leave these calls to me. Tell me if you want any of them changed b
 2. **The agent can change only the claim it was given.** Its `decide_claim` and `pay_claim` tools are built for each run with the claim id already filled in, so the model can't decide or pay a different claim, even by mistake. The read tools take ids, because the agent finds the policy and customer ids on the claim.
 3. **The agent sees the customer's claim history, not their personal details.** `get_claim_history` returns only the earlier claims on the customer's record. The dashboard's `get_customer` returns the full record for handlers. One customer, Oliver Grant (`CUS-3005`), has two claims in the queue, `CLM-1005` and `CLM-1006`. His history shows only the earlier claims on his record, so neither claim's outcome depends on which one the agent works first.
 4. **The decision cites a section by number.** `decide_claim` takes the section of the wording the decision rests on as a number from 1 to 12, and the backend rejects any other number. The claim page then shows that section's title and wording beside the agent's reason. The spec asks for "the relevant section of the policy", and showing the clause itself lets a handler check the reason against it.
-5. **The policy comes with its plan's limits.** `get_policy` returns the policy together with its plan's name, limits and deductible from `data/plans.json`, and the names of its add-ons. The agent works out payouts from exact numbers, and the dashboard shows "UnderCover Premium" rather than `premium`. The wording's table has the same numbers.
+5. **The policy comes with its plan's limits.** `get_policy` returns the policy together with its plan's name, limits and deductible from `data/plans.json`, and the names of its add-ons. The agent works out payouts from exact numbers, and the dashboard shows "Phantom Premium" rather than `premium`. The wording's table has the same numbers.
 6. **The full policy wording.** The agent works from `data/policy_wording.md`, version 2026.1. `data/policy_wording_short.md` is for the labs. The claims manual, `data/knowledge.json`, `data/security/` and `data/evals/` stay out of the product entirely.
-7. **SQLite through Python's built-in `sqlite3`**, with no new dependency. Policies, customers, plans and handlers are stored as JSON records keyed by id. Claims have columns for their status, decision, payment and sign-off, and steps have a table of their own. The database file is `backend/undercover.db`, set by `UNDERCOVER_DB` (your `.env` already uses `DATABASE_URL` for something else). The backend seeds an empty database on startup, and `uv run -m backend.seed` resets it.
+7. **SQLite through Python's built-in `sqlite3`**, with no new dependency. Policies, customers, plans and handlers are stored as JSON records keyed by id. Claims have columns for their status, decision, payment and sign-off, and steps have a table of their own. The database file is `backend/phantom.db`, set by `PHANTOM_DB` (your `.env` already uses `DATABASE_URL` for something else). The backend seeds an empty database on startup, and `uv run -m backend.seed` resets it.
 8. **Polling, not a live connection.** The dashboard asks for updates every 2 seconds. That's fast enough to follow the agent and much simpler than server-sent events or websockets.
 9. **No router library.** The dashboard has three pages, `/`, `/claims/<id>` and `/instructions`, chosen from the URL path, with plain links between them.
-10. **The end-to-end tests run on their own backend, dashboard and database** (ports 8001 and 5174, with `e2e/undercover.db`). That way `npm run check` never wipes the claims the agent has decided on your dev database.
+10. **The end-to-end tests run on their own backend, dashboard and database** (ports 8001 and 5174, with `e2e/phantom.db`). That way `npm run check` never wipes the claims the agent has decided on your dev database.
 11. **Re-running a claim.** Starting a claim that's waiting or in progress clears its earlier steps and starts again. A claim with a decision can't be started again until you reseed.
 
 ## Not in this plan
@@ -92,7 +92,7 @@ The documents leave these calls to me. Tell me if you want any of them changed b
 
 **Why first:** everything else reads through these operations, and the seed gives every later phase a known starting point.
 
-- [x] `uv run -m backend.seed` prints `Seeded 25 claims, 50 policies, 49 customers, 3 plans and 3 handlers.` and creates `backend/undercover.db`
+- [x] `uv run -m backend.seed` prints `Seeded 25 claims, 50 policies, 49 customers, 3 plans and 3 handlers.` and creates `backend/phantom.db`
 - [x] With no database file, starting the backend creates and seeds one. With a seeded database, a restart keeps its data.
 - [x] `GET /api/claims` returns 25 claims, `CLM-1001` to `CLM-1025`, all `waiting`, each with the customer's name, the claim type, the submitted date and the amount claimed
 - [x] `GET /api/claims/CLM-1001` returns the full claim: the story, 3 items, 4 documents, `amount_claimed` 420.0, and `decision`, `payment` and `sign_off` all null
@@ -136,7 +136,7 @@ Each criterion is a pytest test, and I'll also check the main ones with `curl` a
 The instructions state the goal and the rules, not a script of tool calls. The tools' own descriptions say what each one does.
 
 ```
-You are the UnderCover Agent. You decide travel insurance claims for UnderCover
+You are the Phantom Agent. You decide travel insurance claims for Phantom
 Travel Insurance the way one of its claims handlers would, by the policy
 wording alone.
 
@@ -162,7 +162,7 @@ payout waits for a handler's sign-off, so don't pay it.
 Amounts are in US dollars, written like $1,250.00.
 ```
 
-## Phase 3: the UnderCover Agent
+## Phase 3: the Phantom Agent
 
 **Builds:** `agent/main.py`, rebuilt around the claim, and `agent/__main__.py` for the command line.
 
@@ -238,7 +238,7 @@ The skeleton's health page goes, and its end-to-end test becomes a test of the q
 
 **Builds:**
 
-- Playwright on its own ports and database: a backend on 8001 with `UNDERCOVER_DB=e2e/undercover.db`, reseeded each time it starts, and a dashboard on 5174 that sends `/api` to it. The dashboard's proxy target comes from an environment variable, with 8000 as the default.
+- Playwright on its own ports and database: a backend on 8001 with `PHANTOM_DB=e2e/phantom.db`, reseeded each time it starts, and a dashboard on 5174 that sends `/api` to it. The dashboard's proxy target comes from an environment variable, with 8000 as the default.
 - End-to-end tests that each work on their own claim and set it up through the API, so no model is called
 - Then the agent works the whole queue live, and `docs/STATUS.md` gets its final update
 

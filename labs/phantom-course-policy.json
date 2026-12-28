@@ -53,7 +53,7 @@
       ],
       "Resource": [
         "arn:aws:iam::*:role/cdk-*",
-        "arn:aws:iam::*:role/undercover*",
+        "arn:aws:iam::*:role/phantom*",
         "arn:aws:iam::*:role/AgentCore-*"
       ]
     },
@@ -63,7 +63,7 @@
       "Action": "iam:PassRole",
       "Resource": [
         "arn:aws:iam::*:role/cdk-*",
-        "arn:aws:iam::*:role/undercover*",
+        "arn:aws:iam::*:role/phantom*",
         "arn:aws:iam::*:role/AgentCore-*"
       ],
       "Condition": {
@@ -98,10 +98,10 @@
       }
     },
     {
-      "Sid": "UndercoverLambda",
+      "Sid": "PhantomLambda",
       "Effect": "Allow",
       "Action": "lambda:*",
-      "Resource": "arn:aws:lambda:*:*:function:undercover*"
+      "Resource": "arn:aws:lambda:*:*:function:phantom*"
     },
     {
       "Sid": "ListLambdas",
@@ -188,7 +188,7 @@
       ],
       "Resource": [
         "arn:aws:secretsmanager:*:*:secret:bedrock-agentcore-identity!*",
-        "arn:aws:secretsmanager:*:*:secret:undercover*"
+        "arn:aws:secretsmanager:*:*:secret:phantom*"
       ]
     },
     {
@@ -216,7 +216,7 @@
       "Effect": "Allow",
       "Action": "logs:DeleteLogGroup",
       "Resource": [
-        "arn:aws:logs:*:*:log-group:/aws/lambda/undercover*",
+        "arn:aws:logs:*:*:log-group:/aws/lambda/phantom*",
         "arn:aws:logs:*:*:log-group:/aws/bedrock-agentcore/*"
       ]
     },

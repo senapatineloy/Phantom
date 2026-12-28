@@ -1,6 +1,6 @@
 # Plan: the claims pilot
 
-The pilot from `docs/SPEC.md`: a backend that holds UnderCover's records and enforces the sign-off rule, the UnderCover Agent that works the queue through the backend's API, and a dashboard where the handlers watch the queue, read each claim and its decision, follow the agent's steps, sign off large payouts and read the agent's instructions.
+The pilot from `docs/SPEC.md`: a backend that holds Phantom's records and enforces the sign-off rule, the Phantom Agent that works the queue through the backend's API, and a dashboard where the handlers watch the queue, read each claim and its decision, follow the agent's steps, sign off large payouts and read the agent's instructions.
 
 Six phases, each building on the last. The backend comes first because both the agent and the dashboard depend on its API, and the sign-off rule has to be enforced there, not in the agent. The agent comes before the dashboard, so the dashboard is built against real decisions and steps.
 
@@ -11,7 +11,7 @@ Six phases, each building on the last. The backend comes first because both the 
 - **The agent reaches everything through the API.** It has tools that read the claim, the policy, the customer and their claim history, and the policy wording. It records its decision and pays through the API too. Its instructions live in the backend, at `backend/instructions.md`. The agent fetches them at the start of each run, and the dashboard shows the same text read-only. The policy wording already has the plan table, so the agent needs no separate plans tool.
 - **The agent never sees the answer key.** The seed loads only the queue and the records it needs. It never opens `data/evals/`, and it leaves out `data/security/`. Nothing in `backend/` or `agent/` refers to either folder. The claims manual and `data/knowledge.json` stay out of the pilot, as the spec says.
 - **Steps are recorded as the agent works.** The agent streams its run and posts each step to the backend: what the model says, each tool call with its arguments, and the start of each tool's result. The dashboard polls while a claim is in progress. Polling every second or two is simpler than server-sent events and fast enough for a person watching.
-- **SQLite with the standard library's `sqlite3`.** The schema is small and needs no ORM. The database file is `backend/undercover.db` (already in `.gitignore` as `*.db`), or the path in `UNDERCOVER_DB`. Amounts are rounded to cents.
+- **SQLite with the standard library's `sqlite3`.** The schema is small and needs no ORM. The database file is `backend/phantom.db` (already in `.gitignore` as `*.db`), or the path in `PHANTOM_DB`. Amounts are rounded to cents.
 - **The end-to-end tests get their own database and ports** (backend on 8001, dashboard on 5174), seeded fresh for each run. Then `npm run check` never changes the data you're using with `npm run dev`, and never picks up servers you have running. Playwright's `webServer.env` sets the variables, which works on Windows as well as the Mac.
 - **The dashboard uses hash routes** (`#/`, `#/claims/CLM-1001`, `#/instructions`) and no router library. Three pages don't need one.
 - **The API follows the tech stack:** every operation has an `operation_id`, a one-line docstring and no optional inputs. A test checks this for every route, so it stays true as the API grows.
@@ -22,7 +22,7 @@ Six phases, each building on the last. The backend comes first because both the 
 
 **Why first:** everything else reads from here. Getting the records and their shapes right first means the agent's tools and the dashboard's pages can be built against a real API.
 
-- [x] `uv run -m backend.seed` creates `backend/undercover.db` with 25 claims, all `waiting`, in the order of `data/claims.json`, and running it again resets them
+- [x] `uv run -m backend.seed` creates `backend/phantom.db` with 25 claims, all `waiting`, in the order of `data/claims.json`, and running it again resets them
 - [x] A test shows the seed loads no claim from `data/security/`, and `grep -rn "evals\|security" backend agent` finds no reference to either folder outside that test
 - [x] `GET /api/claims` returns the 25 claims in queue order, each with its id, customer name, claim type, submitted date, amount claimed and state
 - [x] `GET /api/claims/CLM-1001` returns the claim in full: story, items, documents, policy, customer with earlier claims, and empty decision, steps and payment
@@ -46,7 +46,7 @@ Six phases, each building on the last. The backend comes first because both the 
 - [x] An API walk-through with `curl` takes CLM-1001 through start, step, decision and payment, and the claim shows `decided` with its payment
 - [x] pytest passes with coverage at 80% or more, and ruff and pyright are clean
 
-## Phase 3: The UnderCover Agent
+## Phase 3: The Phantom Agent
 
 **Builds:** the agent's tools on the API, its instructions, `run(claim_id, thread_id)` and the command line: `uv run -m agent` works every waiting claim in queue order, and `uv run -m agent CLM-1001` works one.
 

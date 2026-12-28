@@ -1,6 +1,6 @@
 # Week 2 Day 1 lab for ResumeScreener: a months tool against the model counting
 
-ResumeScreener is my own version of UnderCover: it screens job applications against a rubric instead of deciding claims. Ed's lab compares the agent working out a payout itself with a Python payout tool. In ResumeScreener the long calculation is counting months of experience for two knock-outs: K1 (36 months of engineering) and K2 (12 months shipping AI to real users). The code is on my fork, on the [`week1day3-shashankj` branch](https://github.com/shark79/undercover/tree/week1day3-shashankj/community_contributions/shashank-jams).
+ResumeScreener is my own version of Phantom: it screens job applications against a rubric instead of deciding claims. Ed's lab compares the agent working out a payout itself with a Python payout tool. In ResumeScreener the long calculation is counting months of experience for two knock-outs: K1 (36 months of engineering) and K2 (12 months shipping AI to real users). The code is on my fork, on the [`week1day3-shashankj` branch](https://github.com/shark79/undercover/tree/week1day3-shashankj/community_contributions/shashank-jams).
 
 ## 1. What changed
 

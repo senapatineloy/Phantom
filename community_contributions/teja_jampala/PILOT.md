@@ -1,6 +1,6 @@
-# UnderCover Pilot: Teja Jampala
+# Phantom Pilot: Teja Jampala
 
-My Week 1 Day 3 pilot build of UnderCover, following the plan in [PLAN.md](PLAN.md). I built it with Claude Code from `docs/SPEC.md`.
+My Week 1 Day 3 pilot build of Phantom, following the plan in [PLAN.md](PLAN.md). I built it with Claude Code from `docs/SPEC.md`.
 
 **Code:** https://github.com/tejajampala/undercover/tree/week1day3-tejajampala
 
@@ -8,7 +8,7 @@ My Week 1 Day 3 pilot build of UnderCover, following the plan in [PLAN.md](PLAN.
 
 1. **The backend's records:** SQLite seeded from `data/`, never from `data/evals/`, with read routes for the queue, claims, policies (with plan limits and add-ons), customers (with claim history), the policy wording and the handlers. `uv run -m backend.seed` resets the queue.
 2. **Decisions, payments and sign-off:** the $1,000 rule lives in the backend. `pay_claim` refuses a payout over the limit with a 403 until a handler signs off, and `sign_off_claim` makes the payment.
-3. **The UnderCover Agent:** `create_agent` with six thin tools over the API. It takes its instructions from `GET /api/instructions`. `run()` streams the agent and records every tool call, result and message as a step, so the model can't skip or fake the record of its work. `uv run -m agent` works the queue, and `uv run -m agent CLM-1001` works one claim.
+3. **The Phantom Agent:** `create_agent` with six thin tools over the API. It takes its instructions from `GET /api/instructions`. `run()` streams the agent and records every tool call, result and message as a step, so the model can't skip or fake the record of its work. `uv run -m agent` works the queue, and `uv run -m agent CLM-1001` works one claim.
 4. **The dashboard's queue and instructions:** React in the brand's fonts and colors, light and dark, with counts by status and the instructions page, read only.
 5. **The claim page:** the decision with its reason, policy section and payment, the agent's steps appearing as it works (polled every two seconds), and the sign-off for payouts over $1,000.
 6. **End to end with the real model:** a run on CLM-1001 and CLM-1003, then `npm run check` in full.

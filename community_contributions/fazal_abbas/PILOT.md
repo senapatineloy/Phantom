@@ -1,6 +1,6 @@
-# My UnderCover pilot (Week 1 Day 3)
+# My Phantom pilot (Week 1 Day 3)
 
-My build is on my fork: [FAbbas99/undercover, branch week1day3-FazalAbbas](https://github.com/FAbbas99/undercover/tree/week1day3-FazalAbbas). The plan I worked from is [PLAN.md](PLAN.md) in this folder.
+My build is on my fork: [FAbbas99/phantom, branch week1day3-FazalAbbas](https://github.com/FAbbas99/undercover/tree/week1day3-FazalAbbas). The plan I worked from is [PLAN.md](PLAN.md) in this folder.
 
 ## What I did
 
@@ -8,7 +8,7 @@ I asked my coding agent to plan the pilot from `docs/SPEC.md`, read the plan and
 
 1. Backend data and read operations (FastAPI on SQLite)
 2. Decisions, sign-off and the payment rule
-3. The UnderCover Agent, with four tools that all go through the backend
+3. The Phantom Agent, with four tools that all go through the backend
 4. The dashboard's queue and claim page
 5. Running the agent from the dashboard, live steps, sign-off and the agent's instructions
 6. End-to-end tests and the status doc

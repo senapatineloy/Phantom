@@ -1,6 +1,6 @@
 # Plan: the claims pilot
 
-This plan builds the pilot in `docs/SPEC.md`: a backend that holds UnderCover's claims, the UnderCover Agent that decides them, and a dashboard where the handlers watch the queue, read each decision, follow the agent as it works, and sign off large payouts.
+This plan builds the pilot in `docs/SPEC.md`: a backend that holds Phantom's claims, the Phantom Agent that decides them, and a dashboard where the handlers watch the queue, read each decision, follow the agent as it works, and sign off large payouts.
 
 It builds on the hello-world skeleton described in `docs/STATUS.md`. Each phase builds on the last, ends with every check green, and is committed.
 
@@ -9,7 +9,7 @@ It builds on the hello-world skeleton described in `docs/STATUS.md`. Each phase 
 These are the choices that shape the build. They are worth reviewing before implementation starts.
 
 1. **The backend is the only source of truth, and the agent is just another client of its API.** The agent reaches claims, policies, claim history, the policy wording and its own instructions only through HTTP calls, as `docs/TECH_STACK.md` requires. This means the rules that matter (the $1,000 sign-off, valid decisions) are enforced in one place, the backend, and hold no matter what the model does.
-2. **SQLite through Python's built-in `sqlite3` module**, with no ORM. The pilot has a handful of tables, and plain SQL keeps it simple. The database file (`backend/undercover.db`, already ignored by git) is created and seeded from `data/` the first time the backend starts. Deleting the file starts afresh. The path can be changed with the `UNDERCOVER_DB` environment variable, which the tests use to get a clean database each time.
+2. **SQLite through Python's built-in `sqlite3` module**, with no ORM. The pilot has a handful of tables, and plain SQL keeps it simple. The database file (`backend/phantom.db`, already ignored by git) is created and seeded from `data/` the first time the backend starts. Deleting the file starts afresh. The path can be changed with the `PHANTOM_DB` environment variable, which the tests use to get a clean database each time.
 3. **Records go in SQLite; fixed reference documents stay as files.** Claims, policies, customers, handlers, decisions, payments, sign-offs and the agent's steps live in the database. The plans, the company settings and the policy wording are read from `data/` at startup, because nothing in the pilot changes them.
 4. **`data/evals/` and `data/security/` are never loaded.** The seed reads a fixed list of files, so the answer key cannot reach the API, and therefore cannot reach the agent. A test guards this.
 5. **Personal data is kept to what the agent needs.** The agent can read a customer's earlier claims, but there is no API route that returns their phone, email, date of birth or address. The dashboard shows the customer's name only.
@@ -61,7 +61,7 @@ Errors use plain status codes with a short message: 404 for an unknown id, 409 f
 
 **Why first.** Everything else, the agent and the dashboard alike, reads these records. Getting the data model and the seed right first means the later phases only add behavior.
 
-**Shape.** `backend/db.py` opens the database, creates the tables and seeds them when the file is new. `backend/main.py` holds the routes, with Pydantic models for the responses. Tests use a temporary database through `UNDERCOVER_DB`.
+**Shape.** `backend/db.py` opens the database, creates the tables and seeds them when the file is new. `backend/main.py` holds the routes, with Pydantic models for the responses. Tests use a temporary database through `PHANTOM_DB`.
 
 Success criteria:
 
@@ -73,7 +73,7 @@ Success criteria:
 - [x] `curl -s localhost:8000/api/policy-wording` returns version `2026.1` and text that contains "How we work out your payment".
 - [x] A test asserts that no API response contains any claim id or text from `data/security/`, and that the seed's file list contains nothing under `data/evals/` or `data/security/`.
 - [x] `grep -rn "evals" backend agent --include=*.py` finds nothing outside tests.
-- [x] Restarting the backend keeps the database as it was; deleting `backend/undercover.db` and restarting reseeds it.
+- [x] Restarting the backend keeps the database as it was; deleting `backend/phantom.db` and restarting reseeds it.
 - [x] `npm run check:python` passes, with coverage at or above 80%.
 
 ## Phase 2: Decisions, payments and the sign-off rule
@@ -101,7 +101,7 @@ Success criteria:
 - [x] `return_to_queue` moves an in-progress claim back to `waiting`.
 - [x] `npm run check:python` passes, with coverage at or above 80%.
 
-## Phase 3: The UnderCover Agent
+## Phase 3: The Phantom Agent
 
 **What it builds.** The agent in `agent/`, built with LangChain's `create_agent` on OpenRouter, keeping the skeleton's model choice (`openai/gpt-6-luna` with low reasoning effort, or `MODEL_NAME`).
 
@@ -172,7 +172,7 @@ Success criteria:
 Success criteria:
 
 - [x] `npm run e2e` passes, with tests that: the queue shows 25 waiting claims; a claim page shows its story and documents; the instructions page shows the instructions; steps posted to a claim appear on its page; an approval over $1,000 shows as Waiting for sign-off, a direct payment is refused with 403, and signing off in the dashboard leaves it Decided and paid.
-- [x] Running `npm run e2e` twice in a row passes both times, and leaves `backend/undercover.db` unchanged.
+- [x] Running `npm run e2e` twice in a row passes both times, and leaves `backend/phantom.db` unchanged.
 - [x] The old health test is replaced or kept passing.
 - [x] `docs/STATUS.md` is up to date, and the README tells a new reader how to start the backend, the dashboard and the agent.
 - [x] `npm run check` passes in full.

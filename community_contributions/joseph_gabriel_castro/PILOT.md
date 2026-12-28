@@ -1,6 +1,6 @@
 # Week 1 Day 2 Pilot
 
-I customized the UnderCover pilot setup to reflect my preferences and clarify the tools and standards for the build.
+I customized the Phantom pilot setup to reflect my preferences and clarify the tools and standards for the build.
 
 ## What I changed
 

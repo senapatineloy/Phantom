@@ -1,6 +1,6 @@
 # Plan: the claims pilot
 
-From `docs/SPEC.md`. The pilot gives UnderCover a claims queue, a claim view for the handlers, and the UnderCover Agent, which works each claim from the policy wording and the customer's records. It goes in six phases, each building on the last. No sign-in, no real payments, no customer messages, and the agent never sees `data/evals/`.
+From `docs/SPEC.md`. The pilot gives Phantom a claims queue, a claim view for the handlers, and the Phantom Agent, which works each claim from the policy wording and the customer's records. It goes in six phases, each building on the last. No sign-in, no real payments, no customer messages, and the agent never sees `data/evals/`.
 
 ## Decisions I made
 
@@ -51,7 +51,7 @@ Success criteria:
 - [x] `pay_claim` with an amount different from the approved payout is rejected.
 - [x] `GET /api/claims/{id}` shows the decision, the reason, the policy section, the payout and the step log.
 
-## Phase 3: The UnderCover Agent
+## Phase 3: The Phantom Agent
 
 Build the agent with its tools, on `create_agent` and OpenRouter.
 

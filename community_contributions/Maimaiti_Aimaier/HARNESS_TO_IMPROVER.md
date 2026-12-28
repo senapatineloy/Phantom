@@ -1,4 +1,4 @@
-# Maimaiti Aimaier: UnderCover from the harness to the improver
+# Maimaiti Aimaier: Phantom from the harness to the improver
 
 My builds from Week 1 Day 5 to Week 2 Day 5 carry on from my pilot ([PILOT.md](PILOT.md)) on the `week1day3-omar` branch of my fork:
 https://github.com/omarkusan/undercover/tree/week1day3-omar
@@ -10,7 +10,7 @@ Each build went the same way: my coding agent wrote a plan from the day's brief,
 1. **The harness** ([PLAN_HARNESS.md](https://github.com/omarkusan/undercover/blob/week1day3-omar/docs/PLAN_HARNESS.md)): the agent looks up the claims manual and the policy wording section by section, puts a failed claim right on its own, and works the queue in one run with a to-do list on the dashboard.
 2. **Durable state** ([PLAN_DURABLE.md](https://github.com/omarkusan/undercover/blob/week1day3-omar/docs/PLAN_DURABLE.md)): the payout rules in the backend, every claim traced in Langfuse, our records on Supabase, and the claim agent as a hand-written LangGraph graph that saves its progress after every step. It waits for a handler's sign-off with `interrupt()`, and a small agent service picks the claim back up as soon as the handler signs off.
 3. **The swarm** ([PLAN_SWARM.md](https://github.com/omarkusan/undercover/blob/week1day3-omar/docs/PLAN_SWARM.md)): a dispatcher with no model that fans the claims out with `Send` to up to 25 claim agents at once, the cost and time of every claim, evaluations on copies of the labelled claims, and a scoreboard.
-4. **The improver** ([PLAN_IMPROVE.md](https://github.com/omarkusan/undercover/blob/week1day3-omar/docs/PLAN_IMPROVE.md)): handlers sign in with Supabase Auth, the claim agent's configuration is kept in versions, a judge grades each explanation, and an improver agent runs rounds of improvement from the dashboard. It proposes one change, waits for a senior handler to approve or reject it with a reason, and the backend keeps the new version or rolls it back by UnderCover's rule.
+4. **The improver** ([PLAN_IMPROVE.md](https://github.com/omarkusan/undercover/blob/week1day3-omar/docs/PLAN_IMPROVE.md)): handlers sign in with Supabase Auth, the claim agent's configuration is kept in versions, a judge grades each explanation, and an improver agent runs rounds of improvement from the dashboard. It proposes one change, waits for a senior handler to approve or reject it with a reason, and the backend keeps the new version or rolls it back by Phantom's rule.
 
 ## The runs
 

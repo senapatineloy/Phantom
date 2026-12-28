@@ -1,4 +1,4 @@
-# Karpathy guidelines for UnderCover's code standards
+# Karpathy guidelines for Phantom's code standards
 
 Four additions to `docs/CODE_STANDARDS.md` and `docs/PROCESS.md`, drawn from [Andrej Karpathy's observations](https://x.com/karpathy/status/2015883857489522876) on the mistakes coding agents make. Copy them into `docs/` at the start of a build day; Ed's branches carry his own versions of these files.
 
@@ -19,7 +19,7 @@ To try it in Claude Code:
 
 Then run `/andrej-karpathy-skills:karpathy-guidelines` in a session. The repo's README also shows how to add the guidelines to a project's `CLAUDE.md`, and how to use them in Cursor.
 
-The author warns that the guidelines favour caution over speed, so use judgment on trivial changes. That suits UnderCover, where `docs/` already sets the pace: plan, review, then build.
+The author warns that the guidelines favour caution over speed, so use judgment on trivial changes. That suits Phantom, where `docs/` already sets the pace: plan, review, then build.
 
 ## How the guidelines map onto Ed's docs
 

@@ -55,12 +55,12 @@ async def memory_search_tools():
     return [memory_tool for memory_tool in await client.get_tools() if memory_tool.name == "qdrant-find"]
 
 
-# The UnderCover agent, as in the lab
+# The Phantom agent, as in the lab
 
 http_client = httpx.AsyncClient(limits=httpx.Limits(max_keepalive_connections=0))
 luna = ChatOpenAI(model="openai/gpt-6-luna", base_url="https://openrouter.ai/api/v1", api_key=os.getenv("OPENROUTER_API_KEY"), reasoning_effort="low", timeout=120, max_retries=5, http_async_client=http_client)
 
-INSTRUCTIONS = """You are a claims handler at UnderCover Travel Insurance.
+INSTRUCTIONS = """You are a claims handler at Phantom Travel Insurance.
 Decide the claim you are given, using the policy wording below and the customer's policy record.
 
 Choose one decision:
@@ -107,7 +107,7 @@ def record_decision(claim_id: str, rationale: str, decision: Literal["approve", 
 
 @tool(parse_docstring=True)
 def calculate_payout(policy_id: str, benefit: Benefit, lines: list[Line], paid_by_others: float = 0.0) -> Payout:
-    """Work out the payout on an approved claim with UnderCover's payout rules.
+    """Work out the payout on an approved claim with Phantom's payout rules.
 
     Args:
         policy_id: The customer's policy id
@@ -155,7 +155,7 @@ def notes_file(customer_id):
 
 @tool(parse_docstring=True)
 def read_customer_notes(customer_id: str) -> str:
-    """Read UnderCover's notes on a customer: earlier calls, claims and anything still outstanding.
+    """Read Phantom's notes on a customer: earlier calls, claims and anything still outstanding.
 
     Args:
         customer_id: The customer's id, such as CUS-1234
@@ -180,7 +180,7 @@ def add_customer_note(customer_id: str, note: str) -> str:
     if not path.exists():
         path.write_text(f"# Customer notes: {customer_id}\n\n", encoding="utf-8")
     with path.open("a", encoding="utf-8") as notes:
-        notes.write(f"- {date.today().isoformat()} (UnderCover Agent): {note.strip()}\n")
+        notes.write(f"- {date.today().isoformat()} (Phantom Agent): {note.strip()}\n")
     return f"Added a note to {customer_id}"
 
 
@@ -225,7 +225,7 @@ def is_right(answer, expected):
 
 
 def mistake_cost(answer, expected):
-    """What the agent's answer costs UnderCover, against the handler's decision."""
+    """What the agent's answer costs Phantom, against the handler's decision."""
     if answer["decision"] == expected["decision"]:
         return abs(answer["payout"] - expected["payout"]) if answer["decision"] == "approve" else 0
     if answer["decision"] == "decline":

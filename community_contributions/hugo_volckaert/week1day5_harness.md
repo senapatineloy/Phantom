@@ -1,4 +1,4 @@
-# Week 1 Day 5: the UnderCover harness
+# Week 1 Day 5: the Phantom harness
 
 My build of the harness from `docs/HARNESS.md`, planned in `docs/PLAN_HARNESS.md` and built in six phases with Claude Code, on top of my pilot.
 

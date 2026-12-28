@@ -1,6 +1,6 @@
 # Plan: the claims pilot
 
-Builds `docs/SPEC.md` on the skeleton in `docs/STATUS.md`: a backend, a dashboard for handlers and the first UnderCover Agent. Six phases, each building on the last. Every phase ends with `npm run check` green and a commit.
+Builds `docs/SPEC.md` on the skeleton in `docs/STATUS.md`: a backend, a dashboard for handlers and the first Phantom Agent. Six phases, each building on the last. Every phase ends with `npm run check` green and a commit.
 
 ## Approach, and why
 
@@ -43,7 +43,7 @@ Builds `docs/SPEC.md` on the skeleton in `docs/STATUS.md`: a backend, a dashboar
 
 ## Phase 1: Backend data and read operations
 
-Builds the database, seeding from `data/` with `npm run seed` (`uv run -m backend.seed`), and every read operation in the table plus `reset_data`. Split into `backend/db.py` (SQLite and seeding), `backend/models.py` (Pydantic models) and `backend/main.py` (routes). Adds the database file to `.gitignore`. The database path comes from `UNDERCOVER_DB`, defaulting to `backend/undercover.db`, so tests use a temp file.
+Builds the database, seeding from `data/` with `npm run seed` (`uv run -m backend.seed`), and every read operation in the table plus `reset_data`. Split into `backend/db.py` (SQLite and seeding), `backend/models.py` (Pydantic models) and `backend/main.py` (routes). Adds the database file to `.gitignore`. The database path comes from `PHANTOM_DB`, defaulting to `backend/phantom.db`, so tests use a temp file.
 
 Success criteria:
 
@@ -53,7 +53,7 @@ Success criteria:
 - [x] `GET /api/claims` returns 25 claims in claim id order, each with its status and amount claimed
 - [x] `GET /api/claims/CLM-1001` returns the story, 3 items, 4 documents and no decision
 - [x] `GET /api/claims/CLM-1001/history` returns previous claims only: the response has no `address`, `phone`, `email` or `date_of_birth`
-- [x] `GET /api/policy-wording` starts with `# UnderCover Travel Insurance: Policy Wording`
+- [x] `GET /api/policy-wording` starts with `# Phantom Travel Insurance: Policy Wording`
 - [x] `GET /api/claims/CLM-9999` returns 404
 - [x] A test fails if any file in `backend/` mentions `evals` or `claims_manual`
 - [x] Every route has an `operation_id`, a one-line docstring and no optional inputs (a test checks this against `app.openapi()`)

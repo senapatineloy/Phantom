@@ -1,4 +1,4 @@
-# UnderCover pilot, by Aiman Kandakji
+# Phantom pilot, by Aiman Kandakji
 
 My own build of the Week 1 Day 3 pilot, made with Claude Code.
 

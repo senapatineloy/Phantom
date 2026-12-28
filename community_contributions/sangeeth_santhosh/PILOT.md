@@ -1,4 +1,4 @@
-# UnderCover Pilot
+# Phantom Pilot
 
 Repository: https://github.com/sangeeths29/undercover/tree/week1day3-sam
 
@@ -8,7 +8,7 @@ I directed Claude Code (Opus 5.5) to plan the pilot from `docs/SPEC.md`, reviewe
 
 - **Backend (`backend/`):** FastAPI and SQLite, seeded from `data/` with 25 claims, 50 policies, 49 customers and 3 handlers. A claim moves through `waiting`, `in_progress`, `waiting_for_sign_off` and `decided`. One `pay` function guards every payment. It refuses (403) a payout over $1,000 until a handler signs off, and refuses (409) any amount other than the approved payout.
 - **Agent (`agent/`):** LangChain `create_agent` on GPT-6 Luna at low reasoning through OpenRouter. Its six tools each make one API call: `get_claim`, `get_policy`, `get_claim_history`, `get_policy_wording`, `record_decision` and `pay_claim`. The backend serves its instructions, and every model message, tool call and result is posted as a step for the dashboard. A refusal from the backend comes back to the model as text, so a blocked payment doesn't crash the run.
-- **Dashboard (`dashboard/`):** React, Vite and strict TypeScript in UnderCover's brand, with light and dark mode. It has the queue with counts by status, and a claim page with the claim, policy, claim history, decision, payment, the agent's steps as they arrive, and a sign-off form for payouts over $1,000.
+- **Dashboard (`dashboard/`):** React, Vite and strict TypeScript in Phantom's brand, with light and dark mode. It has the queue with counts by status, and a claim page with the claim, policy, claim history, decision, payment, the agent's steps as they arrive, and a sign-off form for payouts over $1,000.
 - **Checks:** `npm run check` passes: 53 pytest tests at 99% coverage, 23 vitest tests at 100% statement coverage, and 7 Playwright tests, including a handler's whole journey from the queue through a sign-off. The Playwright tests run on their own servers and database, so they never touch the dev data.
 
 ## How it fits together
@@ -28,7 +28,7 @@ The agent worked all 25 claims in about 5 minutes: 15 approved, 6 declined and 4
 
 ## How it scored against the handlers
 
-UnderCover's handlers decided the same 25 claims by hand, and their answers are kept in `data/evals/`, out of the agent's reach. After the run, I scored the agent's decisions against them with the rules from the course's labs.
+Phantom's handlers decided the same 25 claims by hand, and their answers are kept in `data/evals/`, out of the agent's reach. After the run, I scored the agent's decisions against them with the rules from the course's labs.
 
 | Measure | Score |
 |---|---|

@@ -1,4 +1,4 @@
-# The UnderCover claims pilot, plus the claims manual
+# The Phantom claims pilot, plus the claims manual
 
 This is my Week 1 Day 3 build for Ed Donner's course, AI FDE: The Forward Deployed Engineer & Agentic AI Architect. I directed Claude Code through the course's process: "Please plan the pilot" wrote a six-phase plan with success criteria, and "Please implement the plan for the pilot" built it phase by phase, with tests and a commit for each phase. Afterwards I scored the agent on the held-out claims and improved its prompt.
 
@@ -9,15 +9,15 @@ The plan it followed: https://github.com/muz234/undercover/blob/week1day3-muz/do
 ## What I built
 
 ```
-dashboard (React, :5173) ──/api──▶ backend (FastAPI, :8000) ──▶ SQLite (undercover.db)
+dashboard (React, :5173) ──/api──▶ backend (FastAPI, :8000) ──▶ SQLite (phantom.db)
                                         ▲                       seeded from data/
-UnderCover Agent (LangChain create_agent on OpenRouter)
+Phantom Agent (LangChain create_agent on OpenRouter)
   HTTP only ────────────────────────────┘
 ```
 
 - **Backend:** FastAPI and SQLite. Every operation has an `operation_id`, a one-line docstring and no optional inputs, and a test checks this. It owns each claim's status, decision, payment and the agent's steps, and serves the agent's instructions, the policy wording and the claims manual.
 - **Agent:** `create_agent` on `openai/gpt-6-luna` at low effort, or the model in `MODEL_NAME`. Its tools call the backend API only: `get_claim`, `get_policy`, `get_plan`, `get_customer`, `get_policy_wording`, `get_claims_manual`, `record_decision` and `pay_claim`. Each tool call is posted to the claim as a step.
-- **Dashboard:** React, Vite and TypeScript in strict mode, in UnderCover's brand, light and dark. The queue, each claim in full with a Run agent button, the agent's steps as they happen and a sign-off form, and the agent's instructions, read only. The queue and claim pages refresh every 60 seconds.
+- **Dashboard:** React, Vite and TypeScript in strict mode, in Phantom's brand, light and dark. The queue, each claim in full with a Run agent button, the agent's steps as they happen and a sign-off form, and the agent's instructions, read only. The queue and claim pages refresh every 60 seconds.
 
 ## Things worth knowing
 

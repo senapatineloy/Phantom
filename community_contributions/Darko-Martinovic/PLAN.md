@@ -1,13 +1,13 @@
 # Plan: the claims pilot
 
-The pilot from `docs/SPEC.md`: a backend that holds UnderCover's records and enforces the rules, the UnderCover Agent that decides claims through the backend's API, and a dashboard where the handlers watch the queue, read decisions, follow the agent as it works, read its instructions, start and stop it, sign off large payouts and finish the claims it refers.
+The pilot from `docs/SPEC.md`: a backend that holds Phantom's records and enforces the rules, the Phantom Agent that decides claims through the backend's API, and a dashboard where the handlers watch the queue, read decisions, follow the agent as it works, read its instructions, start and stop it, sign off large payouts and finish the claims it refers.
 
 ## Approach
 
 - **The backend owns the rules.** The $1,000 sign-off limit is enforced in the payment operation, not in the agent's instructions, so a payment over the limit is refused even if the agent tries to pay. The agent's instructions only make it less likely to try.
 - **The agent sees only the API.** It reads claims, policies, customers, the policy wording and its own instructions through backend operations, and it records its decision and payment the same way. The backend seeds from `data/` but never reads `data/evals/` or `data/security/`, so neither the answer key nor the security claim can reach the agent.
 - **Steps are recorded as the agent works.** `run()` streams the agent and posts each tool call, tool result and reply to the backend. The dashboard polls for them, so a handler can watch a claim live without websockets.
-- **Simple storage.** SQLite through Python's standard `sqlite3` module, in one file (`backend/undercover.db`, already ignored by `.gitignore`). The path comes from the environment variable `UNDERCOVER_DB` when set, so tests and the end-to-end run each use their own database. Records keep the shape they have in `data/`, stored as JSON next to the columns the backend queries (ids and status).
+- **Simple storage.** SQLite through Python's standard `sqlite3` module, in one file (`backend/phantom.db`, already ignored by `.gitignore`). The path comes from the environment variable `PHANTOM_DB` when set, so tests and the end-to-end run each use their own database. Records keep the shape they have in `data/`, stored as JSON next to the columns the backend queries (ids and status).
 - **The agent runs from the command line or the dashboard.** `uv run -m agent CLM-1001` decides one claim and `uv run -m agent` works through every waiting claim. The dashboard's Run and Stop buttons do the same through the backend, which starts the agent as a separate process and stops it by ending that process. One agent run at a time keeps the queue simple: no two runs can work the same claim.
 - **Handlers finish referred claims.** A claim the agent refers waits for a handler, who approves it with a payout or declines it in the dashboard. Handlers can approve over $1,000 (`can_approve_over_limit` in `data/handlers.json`), so their approval pays straight away.
 
@@ -67,7 +67,7 @@ Every operation has an `operation_id`, a one-line docstring and no optional inpu
 - [x] `GET /api/claims/CLM-1001` returns the story, three items, four documents and no decision
 - [x] `GET /api/policies/POL-2001` returns the Premium plan with its limits, including the $50 deductible
 - [x] `GET /api/customers/CUS-3001` returns one previous claim, CLM-0412
-- [x] `GET /api/policy-wording` starts with `# UnderCover Travel Insurance: Policy Wording`
+- [x] `GET /api/policy-wording` starts with `# Phantom Travel Insurance: Policy Wording`
 - [x] `GET /openapi.json` shows every operation with its `operation_id` and summary
 - [x] `npm run check:python` passes
 
@@ -94,7 +94,7 @@ Every operation has an `operation_id`, a one-line docstring and no optional inpu
 - [x] Steps come back from `list_steps` in the order they were recorded
 - [x] `npm run check:python` passes
 
-## Phase 3: The UnderCover Agent
+## Phase 3: The Phantom Agent
 
 **Builds:** the agent in `agent/`, replacing the hello-world tools.
 
@@ -164,7 +164,7 @@ Every operation has an `operation_id`, a one-line docstring and no optional inpu
 
 **Builds:** Playwright tests on their own database and ports, a live agent run, and the docs.
 
-- `playwright.config.ts` starts the backend on port 8001 with `UNDERCOVER_DB` pointing at a fresh test database, and the dashboard on port 5174 with its `/api` proxy pointed at 8001, so the tests never touch the development data or reuse the servers from `npm run dev`.
+- `playwright.config.ts` starts the backend on port 8001 with `PHANTOM_DB` pointing at a fresh test database, and the dashboard on port 5174 with its `/api` proxy pointed at 8001, so the tests never touch the development data or reuse the servers from `npm run dev`.
 - End-to-end tests: the queue loads with 25 claims; a claim page opens from the queue; the sign-off flow and the referral flow, with the agent's decision set up through the API in the test so no model is called.
 - `docs/STATUS.md` describes what is built, how to run it, how to run the agent and how to reset the data.
 

@@ -28,25 +28,25 @@ Each step below says what has to be true when it's finished and how we'll check 
 
 This step sets up the app's tools on both routes, and step 2 adds the context layer's through the same two routes.
 
-1. When `UNDERCOVER_GATEWAY_URL` is set, the claim agent calls its tools as the Gateway's MCP tools, over streamable HTTP, signing every request with AWS Signature Version 4 for the `bedrock-agentcore` service, with the credentials and region the AWS CLI uses. The Gateway names each tool `<target>___<operation>`, and the targets are `undercover-app` for the app and `undercover-context` for the context layer (step 2).
-2. When it isn't set, the agent calls the app directly with its API key, as it does today, and the context layer at `UNDERCOVER_CONTEXT`, or `http://127.0.0.1:8006/mcp` when that isn't set, over MCP without signing.
+1. When `PHANTOM_GATEWAY_URL` is set, the claim agent calls its tools as the Gateway's MCP tools, over streamable HTTP, signing every request with AWS Signature Version 4 for the `bedrock-agentcore` service, with the credentials and region the AWS CLI uses. The Gateway names each tool `<target>___<operation>`, and the targets are `phantom-app` for the app and `phantom-context` for the context layer (step 2).
+2. When it isn't set, the agent calls the app directly with its API key, as it does today, and the context layer at `PHANTOM_CONTEXT`, or `http://127.0.0.1:8006/mcp` when that isn't set, over MCP without signing.
 3. Both routes give the model the same tools with the same names and inputs. The agent's own tools stay as thin layers over the Gateway's, and fill in what the agent already knows: the claim's id, its policy and its customer. The model can then act only on its own claim and read only its own customer's data (claims manual section 11), so `get_claim`, `get_policy`, `get_claim_history` and `calculate_payout` take no id from the model. Recording a decision still ends the agent's work through the graph's state.
 4. The model's tools and the payment go through the Gateway, so the Policy covers both. Everything else goes straight to the app with the key, as it does today: the agent's bookkeeping (starting a claim, its steps, model calls, work times and failures), the security check's read of the claim and its referral, the runs, the versions and the improver. These aren't the model's tools, and the agent's API document leaves them out.
 5. `get_claim` gives the model the same text on both routes, which is also what the security check reads.
 6. On both routes, when the app or the context layer refuses a tool call the model sees a refusal with its reason, as it does today, never an answer that looks like a success.
 7. When the Gateway refuses a tool call, which the MCP client raises as an error rather than returning as a result, the refusal is recorded on the claim as the Gateway's and the model gets it as a refusal, so the claim's work goes on.
 8. When the Gateway refuses the payment, which the graph makes rather than the model, the refusal is recorded on the claim and the claim waits for a handler's sign-off, as an approval over the limit does, so a handler can still pay it. The app gets an operation for this that only the agent's key can call, and that only moves an approved, unpaid claim in progress to waiting for sign-off. It's bookkeeping, so it stays off the Gateway. This happens only when the approval limit setting has been raised above the Gateway's Policy, and the sign-off panel then says that the Gateway refused the payment, rather than that the payout is over the approval limit.
-9. The agent reads `UNDERCOVER_GATEWAY_URL`, `UNDERCOVER_CONTEXT` and `UNDERCOVER_MEMORY_ID` when it builds a claim graph rather than when it's imported, so the command line, which loads `.env` after its imports, sees them.
+9. The agent reads `PHANTOM_GATEWAY_URL`, `PHANTOM_CONTEXT` and `PHANTOM_MEMORY_ID` when it builds a claim graph rather than when it's imported, so the command line, which loads `.env` after its imports, sees them.
 10. The agent stays synchronous, and works on Windows.
 
 Done when:
 
 - Tests cover both routes with stand-ins: the model's tools and the payment through a stand-in Gateway that names its tools as the Gateway does, the same tools on the direct route, a refusal by the app on each route, a refusal by the Gateway recorded on the claim for a tool, and a payment the Gateway refused that leaves the claim waiting for sign-off, which a handler's sign-off then pays.
-- With `npm run dev` running and no `UNDERCOVER_GATEWAY_URL`, `uv run -m agent CLM-1001` decides the claim as before.
+- With `npm run dev` running and no `PHANTOM_GATEWAY_URL`, `uv run -m agent CLM-1001` decides the claim as before.
 
 ## Step 2: The context layer
 
-The context layer is its own service, an MCP server that serves the files in `context/`. It runs on Lambda behind the Gateway as the `undercover-context` target, and on the laptop for development.
+The context layer is its own service, an MCP server that serves the files in `context/`. It runs on Lambda behind the Gateway as the `phantom-context` target, and on the laptop for development.
 
 The files:
 
@@ -95,7 +95,7 @@ Done when:
 Claims manual section 14: "Every decision record holds the decision, the payout, the calculation, the section relied on, a reason in plain language, who or what made the decision and when. For a payout above $1,000 it also holds who signed off and when. A decision with no reason on file is treated as not yet made."
 
 1. The app keeps the latest payout calculation from `calculate_payout` for each claim's current attempt.
-2. `record_decision` takes who made the decision (`decided_by`), besides the decision, the payout, the section and the reason. The agent fills it in, as it fills in the claim's id, so the model never sees it: the UnderCover Agent with the version of the configuration it's working on, or the security check for the check's referrals, which sit outside the versions.
+2. `record_decision` takes who made the decision (`decided_by`), besides the decision, the payout, the section and the reason. The agent fills it in, as it fills in the claim's id, so the model never sees it: the Phantom Agent with the version of the configuration it's working on, or the security check for the check's referrals, which sit outside the versions.
 3. `record_decision` refuses a record that falls short of section 14 with a 422 that names section 14 and says what is missing, so the agent can put it right and try again. The request's own checks stay as they are and now name section 14 too: a reason, a section or a maker that is blank, an approval that pays nothing, and a decline or a referral that pays something. They come before the app looks at the claim, so they get the same answer on any claim. The new check is the calculation: an approval needs a calculation on file for this attempt, and a payout equal to it.
 4. The record then holds the calculation (the calculation's lines and its payout, as `calculate_payout` gave them for an approval, and none for a decline or a referral), who made the decision, when, and the claims manual's version in force (section 13), with the new fields named as `context/data_dictionary.yaml` names them. A handler's sign-off still adds who signed off and when.
 5. Many existing tests and the end-to-end tests record approvals directly, with payouts of their own. Give each test suite one shared helper that records a matching calculation first and sends the maker, rather than changing each test or its expected payouts. A recipe that works on any claim: one `expense` line under `emergency_medical` for the payout plus the plan's deductible, where a first calculation of the payout alone shows the deductible. Backend tests may write the calculation directly instead.
@@ -107,7 +107,7 @@ Done when:
 
 ## Step 4: Memory of each customer
 
-1. When `UNDERCOVER_MEMORY_ID` is set, the claim graph uses that AgentCore Memory as its store, through `AgentCoreMemoryStore` from `langgraph-checkpoint-aws`, which joins the project's dependencies, in the AWS CLI's region. The checkpoints stay in Supabase. The memory is part of our claims platform, in our own AWS account, and each customer's memories are used only for that customer's claims (claims manual section 11).
+1. When `PHANTOM_MEMORY_ID` is set, the claim graph uses that AgentCore Memory as its store, through `AgentCoreMemoryStore` from `langgraph-checkpoint-aws`, which joins the project's dependencies, in the AWS CLI's region. The checkpoints stay in Supabase. The memory is part of our claims platform, in our own AWS account, and each customer's memories are used only for that customer's claims (claims manual section 11).
 2. When the claim agent's work on a claim ends with a decision it recorded, the graph saves two events to memory, with the claim's customer as the actor and the claim as the session: the claim (its summary, the benefit claimed, the date and place of the incident and the items claimed) as the customer's message, and the decision with its payout, section and reason as the agent's. The story and the documents stay on the claim: a story is where a customer's text could try to instruct us, and the documents hold whole medical records. This happens in code every time, never at the model's choice.
 3. Nothing is saved for a claim the security check referred, since its text tried to instruct us and memory would carry it into the customer's later claims, and nothing is saved for an evaluation's copy of a claim.
 4. AgentCore turns the events into memories in the background, with the two strategies the deployment gives the memory: Semantic, which keeps facts about the customer under `/customers/{actorId}/facts/`, and Summary, which keeps a summary of each claim under `/customers/{actorId}/claims/{sessionId}/`.
@@ -119,13 +119,13 @@ Done when:
 Done when:
 
 - Tests with a stand-in store cover the two events saved after a decision, nothing saved for a claim the check referred or for an evaluation's copy, a search kept to the claim's customer, and no memory tool when memory is off.
-- With `npm run dev` running and no `UNDERCOVER_MEMORY_ID`, the agent works as before with no memory tool.
+- With `npm run dev` running and no `PHANTOM_MEMORY_ID`, the agent works as before with no memory tool.
 
 ## Step 5: Every step on the claim page
 
 The claim page is where our handlers, and anyone checking the agent's work, see what happened on a claim. Each kind of step below is a kind of its own in the app, in `agent/api.py` and in `dashboard/src/api.ts`: a lookup (which takes the place of `reading`), a memory search or save, and a refusal. A lookup's step holds what was looked up and its file with the file's system, owner and review date, in a shape the dashboard can group by file. The page shows each step of the agent's work as it happens:
 
-1. Each tool call, named as the Gateway names it (`undercover-context___lookup_term`) when the agent is on the Gateway, and by its own name otherwise. The model's reply names its own tools, so the agent maps them to the Gateway's names on that route.
+1. Each tool call, named as the Gateway names it (`phantom-context___lookup_term`) when the agent is on the Gateway, and by its own name otherwise. The model's reply names its own tools, so the agent maps them to the Gateway's names on that route.
 2. Each lookup in the context layer, saying what was looked up and where it came from: a term, a plan, the claim rules, a record's fields, a search of the reference data or of the documents, or a section read.
 3. Each search of memory with what it found, and each save to memory with what was saved.
 4. Refusals, standing out from the other steps: the section 14 check's refusal and the agent's next attempt at the record, and anything the Gateway refused, labeled as the Gateway's.
@@ -145,7 +145,7 @@ Done when:
 
 - The context layer's package is `context/` without its tests, with the `context` group's packages installed for Linux and Python 3.12. Its Lambda handler is `context.server.handler`, behind a Function URL with `AWS_IAM` auth, with no environment variables.
 - The app's package and environment are as before. The app reads `context/` only while seeding, never when it's imported or for a request, so its package needs no `context/`; the manual's version for a decision comes from the documents table.
-- The agent's settings: `UNDERCOVER_GATEWAY_URL` (the Gateway, when set), `UNDERCOVER_CONTEXT` (the context layer on the direct route), `UNDERCOVER_MEMORY_ID` (the memory, when set), and the AWS credentials and region from the AWS CLI's configuration whenever `UNDERCOVER_GATEWAY_URL` or `UNDERCOVER_MEMORY_ID` is set.
+- The agent's settings: `PHANTOM_GATEWAY_URL` (the Gateway, when set), `PHANTOM_CONTEXT` (the context layer on the direct route), `PHANTOM_MEMORY_ID` (the memory, when set), and the AWS credentials and region from the AWS CLI's configuration whenever `PHANTOM_GATEWAY_URL` or `PHANTOM_MEMORY_ID` is set.
 
 ## What stays the same
 
@@ -176,7 +176,7 @@ Done when:
 
 These notes come from our own build of the security changes, on the `week3day2-end` branch, and from our team's experiments with the Gateway and AgentCore Memory. If your build took a different path, a note may not match your code: follow its intent where it applies and skip it where it doesn't.
 
-- **What our deployment expects:** it packs `context/` with the `context` group's Linux packages and gives Lambda the handler `context.server.handler`. The Gateway's targets are named `undercover-app` and `undercover-context`, with a Cedar permit for each target's tools beside the forbid on payments over $1,000. It creates the memory with a Semantic strategy on `/customers/{actorId}/facts/` and a Summary strategy on `/customers/{actorId}/claims/{sessionId}/`, writes `UNDERCOVER_GATEWAY_URL` and `UNDERCOVER_MEMORY_ID` into `.env`, and runs the agent with `uv run -m agent <claim>`, with `UNDERCOVER_API` set to the app on Lambda.
+- **What our deployment expects:** it packs `context/` with the `context` group's Linux packages and gives Lambda the handler `context.server.handler`. The Gateway's targets are named `phantom-app` and `phantom-context`, with a Cedar permit for each target's tools beside the forbid on payments over $1,000. It creates the memory with a Semantic strategy on `/customers/{actorId}/facts/` and a Summary strategy on `/customers/{actorId}/claims/{sessionId}/`, writes `PHANTOM_GATEWAY_URL` and `PHANTOM_MEMORY_ID` into `.env`, and runs the agent with `uv run -m agent <claim>`, with `PHANTOM_API` set to the app on Lambda.
 - **The agent's tools** are in `agent/tools.py`, on `agent/api.py` and the one client in `agent/connection.py`. `ClaimContext` holds the claim's id and run, and the tools read it through `ToolRuntime`; it's where the policy, the customer and the version go too. `read_section` gives its reading as the tool's artifact, and `record_result` in `agent/harness.py` records it as a step.
 - **The claim graph** is in `agent/harness.py`: `screen`, `refer`, the model, a `ToolNode` with `handle_tool_errors=refusal` and `wrap_tool_call=record_result`, and `pay`. `claim_graphs` builds a graph for each claim run on the service's pool, and `begin` gives the first message. A save to memory after the decision fits as a node of its own, so it runs once even when work carries on after a restart.
 - **The MCP client:** our deployment notebook from the security changes, `labs/week3day2_lab2.ipynb`, reaches the Gateway with `MultiServerMCPClient` from `langchain-mcp-adapters` (0.3.2 in `uv.lock`) and a `SigV4Auth` class on `httpx.Auth`, signing for `bedrock-agentcore`. Its tools are async only. With the client's default `handle_tool_errors=True`, a tool the app refuses returns the app's answer as if it had succeeded; with `handle_tool_errors=False` it raises a `ToolException` whose message is the app's answer, which the graph's `refusal` already turns into a refusal for the model. A refusal by the Gateway's Policy raises `McpError` from `mcp.shared.exceptions`, with a message that starts "Tool Execution Denied". The Gateway is stateless, so a session for each call works, at about 0.75 seconds a call in our experiment.

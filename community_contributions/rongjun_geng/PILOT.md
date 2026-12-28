@@ -1,4 +1,4 @@
-# Pilot: the UnderCover claims platform
+# Pilot: the Phantom claims platform
 
 Rongjun Geng, Week 1 Day 3.
 

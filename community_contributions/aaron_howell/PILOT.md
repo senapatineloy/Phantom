@@ -1,11 +1,11 @@
-# UnderCover Claims Pilot — Aaron Howell
+# Phantom Claims Pilot — Aaron Howell
 
 - **Branch in fork**: https://github.com/aaronhowellai/undercover/tree/week1day3-aaron
 - **Build plan**: [PLAN.md](./PLAN.md)
 
 ## What I built
 
-Built the Week 1 Day 3 UnderCover Travel Insurance claims pilot end to end in six phases with full Python, TypeScript, and Playwright checks passing.
+Built the Week 1 Day 3 Phantom Travel Insurance claims pilot end to end in six phases with full Python, TypeScript, and Playwright checks passing.
 
 ### Backend (`backend/`)
 - FastAPI + SQLite seeded from `data/` (25 claims, policies, plans, customers, handlers, policy wording, and read-only agent instructions, never touching `data/evals/` or `claims_manual.md`).

@@ -22,18 +22,18 @@ NEEDED_ARGUMENTS = 2
 RUNS = """
 SELECT run_id, kind, status, eval_set, concurrency, model, reasoning_effort,
        started_on, finished_on
-FROM undercover.runs WHERE run_id = ANY(%s)
+FROM phantom.runs WHERE run_id = ANY(%s)
 """
 CLAIMS = """
-SELECT run_id, count(*) FROM undercover.run_claims
+SELECT run_id, count(*) FROM phantom.run_claims
 WHERE run_id = ANY(%s) GROUP BY 1
 """
 CALLS = """
 SELECT run_id, count(*), coalesce(sum(cost_nanos), 0)
-FROM undercover.model_calls WHERE run_id = ANY(%s) GROUP BY 1
+FROM phantom.model_calls WHERE run_id = ANY(%s) GROUP BY 1
 """
 SEGMENTS = """
-SELECT run_id, started_on, finished_on FROM undercover.work_segments
+SELECT run_id, started_on, finished_on FROM phantom.work_segments
 WHERE run_id = ANY(%s)
 """
 

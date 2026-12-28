@@ -1,4 +1,4 @@
-# Security changes before UnderCover goes on AWS
+# Security changes before Phantom goes on AWS
 
 From our IT team, with information security.
 
@@ -6,7 +6,7 @@ SIDENOTE: For consistency with the course, please read `labs/week3day2_lab1.ipyn
 
 ## Where we're heading
 
-UnderCover is moving onto our AWS account. The app goes first: the backend and the dashboard on AWS Lambda, at a public address our handlers can reach from anywhere, with the database still on Supabase. An AgentCore Gateway then goes in front of the routes the claim agent uses, with a Policy that refuses any payment over $1,000, and after that the claim agent moves onto the Gateway's tools.
+Phantom is moving onto our AWS account. The app goes first: the backend and the dashboard on AWS Lambda, at a public address our handlers can reach from anywhere, with the database still on Supabase. An AgentCore Gateway then goes in front of the routes the claim agent uses, with a Policy that refuses any payment over $1,000, and after that the claim agent moves onto the Gateway's tools.
 
 Information security needs four changes before the app has a public address, and this document takes them one step at a time. Each step says what has to be true when it's finished and how we'll check it. The requirements describe what the app does rather than how its code is organized, and the notes at the end say where things are in our last build.
 
@@ -18,13 +18,13 @@ Information security needs four changes before the app has a public address, and
 
 ## Step 1: An API key for the agent
 
-1. The key is in `.env` as `UNDERCOVER_API_KEY`, a random value of at least 32 characters, such as one from Python's `secrets.token_urlsafe(32)`. If it isn't there yet, add it without printing it.
+1. The key is in `.env` as `PHANTOM_API_KEY`, a random value of at least 32 characters, such as one from Python's `secrets.token_urlsafe(32)`. If it isn't there yet, add it without printing it.
 2. Every request from the agent's side to the backend carries the key in an `X-API-Key` header. That covers the claim agent's tools and everything else in the agent that calls the backend, such as the dispatcher, the improver and the agent's service, including a process that loads `.env` after it starts.
 3. Every backend route that only the agent's side calls refuses a request without the right key with a 401. That includes recording decisions, payments, steps, model calls and work times, and everything the agent's service records about runs and rounds, including a round it starts and a review it records for a handler. The key is compared in constant time, with Python's `secrets.compare_digest`.
 4. The reads that both the dashboard and the agent use accept either the key or a signed-in handler, and refuse a request with neither with a 401. Every other route the dashboard calls needs a signed-in handler.
 5. The key never stands in for a handler. The dashboard's actions (signing off a payout, starting a dispatch, an evaluation or a round, reviewing a proposal and changing a setting) still need a signed-in handler and refuse a request with only the key. The agent's service then records a round or a review for that handler with the key, as it does today.
 6. `GET /api/health` stays open, for the deployment's health checks.
-7. When `UNDERCOVER_API_KEY` isn't set, the backend still starts and handlers can still use the dashboard, but every request that needs the key is refused. The agent's service refuses to start without the key and says it's missing.
+7. When `PHANTOM_API_KEY` isn't set, the backend still starts and handlers can still use the dashboard, but every request that needs the key is refused. The agent's service refuses to start without the key and says it's missing.
 
 Done when:
 
@@ -75,7 +75,7 @@ The package:
 3. The backend has a Lambda handler for the app, made with Mangum with the startup hook turned off (`lifespan="off"`), so nothing seeds the database on Lambda. The app answers every request correctly without its startup hook having run.
 4. `pyproject.toml` has a `server` dependency group, which we added, with the packages the backend needs on a server, uvicorn and Mangum among them. The deployment installs exactly this group. Keep it in step with what the backend imports, and add a check to `npm run check` that the backend imports with only this group installed, in a temporary environment of its own that leaves the project's environment alone.
 5. The deployment package holds the backend, the data files it reads and the dashboard's build, with the server group's packages. At run time the backend imports nothing from outside the package (the agent's code included), reads files only from the package, and writes no files, since Lambda's file system is read-only.
-6. The backend runs with only `DATABASE_URL`, `VITE_SUPABASE_URL` and `UNDERCOVER_API_KEY` set, which is the function's whole environment. Anything else it reads has a default or is needed only by work that can't start on Lambda.
+6. The backend runs with only `DATABASE_URL`, `VITE_SUPABASE_URL` and `PHANTOM_API_KEY` set, which is the function's whole environment. Anything else it reads has a default or is needed only by work that can't start on Lambda.
 
 The database:
 

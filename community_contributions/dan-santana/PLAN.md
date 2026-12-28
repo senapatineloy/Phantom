@@ -2,7 +2,7 @@
 
 ## Objective and scope
 
-Deliver the pilot described in `docs/SPEC.md`: a claims queue, the UnderCover Agent capable of approving, declining or referring each case, and a dashboard for monitoring work and authorizing payouts over $1,000.
+Deliver the pilot described in `docs/SPEC.md`: a claims queue, the Phantom Agent capable of approving, declining or referring each case, and a dashboard for monitoring work and authorizing payouts over $1,000.
 
 The starting point is the existing skeleton: a FastAPI health check, an agent with a health tool and a React page. The initial queue will contain only the 25 claims in `data/claims.json`, from CLM-1001 to CLM-1025. Related records will come from the explicitly required files in `data/`.
 

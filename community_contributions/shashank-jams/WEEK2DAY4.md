@@ -1,6 +1,6 @@
 # Week 2 Day 4 for ResumeScreener: a swarm of screeners, and the lock that made 25 no faster than 5
 
-ResumeScreener is my own version of UnderCover: it screens job applications against a rubric instead of deciding claims. This build follows Ed's swarm brief: a dispatcher works up to N applications at once, and a Scoreboard compares evaluations on a labelled set. The code is on my fork, on the [`week1day3-shashankj` branch](https://github.com/shark79/undercover/tree/week1day3-shashankj/community_contributions/shashank-jams). The plan is [`docs/PLAN_SWARM.md`](https://github.com/shark79/undercover/blob/week1day3-shashankj/community_contributions/shashank-jams/docs/PLAN_SWARM.md).
+ResumeScreener is my own version of Phantom: it screens job applications against a rubric instead of deciding claims. This build follows Ed's swarm brief: a dispatcher works up to N applications at once, and a Scoreboard compares evaluations on a labelled set. The code is on my fork, on the [`week1day3-shashankj` branch](https://github.com/shark79/undercover/tree/week1day3-shashankj/community_contributions/shashank-jams). The plan is [`docs/PLAN_SWARM.md`](https://github.com/shark79/undercover/blob/week1day3-shashankj/community_contributions/shashank-jams/docs/PLAN_SWARM.md).
 
 ## 1. What was built
 

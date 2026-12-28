@@ -1,11 +1,11 @@
 # Plan: the claims pilot
 
-The pilot from `docs/SPEC.md`: a backend that holds UnderCover's records and enforces the payment rule, the UnderCover Agent that works the queue through that backend, and a dashboard where the claims team watches it.
+The pilot from `docs/SPEC.md`: a backend that holds Phantom's records and enforces the payment rule, the Phantom Agent that works the queue through that backend, and a dashboard where the claims team watches it.
 
 ## How it fits together
 
 ```
-dashboard (React)  ──polls──▶  backend (FastAPI + SQLite)  ◀──HTTP──  UnderCover Agent (create_agent)
+dashboard (React)  ──polls──▶  backend (FastAPI + SQLite)  ◀──HTTP──  Phantom Agent (create_agent)
                                      │                                         │
                           seeded from data/ (never data/evals/)          OpenRouter model
 ```
@@ -42,7 +42,7 @@ I ran `npm run check` on the skeleton, and it isn't green yet in this Codespace.
 
 Builds the database and the read side of the API, so the agent and the dashboard have something to read.
 
-- `backend/db.py`: the SQLite schema and `seed()`, which rebuilds the database from `claims.json`, `policies.json`, `customers.json` and `plans.json`. Nested fields (items, documents, trip, travelers, add-ons, earlier claims) are stored as JSON text. Each claim keeps its place in the queue, which is its order in `claims.json`, and starts as `waiting`. The database is `backend/undercover.db`, or the path in `UNDERCOVER_DB`, which the tests use. It is already ignored by git (`*.db`).
+- `backend/db.py`: the SQLite schema and `seed()`, which rebuilds the database from `claims.json`, `policies.json`, `customers.json` and `plans.json`. Nested fields (items, documents, trip, travelers, add-ons, earlier claims) are stored as JSON text. Each claim keeps its place in the queue, which is its order in `claims.json`, and starts as `waiting`. The database is `backend/phantom.db`, or the path in `PHANTOM_DB`, which the tests use. It is already ignored by git (`*.db`).
 - When the backend starts, it seeds the database if the file doesn't exist. `npm run seed` (`uv run -m backend.seed`) resets it to `data/` at any time.
 - `backend/instructions.md`: the agent's instructions. They cover its role and the order of work: read the claim, the policy and the history. They tell it to check the claim against the wording (the trip dates, the 90-day filing window, waiting periods, exclusions, the documents required) and to work out the payout as section 10 says. It then records the decision with two or three sentences of reasons and the policy section, and pays an approval. The instructions say when to refer: a required document is missing, or the wording leaves it to judgment. They also say that payouts over $1,000 wait for a handler.
 - Read operations, each with an `operation_id`, a one-line docstring and a Pydantic response model:
@@ -60,7 +60,7 @@ Success criteria:
 - [x] `curl -s localhost:8000/api/claims/CLM-1001` returns the story, three items, four documents and `"status": "waiting"`
 - [x] `curl -s localhost:8000/api/policies/POL-2001` returns the Premium plan with `"deductible": 50.0` among its limits
 - [x] `curl -s localhost:8000/api/customers/CUS-3001` returns Maya Patel's earlier claim CLM-0412 and no email, phone, address or date of birth
-- [x] `curl -s localhost:8000/api/instructions` returns the instructions followed by the heading `# UnderCover Travel Insurance: Policy Wording`
+- [x] `curl -s localhost:8000/api/instructions` returns the instructions followed by the heading `# Phantom Travel Insurance: Policy Wording`
 - [x] `npm run seed` resets a changed database to 25 waiting claims
 - [x] `/docs` on the backend lists each operation with its `operation_id`, and no operation has an optional input
 - [x] `npm run check:python` passes, coverage is at least 80%, and `docs/STATUS.md` is updated
@@ -85,7 +85,7 @@ Success criteria:
 - [x] Against the running backend, `curl` calls to start CLM-1003, approve $3,800 and pay $3,800 return 200, 200 and 403 with the sign-off message, and `get_claim` then shows `awaiting_signoff` and no payment
 - [x] `npm run check:python` passes, and `docs/STATUS.md` is updated
 
-## Phase 3: The UnderCover Agent
+## Phase 3: The Phantom Agent
 
 Builds the agent on LangChain's `create_agent`. It reaches everything through the backend, posts its steps as it works and runs from the command line.
 
@@ -105,11 +105,11 @@ Success criteria:
 
 ## Phase 4: The dashboard, the queue and the instructions
 
-Builds the dashboard's frame in UnderCover's brand, with the queue and the read-only instructions.
+Builds the dashboard's frame in Phantom's brand, with the queue and the read-only instructions.
 
 - `index.html` loads Instrument Sans, Instrument Serif and JetBrains Mono from Google Fonts. `styles.css` sets the brand colors as CSS variables for light and dark mode (`prefers-color-scheme`): rounded panels with no outline, and numbers and ids in JetBrains Mono.
 - `api.ts` and `types.ts` hold typed calls for every read operation, with no `any`. `format.ts` formats money ($1,250.00), dates and claim types. `useHashRoute` handles `#/`, `#/claims/:id` and `#/instructions`, and `usePolling` refreshes every two seconds.
-- The header has the UnderCover name and links to the Queue and the Agent instructions. A Raspberry notice appears only when the backend isn't responding.
+- The header has the Phantom name and links to the Queue and the Agent instructions. A Raspberry notice appears only when the backend isn't responding.
 - The queue page has four tiles with the count in each state. Below them is a table of the claims in queue order: the claim id (a link), customer, type, submitted date, amount claimed, a status badge, the decision and the payout. Each state badge has its own brand color: Waiting in Cerulean, In progress in Marigold, Waiting for sign-off in Coral and Decided in Sea Green.
 - The instructions page says it's read only and shows the agent's system prompt exactly as the agent reads it.
 - The end-to-end tests run on their own servers (see Decision 7). `e2e/health.spec.ts` is replaced by `e2e/queue.spec.ts` and `e2e/instructions.spec.ts`.

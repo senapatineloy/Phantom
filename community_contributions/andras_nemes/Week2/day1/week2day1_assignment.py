@@ -38,7 +38,7 @@ DEFAULT_PENALTY = 1500
 REFERRAL_COST = 50
 
 INSTRUCTIONS = (
-    "You are a claims handler at UnderCover Travel Insurance.\n"
+    "You are a claims handler at Phantom Travel Insurance.\n"
     "Decide the claim you are given, using the policy wording below and"
     " the customer's policy record.\n"
     "\n"
@@ -213,7 +213,7 @@ def make_agent(policies: dict, wording: str, recorded: dict[str, Decision]) -> R
     def calculate_payout(
         policy_id: str, benefit: Benefit, lines: list[Line], paid_by_others: float = 0.0
     ) -> Payout:
-        """Work out the payout on an approved claim with UnderCover's payout rules.
+        """Work out the payout on an approved claim with Phantom's payout rules.
 
         Args:
             policy_id: The customer's policy id

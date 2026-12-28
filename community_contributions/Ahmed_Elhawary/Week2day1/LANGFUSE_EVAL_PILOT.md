@@ -1,19 +1,19 @@
 # The Langfuse and evals pilot
 
-How we measure whether an AI agent decides claims as well as our handlers, using the `UnderCover.Evals` project (`evals/`) and Langfuse.
+How we measure whether an AI agent decides claims as well as our handlers, using the `Phantom.Evals` project (`evals/`) and Langfuse.
 
 - **Business readers:** Part 1 covers why we do this, what the scores mean and what is still to decide.
 - **Developers:** Part 2 covers how to run it and how it works.
 
 As of December 22, 2026.
 
-- **Repository:** [github.com/AhmedHawary1986/MyUnderCover](https://github.com/AhmedHawary1986/MyUnderCover)
+- **Repository:** [github.com/AhmedHawary1986/MyPhantom](https://github.com/AhmedHawary1986/MyUnderCover)
 - **Contact:** [Ahmad.hwry@gmail.com](mailto:Ahmad.hwry@gmail.com)
 
 ## Summary
 
-- `UnderCover.Evals` gives an agent 25 harder claims that our handlers have already decided, and scores its answers against theirs.
-- It compares two versions of the agent: **Baseline**, which works out each payout itself, and **Payout tool**, which calls UnderCover's payout rules in code.
+- `Phantom.Evals` gives an agent 25 harder claims that our handlers have already decided, and scores its answers against theirs.
+- It compares two versions of the agent: **Baseline**, which works out each payout itself, and **Payout tool**, which calls Phantom's payout rules in code.
 - Langfuse stores the claims, everything the agent did on each one, and the scores, so that runs can be compared and mistakes investigated. The evaluation also runs without it.
 - **Where we are:** both versions matched our handlers on all 5 claims of the small trial, for $0.02 in total. That shows the evaluation works. It is too few claims to choose a version, and the full 25 have not been run.
 - **Next:** agree the cost figures and pass marks below, then run all 25 claims three times.

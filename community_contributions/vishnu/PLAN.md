@@ -1,6 +1,6 @@
 # Plan: the claims pilot
 
-This plan builds the pilot described in `docs/SPEC.md` on the skeleton in `docs/STATUS.md`: a backend that holds the queue and enforces the rules, the UnderCover Agent that works claims through the backend's API, and a dashboard for the handlers.
+This plan builds the pilot described in `docs/SPEC.md` on the skeleton in `docs/STATUS.md`: a backend that holds the queue and enforces the rules, the Phantom Agent that works claims through the backend's API, and a dashboard for the handlers.
 
 ## Approach
 
@@ -11,7 +11,7 @@ This plan builds the pilot described in `docs/SPEC.md` on the skeleton in `docs/
 
 ## Data model
 
-SQLite at `backend/undercover.db` (gitignored); the path can be overridden with the `UNDERCOVER_DB` environment variable so tests and e2e use their own copy. On startup, if the database is empty, the backend seeds it from `data/`: company, plans and add-ons, policies, customers, handlers, claims, and the policy wording. `uv run -m backend.seed` resets it to the seed state. `data/evals/` and `data/security/` are never read.
+SQLite at `backend/phantom.db` (gitignored); the path can be overridden with the `PHANTOM_DB` environment variable so tests and e2e use their own copy. On startup, if the database is empty, the backend seeds it from `data/`: company, plans and add-ons, policies, customers, handlers, claims, and the policy wording. `uv run -m backend.seed` resets it to the seed state. `data/evals/` and `data/security/` are never read.
 
 Claim statuses, shown in the dashboard as:
 
@@ -78,7 +78,7 @@ Adds `start_claim`, `record_step`, `record_decision`, `pay_claim` and `sign_off_
 - [x] `curl -X POST .../api/claims/CLM-1001/payment` with an amount on a waiting claim returns 409 against the running backend
 - [x] `npm run check:python` passes
 
-### Phase 3: The UnderCover Agent
+### Phase 3: The Phantom Agent
 
 Replaces the hello-world agent. Tools, each a call to one backend operation: `get_claim`, `get_policy`, `get_claim_history`, `get_policy_wording`, `record_decision`, `pay_claim`. `run(claim_id, thread_id)` calls `start_claim`, fetches the instructions from `get_instructions`, builds the agent with `create_agent` on OpenRouter (`openai/gpt-6-luna`, low reasoning effort, or `MODEL_NAME`), streams it, posts each step with `record_step`, and returns the final reply. `agent/__main__.py` adds the command line: `uv run -m agent` works every waiting claim in queue order, and `uv run -m agent CLM-1001` works one claim, printing each claim's decision and payout.
 
@@ -125,4 +125,4 @@ Brings the documents up to date and runs the full queue once.
 
 ## Not in this plan
 
-As the spec says: the claims manual, sign-in, real payments and messages to customers. Scoring the agent against `data/evals/` is how UnderCover checks its work, but the build doesn't open those files; evaluations come in a later build.
+As the spec says: the claims manual, sign-in, real payments and messages to customers. Scoring the agent against `data/evals/` is how Phantom checks its work, but the build doesn't open those files; evaluations come in a later build.

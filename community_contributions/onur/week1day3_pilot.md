@@ -2,7 +2,7 @@
 
 By Onur. Code: [week1day3-onur](https://github.com/eig-aieng/undercover/tree/week1day3-onur)
 
-I directed Claude Code to plan and build the UnderCover pilot in six phases: a FastAPI and SQLite backend, a LangChain agent, and a React dashboard. The agent runs on `openai/gpt-6-luna` through OpenRouter.
+I directed Claude Code to plan and build the Phantom pilot in six phases: a FastAPI and SQLite backend, a LangChain agent, and a React dashboard. The agent runs on `openai/gpt-6-luna` through OpenRouter.
 
 ## What it does
 

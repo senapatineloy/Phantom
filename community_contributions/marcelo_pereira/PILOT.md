@@ -1,8 +1,8 @@
-\# UnderCover Pilot – Marcelo Pereira
+\# Phantom Pilot – Marcelo Pereira
 
 
 
-My pilot build of UnderCover, following the plan in \[PLAN.md](PLAN.md).
+My pilot build of Phantom, following the plan in \[PLAN.md](PLAN.md).
 
 
 
@@ -18,7 +18,7 @@ My pilot build of UnderCover, following the plan in \[PLAN.md](PLAN.md).
 
 2\. Write API and the payment rule
 
-3\. The UnderCover Agent
+3\. The Phantom Agent
 
 4\. Dashboard queue and claim page
 

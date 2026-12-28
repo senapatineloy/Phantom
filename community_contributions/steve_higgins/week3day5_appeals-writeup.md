@@ -1,6 +1,6 @@
 # Appeals to the ombudsman: a brief, a plan and a build
 
-An extension of UnderCover that I wrote as a brief and had my coding agent (Claude Code) plan and build in six phases. It is not one of the course's briefs. The brief is in this folder as [`week3day5assignment_product_APPEALS.md`](week3day5assignment_product_APPEALS.md), and the build is on my fork: https://github.com/stevehome/undercover/tree/week3day4-runtime
+An extension of Phantom that I wrote as a brief and had my coding agent (Claude Code) plan and build in six phases. It is not one of the course's briefs. The brief is in this folder as [`week3day5assignment_product_APPEALS.md`](week3day5assignment_product_APPEALS.md), and the build is on my fork: https://github.com/stevehome/undercover/tree/week3day4-runtime
 
 ## What it adds
 

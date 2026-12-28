@@ -1,6 +1,6 @@
 # Plan: the claims pilot
 
-This plan builds the pilot in `docs/SPEC.md`, starting from the skeleton on `main`. It has three parts. The backend holds the claims queue and enforces the rules. The UnderCover Agent decides claims through the backend's API. The dashboard lets handlers watch the queue, read each claim and its decision, follow the agent step by step, read its instructions and sign off large payouts. The dashboard uses the brand in `docs/BRAND.md`, and the unit tests live in `tests/`, as `docs/TECH_STACK.md` now asks.
+This plan builds the pilot in `docs/SPEC.md`, starting from the skeleton on `main`. It has three parts. The backend holds the claims queue and enforces the rules. The Phantom Agent decides claims through the backend's API. The dashboard lets handlers watch the queue, read each claim and its decision, follow the agent step by step, read its instructions and sign off large payouts. The dashboard uses the brand in `docs/BRAND.md`, and the unit tests live in `tests/`, as `docs/TECH_STACK.md` now asks.
 
 It is built in six phases. Each phase adds to the backend and the dashboard together, so there is something to look at from Phase 1, starting with the new brand. Each phase leaves `npm run check` green.
 
@@ -8,7 +8,7 @@ It is built in six phases. Each phase adds to the backend and the dashboard toge
 
 This branch already holds an earlier build of the pilot (commits `0d5831d` to `1672de4`). This plan replaces that build rather than editing it:
 
-- Phase 1 starts by resetting `backend/`, `agent/`, `dashboard/`, `e2e/`, `playwright.config.ts` and `docs/STATUS.md` to the skeleton on `main`, and by deleting the local `backend/undercover.db`. The earlier build stays in this branch's history for comparison.
+- Phase 1 starts by resetting `backend/`, `agent/`, `dashboard/`, `e2e/`, `playwright.config.ts` and `docs/STATUS.md` to the skeleton on `main`, and by deleting the local `backend/phantom.db`. The earlier build stays in this branch's history for comparison.
 - The updated `docs/BRAND.md`, the updated `docs/TECH_STACK.md` and this plan go into Phase 1's commit.
 - Your changes to `labs/week1day2.ipynb` and `labs/week1day4.ipynb` stay out of every commit.
 
@@ -95,9 +95,9 @@ e2e/        Playwright tests of the whole pilot
 **Builds:**
 
 - **The skeleton, back in place** as described above. Its three unit tests move to `tests/`, and the checks point there.
-- **A SQLite database seeded from `data/`.** It lives at `backend/undercover.db`, or at the path in `UNDERCOVER_DB`, is created on startup when missing, and is ignored by git. `uv run -m backend.seed` rebuilds it, and each test gets a fresh one in a temporary folder.
+- **A SQLite database seeded from `data/`.** It lives at `backend/phantom.db`, or at the path in `PHANTOM_DB`, is created on startup when missing, and is ignored by git. `uv run -m backend.seed` rebuilds it, and each test gets a fresh one in a temporary folder.
 - **`list_claims` and `get_claim`.**
-- **The dashboard's brand:** the fonts, the color and surface tokens for light and dark mode, and a header with the UnderCover name, a tagline and links to the queue and the instructions.
+- **The dashboard's brand:** the fonts, the color and surface tokens for light and dark mode, and a header with the Phantom name, a tagline and links to the queue and the instructions.
 - **The queue page:** a count for each state, and a row per claim with its id, customer, type, amount claimed, submitted date and a state badge. At phone width the rows become cards.
 - **End-to-end servers of their own.** The end-to-end tests start their own backend on port 8001 with a freshly seeded database, and their own dashboard on port 5174, which `BACKEND_URL` points at that backend. The skeleton's health test becomes a test of the queue.
 
@@ -107,7 +107,7 @@ e2e/        Playwright tests of the whole pilot
 
 - [x] Before any new code is written, `git diff --stat main -- backend agent dashboard e2e playwright.config.ts` prints nothing
 - [x] `uv run pytest` collects tests only from `tests/`, and vitest runs the tests in `tests/dashboard/`. Coverage is reported on `backend/`, `agent/` and `dashboard/src/` against the unchanged 80% thresholds
-- [x] `uv run -m backend.seed` creates `backend/undercover.db` with 25 claims, all `waiting`
+- [x] `uv run -m backend.seed` creates `backend/phantom.db` with 25 claims, all `waiting`
 - [x] `GET /api/claims` returns the 25 claims, and CLM-1001 is Maya Patel's trip delay for 420.0, submitted 2026-06-24 and `waiting`
 - [x] `GET /api/claims/CLM-1001` returns the story, the three items, the four documents and the amount claimed, and `GET /api/claims/CLM-9999` returns 404
 - [x] A test confirms the seed opens nothing in `data/evals/` or `data/security/`
@@ -180,7 +180,7 @@ e2e/        Playwright tests of the whole pilot
 - [x] `uv run -m backend.seed` then puts every claim back to `waiting`
 - [x] `npm run check` passes
 
-## Phase 4: The UnderCover Agent
+## Phase 4: The Phantom Agent
 
 **Builds:**
 

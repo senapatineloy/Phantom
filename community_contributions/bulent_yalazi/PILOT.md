@@ -1,4 +1,4 @@
-# Bulent Yalazi: the UnderCover pilot
+# Bulent Yalazi: the Phantom pilot
 
 My build of the Week 1 Day 3 pilot is on the `week1day3-bulent` branch of my fork:
 https://github.com/bulent70/undercover/tree/week1day3-bulent
@@ -9,8 +9,8 @@ I planned the pilot from `docs/SPEC.md` with my coding agent, reviewed the plan,
 
 1. Records and the read API: FastAPI and SQLite, seeded only from named files in `data/`, with a test that no response carries eval fields
 2. The workflow and the payment rule: claim states, with payouts over $1,000 refused until a handler signs off
-3. The UnderCover Agent: `create_agent` on OpenRouter, with tools that call the backend and every step recorded from the agent's stream
-4. The dashboard: queue, claim and instructions pages in the UnderCover brand, light and dark mode
+3. The Phantom Agent: `create_agent` on OpenRouter, with tools that call the backend and every step recorded from the agent's stream
+4. The dashboard: queue, claim and instructions pages in the Phantom brand, light and dark mode
 5. Watching the agent and signing off: steps polled while it works, a handler picker and "Sign off and pay", and Playwright tests on their own database
 6. `uv run -m agent --queue` and the handover in `docs/STATUS.md`
 

@@ -1,7 +1,7 @@
 # Plan: the claims pilot
 
 The pilot from `docs/SPEC.md`: a backend that holds the claims queue and enforces the payment rule, the
-UnderCover Agent that decides one claim at a time, and a dashboard where the handlers watch the queue,
+Phantom Agent that decides one claim at a time, and a dashboard where the handlers watch the queue,
 read each decision, watch the agent work and sign off large payouts.
 
 ## Approach
@@ -62,7 +62,7 @@ The agent's tools are the six operations marked "agent" that a handler would use
 ## Phase 1: the store and the read API
 
 Build `backend/store.py` (connect, create tables, seed from `data/` when empty) and the read routes.
-The database path is `UNDERCOVER_DB`, defaulting to `backend/undercover.db` (already ignored by
+The database path is `PHANTOM_DB`, defaulting to `backend/phantom.db` (already ignored by
 `*.db` in `.gitignore`). Tests use a fresh database in `tmp_path`.
 
 - [x] `uv run pytest backend -q --no-cov` passes, with tests for every route below
@@ -102,7 +102,7 @@ Add `start_claim`, the steps routes, `record_decision`, `pay_claim` and `sign_of
       against a running backend gives 409 while the claim has no decision
 - [x] `npm run check:python` passes, coverage at or above 80%
 
-## Phase 3: the UnderCover Agent
+## Phase 3: the Phantom Agent
 
 Write `backend/instructions.md` and serve it. Replace the hello-world agent with the six tools, each
 named after its operation and calling the backend over HTTP. `run(claim_id, thread_id, llm=None)`
@@ -136,7 +136,7 @@ the instructions (`#/instructions`). `dashboard/src/api.ts` holds the types and 
 `docs/BRAND.md`: the three fonts from Google Fonts, light and dark surfaces by `prefers-color-scheme`,
 rounded panels with no outlines, states in Sea Green, Marigold, Coral and Cerulean, money as $1,250.00.
 
-Move the e2e servers to ports 8001 and 5174 with `UNDERCOVER_DB=e2e/e2e.db` (deleted before each run by
+Move the e2e servers to ports 8001 and 5174 with `PHANTOM_DB=e2e/e2e.db` (deleted before each run by
 an `.mjs` global setup), and read the dashboard's proxy target from an environment variable defaulting to
 8000.
 
@@ -171,7 +171,7 @@ each step as it arrives. The queue polls every five seconds so states change on 
 
 ## Phase 6: the whole queue and hand-over
 
-- [ ] Delete `backend/undercover.db`, start `npm run dev`, run `npm run agent`, and watch the queue move from
+- [ ] Delete `backend/phantom.db`, start `npm run dev`, run `npm run agent`, and watch the queue move from
       waiting to decided or waiting for sign-off in the browser
 - [ ] Every claim ends `decided` or `waiting_for_sign_off`; every approved claim over $1,000 is unpaid
       until signed off (checked with `GET /api/claims`)

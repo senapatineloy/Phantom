@@ -57,9 +57,9 @@ Every operation has an `operation_id`, a one-line docstring and no optional inpu
 
 ## Phase 1: The records and the queue
 
-Load UnderCover's records into SQLite and serve them. This comes first because the agent and the dashboard both read from it.
+Load Phantom's records into SQLite and serve them. This comes first because the agent and the dashboard both read from it.
 
-- `backend/db.py`: the tables and the connection, using Python's built-in `sqlite3`. The database is `backend/undercover.db`, which git ignores, or the path in `UNDERCOVER_DB` for tests.
+- `backend/db.py`: the tables and the connection, using Python's built-in `sqlite3`. The database is `backend/phantom.db`, which git ignores, or the path in `PHANTOM_DB` for tests.
 - `backend/seed.py`: `uv run -m backend.seed` clears the database and loads the claims, policies, customers, plans and handlers. It names each file it loads, and none are in `data/evals/`. The backend also seeds on startup when there's no database, so `npm run dev` works the first time.
 - `backend/models.py` and the read operations: `list_claims`, `get_claim`, `get_policy` (with the plan's limits and the add-ons' effects), `get_claim_history` and `list_handlers`.
 
@@ -99,7 +99,7 @@ Success criteria, each covered by a test:
 
 ## Phase 3: The agent
 
-Build the UnderCover Agent on `create_agent`, keeping the skeleton's entry point `run(claim_id, thread_id)`.
+Build the Phantom Agent on `create_agent`, keeping the skeleton's entry point `run(claim_id, thread_id)`.
 
 - `backend/instructions.md`: the agent's instructions. They cover its role, the order to work in, when to approve, decline or refer, working out the payout by section 10 of the wording, and a reason of two or three sentences that names the section. They follow the spec and the policy wording only. Nothing from the claims manual goes in, such as the third-claim rule or meals without receipts.
 - `get_instructions` returns those instructions followed by the policy wording.

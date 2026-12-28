@@ -50,7 +50,7 @@ Success criteria:
 - [x] `curl` against a running backend shows the same 409 and 200 responses
 - [x] Python checks are clean and coverage is at least 80%
 
-## Phase 3: The UnderCover Agent
+## Phase 3: The Phantom Agent
 
 Replaces the hello-world agent with one that decides claims, using only the backend's API.
 

@@ -4,7 +4,7 @@ From the head of claims operations, with our IT team.
 
 ## Where we're heading
 
-Our claims are going to get harder to decide. From now on, decisions follow the claims manual as well as the policy wording, and over the coming months we expect claims with more documents, more rules to weigh and more to look up. We want the UnderCover Agent to grow into that work: taking on longer jobs, working through them on its own, and dealing with problems without someone stepping in.
+Our claims are going to get harder to decide. From now on, decisions follow the claims manual as well as the policy wording, and over the coming months we expect claims with more documents, more rules to weigh and more to look up. We want the Phantom Agent to grow into that work: taking on longer jobs, working through them on its own, and dealing with problems without someone stepping in.
 
 In the pilot (`docs/STATUS.md`), our code does much of the organizing. It feeds the agent one claim at a time and gives it the whole policy wording every time, and a claim that fails partway stays stuck in progress. We want the agent to organize its own work instead.
 

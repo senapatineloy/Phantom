@@ -8,7 +8,7 @@ The build was correct in what it did: every behavior the brief asked for worked 
 
 ### 1. A hard-coded backend URL (confirmed, and a live bug)
 
-`agent/tools.py:8` had `BACKEND_URL = "http://localhost:8000"`. The dashboard already reads the backend's address from `UNDERCOVER_API` (`dashboard/vite.config.ts:7`), but the agent ignored it.
+`agent/tools.py:8` had `BACKEND_URL = "http://localhost:8000"`. The dashboard already reads the backend's address from `PHANTOM_API` (`dashboard/vite.config.ts:7`), but the agent ignored it.
 
 The bug: the end-to-end backend runs on port 8100 with its own database (`playwright.config.ts`), and it starts agents in-process. Any agent it started would have read and written the **dev** backend on port 8000, not its own. The e2e tests never start an agent, so nothing caught it.
 
@@ -76,7 +76,7 @@ Scripts like these make the model a slow interpreter of a program we could have 
 
 ### 9. The same review applied to the dashboard
 
-The dashboard passes. It has one API layer (`api.ts`) that every component goes through, no hard-coded backend address (Vite's proxy reads `UNDERCOVER_API`), and short components. Two small things:
+The dashboard passes. It has one API layer (`api.ts`) that every component goes through, no hard-coded backend address (Vite's proxy reads `PHANTOM_API`), and short components. Two small things:
 - **A duplicated refresh constant.** `REFRESH_MS` was defined in both `Queue.tsx` and `RunPanel.tsx`.
 - **A hard-coded cap limit.** The cap input was hard-coded to `max={25}`, today's number of claims, which will go stale as the queue grows.
 
@@ -90,7 +90,7 @@ The dashboard passes. It has one API layer (`api.ts`) that every component goes 
 
 ## Recommendations
 
-1. One backend client in the agent, with its address from `UNDERCOVER_API`, the same variable the dashboard uses.
+1. One backend client in the agent, with its address from `PHANTOM_API`, the same variable the dashboard uses.
 2. Three agent modules with clear jobs:
    - `backend.py`: the one way to reach the API.
    - `tools.py`: every tool for both agents.
@@ -113,7 +113,7 @@ Every recommendation above was carried out, in two commits, and checked with `np
 
 | Module | Job |
 |---|---|
-| `agent/backend.py` | The one way to reach the API: `request`, plus `text` for tools (errors as text the model can read) and `data` for the harness (JSON, raising on errors). The address comes from `UNDERCOVER_API`. |
+| `agent/backend.py` | The one way to reach the API: `request`, plus `text` for tools (errors as text the model can read) and `data` for the harness (JSON, raising on errors). The address comes from `PHANTOM_API`. |
 | `agent/tools.py` | Every tool for both agents, the `ClaimContext` and `RunContext` they read through `ToolRuntime`, and `work`, the handoff to the claim agent with its one broad `except`. |
 | `agent/harness.py` | The model, the middleware (`ModelRetryMiddleware`, `ModelCallLimitMiddleware`, a `StepLog` class for the claim agent's steps, and an `after_model` reminder that jumps back to the model), both agents, `run_queue` and `run_one`. |
 
@@ -130,7 +130,7 @@ Every recommendation above was carried out, in two commits, and checked with `np
 - `Db` is defined once in `db.py`.
 - `runs.py` is merged into `run_routes.py`, and `run_agent` uses `reads.found` for its 404.
 - There are two new operations: `list_waiting_claims` (`GET /api/claims/waiting`, its own operation because `docs/TECH_STACK.md` allows no optional inputs) and `get_run` (`GET /api/runs/{run_id}`).
-- The e2e backend now gets `UNDERCOVER_API` too, so an agent started there would use its own backend.
+- The e2e backend now gets `PHANTOM_API` too, so an agent started there would use its own backend.
 
 **The dashboard:** `REFRESH_MS` is shared from `hooks.ts`, and the cap input has no hard-coded maximum.
 

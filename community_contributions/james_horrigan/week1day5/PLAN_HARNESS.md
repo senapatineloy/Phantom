@@ -86,7 +86,7 @@ Seeds the claims manual, serves both documents by section, and makes DeepSeek V4
 
 The backend records runs and enforces the guarantees, before any agent uses them.
 
-- Schema: `runs (run_id, cap, started_at, finished_at, summary)`, `run_claims (run_id, claim_id)`, `todos (run_id, position, text, status)`, and a `failures` count on `claims`. Reseed after this phase (delete `backend/undercover.db`).
+- Schema: `runs (run_id, cap, started_at, finished_at, summary)`, `run_claims (run_id, claim_id)`, `todos (run_id, position, text, status)`, and a `failures` count on `claims`. Reseed after this phase (delete `backend/phantom.db`).
 - `start_claim` takes `{run_id}`: refuses a claim that isn't waiting (as now) and a new claim once the run has taken `cap` claims; records the claim against the run.
 - `fail_claim`: on an `in_progress` claim with no decision, adds the error as a step, counts the failure, and moves it to `waiting`, or to `needs_handler` on the second failure. A decided claim is left as it is.
 - `update_todos`, `get_latest_run`, and `finish_run`, which refuses while the run has cap left and claims are waiting, naming them in the 409.
@@ -165,7 +165,7 @@ The team can start a run, watch the to-do list, see what the agent read, and rea
 
 Proves it on the real model and brings the docs up to date.
 
-- Reseed (delete `backend/undercover.db`), `npm run dev`, start a run capped at 5 from the dashboard.
+- Reseed (delete `backend/phantom.db`), `npm run dev`, start a run capped at 5 from the dashboard.
 - Update `docs/SPEC.md` (the manual moves out of "Not for now"; decisions follow the wording and the manual; queue runs, the to-do list and `needs_handler`), `docs/TECH_STACK.md` (two entry points, the default model, the middleware) and `docs/STATUS.md` (what's built, how to run it, the live run's results; the "stuck in progress" known limit removed).
 
 **Success criteria**

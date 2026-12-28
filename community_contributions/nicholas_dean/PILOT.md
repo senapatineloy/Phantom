@@ -1,4 +1,4 @@
-# Week 1 Day 3: the UnderCover pilot
+# Week 1 Day 3: the Phantom pilot
 
 Nicholas Dean
 

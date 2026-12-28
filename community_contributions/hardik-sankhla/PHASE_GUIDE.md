@@ -1,6 +1,6 @@
-# UnderCover Phase Guide — Ed Donner's "AI FDE" course, 15 days / 3 weeks
+# Phantom Phase Guide — Ed Donner's "AI FDE" course, 15 days / 3 weeks
 
-This file is your structured study and build plan for the `undercover` repo. It turns the course's README, AGENTS.md, the per-week guides (`guides/for_agents/AGENT_GUIDE_WEEK{1,2,3}.md`), `setup/INSTRUCTIONS.md`, `docs/PROCESS.md` and every product brief in `labs/` into one sequential checklist: what to read, which files to open, which labs to run, which brief to copy into `docs/`, which plan file to write, the per-phase checkpoints, and the git checkpoints (branches) for each day.
+This file is your structured study and build plan for the `phantom` repo. It turns the course's README, AGENTS.md, the per-week guides (`guides/for_agents/AGENT_GUIDE_WEEK{1,2,3}.md`), `setup/INSTRUCTIONS.md`, `docs/PROCESS.md` and every product brief in `labs/` into one sequential checklist: what to read, which files to open, which labs to run, which brief to copy into `docs/`, which plan file to write, the per-phase checkpoints, and the git checkpoints (branches) for each day.
 
 Work through it top to bottom. Do not jump into `backend/` or `agent/` before Day 3 — the first two days are labs and setup only.
 
@@ -84,7 +84,7 @@ From `docs/PROCESS.md` and `AGENTS.md`:
 - Files touched: lab notebooks only. No product change.
 
 ### Day 3: Coding Agents & ADLC — BUILD: the pilot
-**Goal:** build the whole UnderCover pilot (backend, dashboard, first agent) from `docs/SPEC.md`.
+**Goal:** build the whole Phantom pilot (backend, dashboard, first agent) from `docs/SPEC.md`.
 
 - Read: `docs/SPEC.md` (this IS the brief today), `AGENT_GUIDE_WEEK1.md` Day 3, `docs/PROCESS.md`
 - Workflow:
@@ -217,7 +217,7 @@ From `docs/PROCESS.md` and `AGENTS.md`:
 - Read: `labs/week3day2_product_SECURE.md` → copy to `docs/SECURE.md`; `AGENT_GUIDE_WEEK3.md` Day 2
 - Labs: `week3day2_lab{1,2}.ipynb` / `…free` — CLM-1901 prompt injection; deploy app to Lambda/Render; AgentCore Gateway; Cedar Policy
 - Build: `docs/SECURE.md` → `docs/PLAN_SECURE.md` → implement, one phase per step:
-  1. API key for the agent: `UNDERCOVER_API_KEY` in `.env`; `X-API-Key` header on agent-side routes
+  1. API key for the agent: `PHANTOM_API_KEY` in `.env`; `X-API-Key` header on agent-side routes
   2. Check for hidden instructions: second model reads customer-written fields before first model call
   3. Agent's own API: `GET /api/agent/openapi.json` with exactly 8 operations
   4. Ready for Lambda: Mangum handler, Lambda package <50MB zipped
@@ -233,10 +233,10 @@ From `docs/PROCESS.md` and `AGENTS.md`:
 - Read: `labs/week3day3_product_CONTEXT.md` → copy to `docs/CONTEXT.md`; `AGENT_GUIDE_WEEK3.md` Day 3
 - Lab: `labs/week3day3.ipynb` / `week3day3free.ipynb` — update app on Lambda, deploy context layer as second Lambda
 - Build: `docs/CONTEXT.md` → `docs/PLAN_CONTEXT.md` → implement, 5 phases:
-  1. Tools from the Gateway when `UNDERCOVER_GATEWAY_URL` set
+  1. Tools from the Gateway when `PHANTOM_GATEWAY_URL` set
   2. Context layer: own FastMCP MCP server at `/mcp` serving the 7 files in `context/`
   3. Complete decision record (claims manual §14)
-  4. Memory of each customer (`UNDERCOVER_MEMORY_ID`)
+  4. Memory of each customer (`PHANTOM_MEMORY_ID`)
   5. Every step on the claim page
 - Checkpoints:
   - [ ] Tests: each context tool against real `context/` files
@@ -259,7 +259,7 @@ From `docs/PROCESS.md` and `AGENTS.md`:
 - Reference branches: `week3day4-start` / `week3day4-end`
 
 ### Day 5: Capstone — BUILD: COPILOT
-**Goal:** the UnderCover Copilot — a handler's agent in a dashboard sidebar; handover conversation; everything on AWS.
+**Goal:** the Phantom Copilot — a handler's agent in a dashboard sidebar; handover conversation; everything on AWS.
 
 - Read: `labs/week3day5_product_COPILOT.md` → copy to `docs/COPILOT.md`; `AGENT_GUIDE_WEEK3.md` Day 5
 - Labs: `week3day5_lab{1,2}.ipynb` / `…free` — deploy everything to AWS; handover as Dana; teardown
@@ -270,7 +270,7 @@ From `docs/PROCESS.md` and `AGENTS.md`:
   - [ ] Teardown: run Lab 2; deactivate IAM user's access key
 - Reference branches: `week3day5-start` / `week3day5-end`
 
-**End of Week 3 milestone:** finished product — UnderCover Copilot in production on AWS (or Render on the free route).
+**End of Week 3 milestone:** finished product — Phantom Copilot in production on AWS (or Render on the free route).
 
 ---
 

@@ -8,7 +8,7 @@ My build of the Week 2 Day 3 brief (`docs/DURABLE.md`), on top of my own harness
 ## What it builds
 
 - **Payout rules in the backend.** The Week 2 Day 1 lab's payout rules become `calculate_payout`, which works out the payout from the claim's own policy, so the model can't use another policy's limits.
-- **Supabase.** The backend moves to SQLAlchemy Core, so each query runs unchanged on SQLite in the tests and on Supabase's Postgres in an `undercover` schema, with at most 4 connections per process.
+- **Supabase.** The backend moves to SQLAlchemy Core, so each query runs unchanged on SQLite in the tests and on Supabase's Postgres in an `phantom` schema, with at most 4 connections per process.
 - **The claim agent as a LangGraph graph.** A hand-written `StateGraph`: the model and its tools loop, then a `decision` node reads what the backend recorded and goes to the end, to `pay`, or to `sign_off`, which waits with `interrupt()` for a handler. `PostgresSaver` saves every step, so a stopped claim carries on from its last step on its own thread.
 - **Safe repeats.** The same decision or payment again returns the claim as it is, and a different one is refused, so carrying on after a restart can't pay twice. A payout over the limit is refused until a handler signs it off.
 - **The agent's service.** After a sign-off on the dashboard, the backend calls a small FastAPI service, which resumes the claim's graph with the sign-off and pays it. Meanwhile the dashboard says "Signed off. The agent pays the claim next."

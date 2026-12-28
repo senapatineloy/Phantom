@@ -1,4 +1,4 @@
-# hadmarcano: the UnderCover pilot
+# hadmarcano: the Phantom pilot
 
 My build of the Week 1 Day 3 pilot is on the `week1day3-hadmarcano` branch of my fork:
 https://github.com/hadmarcano/undercover/tree/week1day3-hadmarcano
@@ -9,8 +9,8 @@ I planned the pilot from `docs/SPEC.md` with my coding agent (the plan is in `PL
 
 1. The backend's data: FastAPI on SQLite, seeded from `data/`, with a test that nothing reads the eval answer key
 2. The claim workflow: four states (waiting, in progress, awaiting sign-off, decided), and a payment operation that refuses any payout over $1,000 until a handler signs off
-3. The UnderCover Agent: `create_agent` on OpenRouter, loading its instructions from the backend and posting each tool call, result and reply as a step
-4. The dashboard's queue and claim pages: React, Vite and TypeScript in the UnderCover brand, light and dark
+3. The Phantom Agent: `create_agent` on OpenRouter, loading its instructions from the backend and posting each tool call, result and reply as a step
+4. The dashboard's queue and claim pages: React, Vite and TypeScript in the Phantom brand, light and dark
 5. The agent's activity updating live, handler sign-off and the read-only instructions page
 6. Playwright tests on their own backend and fresh database, and the handover in `docs/STATUS.md`
 

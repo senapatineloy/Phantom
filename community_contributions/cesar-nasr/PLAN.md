@@ -3,7 +3,7 @@
 ## Goal and scope
 
 Build the claims pilot in `docs/SPEC.md`: a handler can view the queue, run the
-UnderCover Agent on a claim, follow its progress, read its decision and sign off
+Phantom Agent on a claim, follow its progress, read its decision and sign off
 an approved payout over $1,000. The agent reads the claim, policy, customer history
 and policy wording through the backend API, then approves, declines or refers it
 with a payout calculation and a two- or three-sentence explanation citing the

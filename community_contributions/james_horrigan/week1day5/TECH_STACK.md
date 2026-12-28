@@ -2,7 +2,7 @@
 
 - `backend/`: FastAPI and SQLite. Every API operation has an `operation_id`, a one-line docstring and no optional inputs. Paying a claim is a separate operation that takes the amount. The backend enforces a run's cap, retries and the missed-claims check.
 - `agent/`: two LangChain `create_agent` agents on OpenRouter, with no other agent framework, in three modules:
-  - `backend.py` is the agents' one way to reach the backend's API. The address comes from `UNDERCOVER_API` (default `http://127.0.0.1:8000`), the same variable the dashboard uses.
+  - `backend.py` is the agents' one way to reach the backend's API. The address comes from `PHANTOM_API` (default `http://127.0.0.1:8000`), the same variable the dashboard uses.
   - `tools.py` holds every tool, each a thin call to the API, except `work_claim`, which runs the claim agent on one claim and catches its failures. Tools get their claim or run from the agent's context (`context_schema` with `ToolRuntime`), never from the model.
   - `harness.py` holds the model, the middleware and both agents.
     - **The queue agent** (`run_queue(cap)`) plans a run, keeps its to-do list and hands each claim to the claim agent with `work_claim`. `run_one(claim_id)` works one named claim.

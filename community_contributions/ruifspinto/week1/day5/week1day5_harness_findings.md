@@ -1,6 +1,6 @@
-# Week 1 Day 5: the UnderCover Agent's queue harness
+# Week 1 Day 5: the Phantom Agent's queue harness
 
-> **Short version:** I built the Week 1 Day 5 product harness in UnderCover: one command runs the queue, the planner chooses the order and keeps a to-do list, each claim goes to a fresh subagent that looks up the wording and manual by section, and failures are retried or left for a handler without stopping the run. After reseeding, a capped run on DeepSeek V4.1 Flash worked five claims and left the other twenty waiting. The code passed a human-style review and the full check suite before handover.
+> **Short version:** I built the Week 1 Day 5 product harness in Phantom: one command runs the queue, the planner chooses the order and keeps a to-do list, each claim goes to a fresh subagent that looks up the wording and manual by section, and failures are retried or left for a handler without stopping the run. After reseeding, a capped run on DeepSeek V4.1 Flash worked five claims and left the other twenty waiting. The code passed a human-style review and the full check suite before handover.
 
 ## What the brief asked for
 

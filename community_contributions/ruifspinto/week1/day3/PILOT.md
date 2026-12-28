@@ -1,4 +1,4 @@
-# UnderCover Claims Pilot — Rui Pinto
+# Phantom Claims Pilot — Rui Pinto
 
 - **Fork**: https://github.com/RuiFSP/undercover/tree/main
 - **Plan**: https://github.com/RuiFSP/undercover/blob/main/docs/PLAN.md

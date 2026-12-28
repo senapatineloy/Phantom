@@ -1,10 +1,10 @@
 # Invoice Desk: the Week 1 Day 5 harness pattern, applied to accounts payable
 
-An accounts payable agent for a fictional wholesaler. It works a queue of supplier invoices against purchase orders and goods received notes, then approves and pays, rejects, or escalates each one to a person. It takes the UnderCover harness idea, "the model decides, the harness enforces", to a new use case and makes it more production-shaped.
+An accounts payable agent for a fictional wholesaler. It works a queue of supplier invoices against purchase orders and goods received notes, then approves and pays, rejects, or escalates each one to a person. It takes the Phantom harness idea, "the model decides, the harness enforces", to a new use case and makes it more production-shaped.
 
 Code: https://github.com/Jerrymomodu/undercover/tree/jerry_momodu-invoice-desk/community_contributions/jerry_momodu/invoice_desk
 
-## What's different from the UnderCover harness
+## What's different from the Phantom harness
 
 - **Code runs the queue, the model only judges.** Fixed stages (checks, route, judge, guard, decide, pay) instead of an LLM queue agent.
 - **Checkpointed state.** Each stage saves its result in one transaction, so a crashed worker is resumed, not restarted: the model is never asked twice and nothing is paid twice.

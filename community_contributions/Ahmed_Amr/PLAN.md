@@ -1,6 +1,6 @@
 # Plan: the claims pilot
 
-This plan builds the pilot in `docs/SPEC.md`: the claims queue, the UnderCover Agent that works it, and the dashboard the team uses to see it. It follows `docs/TECH_STACK.md`, `docs/CODE_STANDARDS.md` and `docs/BRAND.md`.
+This plan builds the pilot in `docs/SPEC.md`: the claims queue, the Phantom Agent that works it, and the dashboard the team uses to see it. It follows `docs/TECH_STACK.md`, `docs/CODE_STANDARDS.md` and `docs/BRAND.md`.
 
 ## What we're building, in plain terms
 
@@ -20,7 +20,7 @@ The pilot is deliberately small. There is no sign-in, no real payments, no messa
 - **Not used in the pilot:** `data/claims_manual.md` (the SPEC leaves it out), `data/knowledge.json` (the news and places facts; the SPEC does not mention it, so I've left it out), and everything in `data/evals/` and `data/security/`. The seed reads only the named top-level files.
 - **How the agent runs.** The pilot runs the queue from the command line, `npm run agent`, which works the open claims in order. The dashboard shows the progress live. A button in the dashboard to start the agent can come later if you want it.
 - **Sign-off without sign-in.** The dashboard's sign-off form asks the handler to pick their name from the list in `handlers.json`. Only handlers with `can_approve_over_limit` can sign off. Nothing checks who is clicking, as the SPEC allows.
-- **The database** is a SQLite file at the repo root, `undercover.db`, created from `data/` on first start. It's git-ignored. `npm run seed` rebuilds it from scratch.
+- **The database** is a SQLite file at the repo root, `phantom.db`, created from `data/` on first start. It's git-ignored. `npm run seed` rebuilds it from scratch.
 - **The agent model** is `openai/gpt-6-luna` with low reasoning effort, or the model in `MODEL_NAME` if set. The tests use a stub model only.
 
 ## Backend API
@@ -63,13 +63,13 @@ The payment and sign-off rules, enforced by the backend:
 **Success criteria**
 
 - [x] `uv run pytest backend` passes, with a test that the seed reads no file under `data/evals/` or `data/security/`.
-- [x] `npm run seed` creates `undercover.db`, and `uv run python -c` on it shows 25 claims, 50 policies, 49 customers, 3 handlers and 3 plans.
+- [x] `npm run seed` creates `phantom.db`, and `uv run python -c` on it shows 25 claims, 50 policies, 49 customers, 3 handlers and 3 plans.
 - [x] `GET /api/claims` returns 25 claims, each with `status` `waiting`, and no field named `decision`.
 - [x] `GET /api/claims/CLM-1001` returns the claim with its story, items and documents, and its `policy_id` and `customer_id`.
 - [x] `GET /api/policies/POL-2001` returns the plan `premium` with `add_ons` `[]`.
 - [x] `GET /api/customers/CUS-3001` includes `previous_claims` with `CLM-0412`.
 - [x] `GET /api/company` returns `payout_approval_limit` `1000.0`.
-- [x] `GET /api/policy-wording` returns text that starts with "# UnderCover Travel Insurance: Policy Wording" and contains "Version 2026.1".
+- [x] `GET /api/policy-wording` returns text that starts with "# Phantom Travel Insurance: Policy Wording" and contains "Version 2026.1".
 - [x] `GET /api/claims/CLM-9999` returns 404.
 - [x] `npm run check:python` passes.
 
@@ -155,7 +155,7 @@ The style follows `docs/BRAND.md`. Headings and body text use Instrument Sans, a
 
 ### Phase 6: End-to-end checks and the wrap-up
 
-**What it builds.** The Playwright test of the pilot, and the wrap-up. The end-to-end test runs against its own database, set in `playwright.config.ts` through the `UNDERCOVER_DB` environment variable, so it never touches `undercover.db`. The test flow: the queue loads, a claim is opened, the agent's decision is recorded through the API (no model call), the claim's payment is refused before sign-off, a handler signs off in the dashboard, and the payment goes through. Then `docs/STATUS.md` is updated, with how to run the pilot, and the old `e2e/health.spec.ts` is kept as it is.
+**What it builds.** The Playwright test of the pilot, and the wrap-up. The end-to-end test runs against its own database, set in `playwright.config.ts` through the `PHANTOM_DB` environment variable, so it never touches `phantom.db`. The test flow: the queue loads, a claim is opened, the agent's decision is recorded through the API (no model call), the claim's payment is refused before sign-off, a handler signs off in the dashboard, and the payment goes through. Then `docs/STATUS.md` is updated, with how to run the pilot, and the old `e2e/health.spec.ts` is kept as it is.
 
 **Why this approach.** The end-to-end test proves the rule the SPEC cares most about, the payment block, through the real screens, with no model call. Its own database means a test run can't change the data the team sees.
 
@@ -165,7 +165,7 @@ The style follows `docs/BRAND.md`. Headings and body text use Instrument Sans, a
 - [x] The pilot test checks that the payment before sign-off is refused on screen and in the API, and that it succeeds after sign-off.
 - [x] `npm run check` runs from the root and passes every check: Python (ruff, pyright, pytest at 80%), TypeScript (ESLint, Prettier, tsc, vitest at 80%) and Playwright.
 - [x] `docs/STATUS.md` lists what's built, how to run the pilot (`uv sync`, `npm install`, `npm run seed`, `npm run dev`, `npm run agent`), and the open items.
-- [x] `undercover.db` and `.playwright-mcp/` are git-ignored.
+- [x] `phantom.db` and `.playwright-mcp/` are git-ignored.
 - [x] If `OPENROUTER_API_KEY` is in `.env`, `npm run agent` works through all 25 queue claims with the real model and reports the decisions. If the key isn't set, the step is reported as not done, with the reason.
 - [x] Every phase is committed on its own, and the pre-commit hook passes each time.
 

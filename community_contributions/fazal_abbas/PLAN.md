@@ -7,7 +7,7 @@ Built from `docs/SPEC.md`, within `docs/TECH_STACK.md`, `docs/CODE_STANDARDS.md`
 Three parts, each with one job:
 
 - **Backend** (FastAPI, SQLite): holds the queue and enforces the rules, above all that a payout over $1,000 is never paid without a handler's sign-off.
-- **UnderCover Agent** (LangChain `create_agent` on OpenRouter): decides one claim at a time, reaching claims and its instructions only through the backend's API.
+- **Phantom Agent** (LangChain `create_agent` on OpenRouter): decides one claim at a time, reaching claims and its instructions only through the backend's API.
 - **Dashboard** (React, Vite, TypeScript): the queue, each claim in full, the agent's steps as it works, sign-off, and the agent's instructions, read only.
 
 ## Decisions and why
@@ -24,7 +24,7 @@ Three parts, each with one job:
 
 **Personal data.** A claim as served by the API carries the customer's name, how long they have been a customer and their previous claims, which is what the spec says the agent reads. Email, phone, address and date of birth stay in the database and are not served, since the pilot sends no messages to customers.
 
-**The database** is a file, `undercover.db` at the repo root, which is already ignored by git. Its path comes from `UNDERCOVER_DB`, so tests and the e2e run each use a fresh one. `uv run -m backend.reset` deletes and reseeds the database, for starting the queue over.
+**The database** is a file, `phantom.db` at the repo root, which is already ignored by git. Its path comes from `PHANTOM_DB`, so tests and the e2e run each use a fresh one. `uv run -m backend.reset` deletes and reseeds the database, for starting the queue over.
 
 **Claim status** is worked out from the claim's record, never stored separately, so it can't drift:
 
@@ -82,7 +82,7 @@ A run that ends without a decision (the model errors or stops early) goes back t
 
 Build the database, the seed and the read API, and write the agent's first instructions.
 
-- `backend/db.py`: the schema, the seed from the named files, the path from `UNDERCOVER_DB`; `backend/reset.py`.
+- `backend/db.py`: the schema, the seed from the named files, the path from `PHANTOM_DB`; `backend/reset.py`.
 - Operations:
   - `list_claims`: `GET /api/claims`, each with id, status, customer name, type, amount claimed and submitted date
   - `get_claim`: `GET /api/claims/{claim_id}`, the claim in full with policy, plan, add-ons, the customer as above, decision, payment and steps
@@ -141,7 +141,7 @@ Success criteria:
 - [x] Tests on runs: `finish_run` with no decision returns the claim to `waiting`.
 - [x] `npm run check:python` passes.
 
-## Phase 3: The UnderCover Agent
+## Phase 3: The Phantom Agent
 
 - Replace the hello-world tool with the four tools and the callback.
 - `run(claim_id, thread_id)` does three things:
@@ -259,7 +259,7 @@ Success criteria:
 - **Personal data:** customer contact details and the claims manual's settings in `company.json` are no longer served to the agent.
 - **Failed runs:** a run that fails goes back to `waiting` instead of being left unclear.
 - **Database:**
-  - its path is set by `UNDERCOVER_DB`
+  - its path is set by `PHANTOM_DB`
   - `backend.reset` starts the queue over
 - **Criteria:** each one now names concrete values, such as `POL-2001`, a deductible of 50.0 and `CLM-0412`. The vague check that "the agent has no access to `data/`" became a test that records which files the seed opens.
 

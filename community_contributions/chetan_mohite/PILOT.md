@@ -2,7 +2,7 @@
 
 Chetan Mohite
 
-Instead of building the pilot for UnderCover, I built the same kind of product for a customer of my own design, to practise the FDE part of the job: starting from a business problem and a blank folder. It was built with Claude Code, from my own spec, data and plan.
+Instead of building the pilot for Phantom, I built the same kind of product for a customer of my own design, to practise the FDE part of the job: starting from a business problem and a blank folder. It was built with Claude Code, from my own spec, data and plan.
 
 **Herdwatch** decides livestock compensation claims for a fictional state wildlife agency. When wolves, bears or mountain lions kill a rancher's animals, the state pays their market value. Two claims officers work the queue by hand today; the Herdwatch Agent works it for them.
 
@@ -12,7 +12,7 @@ Code: [github.com/ChetanM-collab/herdwatch](https://github.com/ChetanM-collab/he
 
 I went in small steps, each checked and committed before the next:
 
-1. **The idea.** I looked for the shape UnderCover has: a queue of cases, a short rulebook plus a longer internal manual, a decision with an amount, a human sign-off over a limit, and an answer key the agent never sees.
+1. **The idea.** I looked for the shape Phantom has: a queue of cases, a short rulebook plus a longer internal manual, a decision with an amount, a human sign-off over a limit, and an answer key the agent never sees.
 2. **The spec,** in the customer's voice, then a review of it before any data existed. The review moved the probable-kill rate into the rules and the yearly cap into the manual.
 3. **The data.** Program rules and a price table, 15 ranches with traps planted in them (a guard-dog measure that started mid-season, a ranch near its yearly cap, a third claim in a year), the officers' handbook, 25 queue claims, 25 held-out claims and one prompt-injection claim.
 4. **A checker,** `scripts/check_data.py`, that works out every decision from the rules and must agree with all 51 answers. It caught a bug in itself on the first run.
@@ -42,9 +42,9 @@ The queue in dark mode, and a declined claim at phone width:
 
 <img src="screenshots/claim-phone.png" alt="A declined claim at phone width" width="300">
 
-## How it differs from UnderCover
+## How it differs from Phantom
 
-| | UnderCover | Herdwatch |
+| | Phantom | Herdwatch |
 |---|---|---|
 | Decisions | Approve, decline, refer | Pay, partly pay, decline, refer |
 | Amounts | Plan limits and deductibles | Market value by weight and season, halved for a probable kill, halved again with no prevention measure |

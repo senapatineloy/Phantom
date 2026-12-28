@@ -1,9 +1,9 @@
 {
-  "name": "undercoverlab",
+  "name": "phantomlab",
   "version": 2,
   "managedBy": "CDK",
   "tags": {
-    "project": "undercover"
+    "project": "phantom"
   },
   "runtimes": [
     {

@@ -1,6 +1,6 @@
 # Plan: the claims pilot
 
-Builds what `docs/SPEC.md` asks for: a backend that holds UnderCover's records, the UnderCover Agent that works the queue, and a dashboard for the handlers.
+Builds what `docs/SPEC.md` asks for: a backend that holds Phantom's records, the Phantom Agent that works the queue, and a dashboard for the handlers.
 
 ## Starting point
 
@@ -102,13 +102,13 @@ Every operation has an `operation_id`, a one-line docstring and no optional inpu
 
 Builds `backend/db.py` and the read operations. This comes first because everything else depends on the records. The seed names each file it loads, so `data/evals/` and `data/security/` cannot get in by accident. `data/knowledge.json` is not in `data/README.md` and the spec does not ask for it, so it stays out too.
 
-- [x] Starting the backend creates `undercover.db` and seeds it once. A restart keeps existing data and does not seed again.
+- [x] Starting the backend creates `phantom.db` and seeds it once. A restart keeps existing data and does not seed again.
 - [x] `GET /api/claims` returns 25 claims, each with status `waiting` and with its customer's name, type, amount claimed and submitted date.
 - [x] `GET /api/claims/CLM-1001` returns the full claim: story, 3 items and 4 documents, with `amount_claimed` of 420.0.
 - [x] `GET /api/claims/CLM-9999` returns 404.
 - [x] `GET /api/policies/POL-2001` returns plan `premium` with its limits, including a per-item limit of 300.0 and a deductible of 50.0.
 - [x] `GET /api/customers/CUS-3001` returns Maya Patel and claim history with CLM-0412. A test asserts that email, phone, address and date of birth are absent.
-- [x] `GET /api/policy-wording` returns text starting with `# UnderCover Travel Insurance: Policy Wording`.
+- [x] `GET /api/policy-wording` returns text starting with `# Phantom Travel Insurance: Policy Wording`.
 - [x] `GET /api/handlers` returns 3 handlers.
 - [x] `/openapi.json` shows every operation with an `operation_id`, a summary and no optional parameters. A test checks this and applies to every later phase.
 - [x] The queue holds exactly the 25 ids in `data/claims.json`, and `GET /api/claims/CLM-1901` returns 404, so the security claim is out.
@@ -137,7 +137,7 @@ Builds the rule the spec cares about most, as backend code with no agent involve
 - [x] Changing the limit in the seed data changes where the block applies, which proves it is not hard-coded. This is covered by a test.
 - [x] `npm run check:python` passes.
 
-## Phase 3: The UnderCover Agent
+## Phase 3: The Phantom Agent
 
 Builds the instructions, the tools, the step log, the `run` entry point and the worker. The health-check tool is removed. `run` fetches its instructions from the API, then the agent reads the claim, policy, history and wording through its tools.
 
@@ -196,8 +196,8 @@ Smoke-checks the whole product on the real model, then finishes the documents. T
 - [x] Real model, through the dashboard, on separate ports and a scratch database: Run agent on CLM-1002 (baggage), CLM-1003 (emergency medical), CLM-1004 (baggage delay) and CLM-1008 (trip cancellation). For each one, steps appear live, the claim ends `Waiting for sign-off` or `Decided`, and the decision has a payout, a reason of two or three sentences and a policy section.
 - [x] Any claim that approves over the limit shows `Waiting for sign-off` with no payment until a handler signs off in the browser. If none does, I report that, and the stub-model Playwright test from Phase 5 stands as the proof for that path.
 - [x] Instructions are adjusted if those runs show a clear gap, such as a reason that runs past three sentences or a missing policy section.
-- [x] The real-model checks leave `undercover.db` untouched, so the student starts with a clean queue of 25.
-- [x] `docs/STATUS.md` says what is built, how to run it and how to reset the data: stop the backend, delete `undercover.db` and start it again.
+- [x] The real-model checks leave `phantom.db` untouched, so the student starts with a clean queue of 25.
+- [x] `docs/STATUS.md` says what is built, how to run it and how to reset the data: stop the backend, delete `phantom.db` and start it again.
 - [x] `git grep -n "evals" backend agent` still finds nothing, and no secret is committed.
 - [x] `npm run check` passes in full: ruff, pyright, pytest, ESLint, Prettier, tsc, vitest and Playwright.
 

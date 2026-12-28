@@ -1,4 +1,4 @@
-# UnderCover pilot: Ahmed Amr
+# Phantom pilot: Ahmed Amr
 
 My build of the Week 1 Day 3 pilot, from `docs/SPEC.md`. The plan it followed is in `PLAN.md` in this folder.
 

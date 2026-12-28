@@ -1,15 +1,15 @@
-# Plan: The UnderCover Pilot
+# Plan: The Phantom Pilot
 
-This plan builds the UnderCover pilot as specified in `docs/SPEC.md`, adhering to `docs/TECH_STACK.md`, `docs/CODE_STANDARDS.md`, `docs/BRAND.md`, and `docs/PROCESS.md`.
+This plan builds the Phantom pilot as specified in `docs/SPEC.md`, adhering to `docs/TECH_STACK.md`, `docs/CODE_STANDARDS.md`, `docs/BRAND.md`, and `docs/PROCESS.md`.
 
 ## Architecture & Design Overview
 
-The UnderCover pilot automates claims handling for UnderCover Travel Insurance. Claims handlers manage a queue across three policy tiers (Economy, Premium, First). The UnderCover Agent reads claims, policies, and policy wording, makes straight-through decisions (approve, decline, or refer), computes payouts, and cites relevant policy sections.
+The Phantom pilot automates claims handling for Phantom Travel Insurance. Claims handlers manage a queue across three policy tiers (Economy, Premium, First). The Phantom Agent reads claims, policies, and policy wording, makes straight-through decisions (approve, decline, or refer), computes payouts, and cites relevant policy sections.
 
 Key architectural boundaries:
 - **Backend (`backend/`)**: FastAPI with SQLite database, initialized from `data/` (excluding `data/evals/`). Operations have an `operation_id`, single-line docstring, and no optional inputs. A hard business rule requires payouts over $1,000 to be blocked from payment until a human handler signs off.
 - **Agent (`agent/`)**: LangChain `create_agent` connecting via OpenRouter using `openrouter/free` (or overridden via `MODEL_NAME`). The agent accesses claims, documents, and instructions exclusively through the backend API. Real model calls are never made in automated tests.
-- **Dashboard (`dashboard/`)**: React, Vite, and TypeScript adhering to UnderCover brand guidelines (Instrument Sans/Serif, JetBrains Mono, Sea Green `#06D6A0`, Marigold `#FFC145`, Coral `#F78C6B`, Midnight `#073B4C`). Displays the queue, claim details, step-by-step agent activity, read-only instructions, and handler sign-off controls.
+- **Dashboard (`dashboard/`)**: React, Vite, and TypeScript adhering to Phantom brand guidelines (Instrument Sans/Serif, JetBrains Mono, Sea Green `#06D6A0`, Marigold `#FFC145`, Coral `#F78C6B`, Midnight `#073B4C`). Displays the queue, claim details, step-by-step agent activity, read-only instructions, and handler sign-off controls.
 - **Verification (`e2e/`)**: Playwright end-to-end test suite and >=80% test coverage across both Python and TypeScript.
 
 ---
@@ -58,10 +58,10 @@ The $1,000 payout sign-off barrier is a safety rule specified in `docs/SPEC.md`.
 
 ---
 
-## Phase 3: UnderCover Agent & Backend Tools Integration
+## Phase 3: Phantom Agent & Backend Tools Integration
 
 ### What we build
-An UnderCover Agent in `agent/` utilizing LangChain's `create_agent`. The agent interacts with UnderCover only via backend API client tools (`get_claim`, `get_policy_wording`, `record_step`, `decide_claim`, `request_payment`). Its system prompt instructs it to evaluate claims against policy wording, calculate exact payouts, cite policy clauses, and articulate concise 2-3 sentence explanations.
+An Phantom Agent in `agent/` utilizing LangChain's `create_agent`. The agent interacts with Phantom only via backend API client tools (`get_claim`, `get_policy_wording`, `record_step`, `decide_claim`, `request_payment`). Its system prompt instructs it to evaluate claims against policy wording, calculate exact payouts, cite policy clauses, and articulate concise 2-3 sentence explanations.
 
 ### Why this approach
 Per `docs/TECH_STACK.md`, the agent must reach claims and instructions only through the backend API. Using standardized tools wrapping HTTP calls ensures loose coupling. Providing a mock/stub LLM in tests verifies that prompt orchestration, tool invocation, and error handling work deterministically without external API dependencies or token costs.
@@ -90,7 +90,7 @@ React frontend components adhering to `docs/BRAND.md`:
 Handlers need a clean, legible operational dashboard. Building the presentation layer with strict TypeScript types aligned with backend schemas ensures UI reliability before wiring dynamic actions.
 
 ### Success criteria
-- [x] Dashboard displays UnderCover branding, typography, and color tokens correctly in light and dark mode.
+- [x] Dashboard displays Phantom branding, typography, and color tokens correctly in light and dark mode.
 - [x] Claims queue displays all seeded claims with correct status badge colors (Sea Green for decided, Marigold for waiting sign-off, Coral for in progress, Cerulean for waiting).
 - [x] Selecting a claim displays full details: customer story, claimed items, policy details, and deductible.
 - [x] Read-only view presents the agent's instructions as fetched from `GET /api/instructions`.

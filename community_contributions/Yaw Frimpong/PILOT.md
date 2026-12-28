@@ -1,6 +1,6 @@
 # Week 1 Day 3: My pilot build
 
-I forked the repo and built the pilot by following the steps in the instructions and the video, just as you did. Everything worked, and the UnderCover Agent processed every claim in the queue except one.
+I forked the repo and built the pilot by following the steps in the instructions and the video, just as you did. Everything worked, and the Phantom Agent processed every claim in the queue except one.
 
 ## The one claim that got stuck
 

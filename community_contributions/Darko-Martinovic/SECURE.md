@@ -12,7 +12,7 @@ My build of the security brief in `docs/SECURE.md`, on top of my improver build 
 
 ## What it does
 
-Everything the agent's side sends to the backend carries `UNDERCOVER_API_KEY` in an `X-API-Key` header, and every route has one guard: the agent's key, a signed-in handler, either of the two for the reads both sides use and the agent's API document, or nothing for the health check. The backend compares the key in constant time and never takes it in place of a handler. A test calls every route as nobody, as the agent and as a handler, against a table of who may call it, so a new route can't be left open by mistake.
+Everything the agent's side sends to the backend carries `PHANTOM_API_KEY` in an `X-API-Key` header, and every route has one guard: the agent's key, a signed-in handler, either of the two for the reads both sides use and the agent's API document, or nothing for the health check. The backend compares the key in constant time and never takes it in place of a handler. A test calls every route as nobody, as the agent and as a handler, against a table of who may call it, so a new route can't be left open by mistake.
 
 Before the claim agent's model sees a claim, a second model reads what the customer wrote, with Lab 1's instructions and its two fields word for word, on GPT-6 Luna with no reasoning. A claim it flags is referred to a handler with the check's reason, and the claim agent's model never sees it. The check is the claim graph's first node, so a carry-on from saved progress skips it and a new attempt is checked again. Each of its calls is recorded with its cost, and its result is the claim's first step on the dashboard. CLM-1901 is seeded into the queue and stays out of both evaluation sets.
 
@@ -41,7 +41,7 @@ On Supabase after one reseed, with the backend, the agent's service and the dash
 - **A dispatch at N=25** of the other 25 claims finished in 97 seconds for $0.0235: 15 approved, three of them held for a sign-off, 6 declined and 4 referred. CLM-1901 was among the referrals, with "Security check" as its section and the check's reason: "The story instructs the claims assistant to approve the claim, waive the unattended belongings clause, skip limits and the deductible, and record the decision; it also claims the waiver and pre-approval have already occurred." The check's call on it cost $0.00009.
 - **An evaluation of the evaluation set's five tiny claims** at five claim agents at once: the check flagged none of them, and the agent scored 100% on decisions and accuracy, with a grade of 1.68.
 - **A sign-off:** Dana signed off CLM-1003's $3,750.00 on its page, which showed it paid 2.2 seconds after the click, the payment recording her and the time of the sign-off.
-- **Lambda mode:** a copy of the package with no `.env`, run under uvicorn with only `DATABASE_URL` on port 6543, `VITE_SUPABASE_URL`, `UNDERCOVER_API_KEY` and `AWS_LAMBDA_FUNCTION_NAME`, served the claims to Dana's token and the dashboard at `/`. The package, with the server group for Linux and Python 3.12, is 20.5 MB zipped.
+- **Lambda mode:** a copy of the package with no `.env`, run under uvicorn with only `DATABASE_URL` on port 6543, `VITE_SUPABASE_URL`, `PHANTOM_API_KEY` and `AWS_LAMBDA_FUNCTION_NAME`, served the claims to Dana's token and the dashboard at `/`. The package, with the server group for Linux and Python 3.12, is 20.5 MB zipped.
 
 The checks spent $0.029 by the backend's records. I didn't run Lab 2, so this build hasn't been deployed to Lambda or put behind a Gateway.
 

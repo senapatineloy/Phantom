@@ -1,6 +1,6 @@
 # Human review
 
-How to review UnderCover's code and fix what a review finds. Use it for every audit, code review and remediation, together with `docs/CODE_STANDARDS.md` (how to write the code) and `docs/PROCESS.md` (how to plan, build, check and commit). This guide doesn't repeat those rules; where they overlap, they win.
+How to review Phantom's code and fix what a review finds. Use it for every audit, code review and remediation, together with `docs/CODE_STANDARDS.md` (how to write the code) and `docs/PROCESS.md` (how to plan, build, check and commit). This guide doesn't repeat those rules; where they overlap, they win.
 
 It is a living document. Section 10 says how to keep it current.
 

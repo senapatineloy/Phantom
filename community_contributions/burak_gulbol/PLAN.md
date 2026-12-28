@@ -1,6 +1,6 @@
 # Plan: the claims pilot
 
-This plan builds the pilot in `docs/SPEC.md`. It has three parts. The backend holds the claims queue and enforces the rules. The UnderCover Agent decides claims through the backend's API. The dashboard shows the handlers the queue, each claim, the agent's steps as it works and the agent's instructions.
+This plan builds the pilot in `docs/SPEC.md`. It has three parts. The backend holds the claims queue and enforces the rules. The Phantom Agent decides claims through the backend's API. The dashboard shows the handlers the queue, each claim, the agent's steps as it works and the agent's instructions.
 
 There are six phases, and each one builds on the last. The backend comes first because the agent and the dashboard both depend on its API. The agent comes before the dashboard so the dashboard has real decisions and steps to show.
 
@@ -61,7 +61,7 @@ Every operation has an `operation_id`, a one-line docstring and no optional inpu
 
 There are four SQLite tables. `policies` and `customers` each have an id and the record as JSON, exactly as it is in `data/`. `claims` has the customer's submission as JSON, plus real columns for the fields that change: status, thread id, decision, payout, reason, policy section, decided at, paid amount and paid at. `steps` has one row per agent step: claim id, thread id, kind, name, content and created at. The records come as JSON documents and are always read whole, so only the workflow fields need columns.
 
-The database is `backend/undercover.db`, which git ignores because of `*.db`. The environment variable `UNDERCOVER_DB` can point at another file. Unit tests use a temporary file, and the Playwright tests use their own database (Phase 4), so `npm run check` never touches the queue you're working on in `npm run dev`.
+The database is `backend/phantom.db`, which git ignores because of `*.db`. The environment variable `PHANTOM_DB` can point at another file. Unit tests use a temporary file, and the Playwright tests use their own database (Phase 4), so `npm run check` never touches the queue you're working on in `npm run dev`.
 
 ## Not in this plan
 
@@ -73,7 +73,7 @@ The database is `backend/undercover.db`, which git ignores because of `*.db`. Th
 
 ## Phase 1: the data and the read API
 
-**Builds:** `backend/db.py` connects to SQLite at `UNDERCOVER_DB` (default `backend/undercover.db`) and creates the tables. `backend/seed.py` loads the queue, the policies and the customers, and runs with `uv run -m backend.seed`. The backend seeds the database on startup when the file doesn't exist. Pydantic models cover the claim, item, document, policy, trip, customer and earlier claim. The read operations are `list_claims`, `get_claim`, `get_policy`, `get_customer` and `get_policy_wording`, and each returns 404 for an unknown id. Tests: a pytest fixture with a temporary database, a test for each operation, and the test that checks the API rules for every route.
+**Builds:** `backend/db.py` connects to SQLite at `PHANTOM_DB` (default `backend/phantom.db`) and creates the tables. `backend/seed.py` loads the queue, the policies and the customers, and runs with `uv run -m backend.seed`. The backend seeds the database on startup when the file doesn't exist. Pydantic models cover the claim, item, document, policy, trip, customer and earlier claim. The read operations are `list_claims`, `get_claim`, `get_policy`, `get_customer` and `get_policy_wording`, and each returns 404 for an unknown id. Tests: a pytest fixture with a temporary database, a test for each operation, and the test that checks the API rules for every route.
 
 **Why:** everything else reads from this, so it comes first. With seeding on startup, the first `npm run dev` just works.
 
@@ -105,7 +105,7 @@ The database is `backend/undercover.db`, which git ignores because of `*.db`. Th
 - [x] `npm run check:python` passes with coverage at 80% or more
 - [x] Committed, with the pre-commit hook passing
 
-## Phase 3: the UnderCover Agent
+## Phase 3: the Phantom Agent
 
 **Builds:**
 

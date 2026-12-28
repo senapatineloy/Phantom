@@ -38,7 +38,7 @@ dashboard (React)  ──HTTP──▶  backend (FastAPI + SQLite)  ◀──HTT
 
 **Builds:** the SQLite database seeded from `data/`, and the read operations the agent and dashboard both need.
 
-- `backend/db.py`: opens the database at `UNDERCOVER_DB` (default `backend/undercover.db`), creates the tables, and seeds them on first start from `claims.json`, `policies.json`, `customers.json`, `plans.json`, `company.json`, `handlers.json` and `policy_wording.md`. The seeder reads only these named files, so nothing in `data/evals/` can reach the queue. `uv run -m backend.db --reset` rebuilds the database. `*.db` goes into `.gitignore`.
+- `backend/db.py`: opens the database at `PHANTOM_DB` (default `backend/phantom.db`), creates the tables, and seeds them on first start from `claims.json`, `policies.json`, `customers.json`, `plans.json`, `company.json`, `handlers.json` and `policy_wording.md`. The seeder reads only these named files, so nothing in `data/evals/` can reach the queue. `uv run -m backend.db --reset` rebuilds the database. `*.db` goes into `.gitignore`.
 - `backend/instructions.md`: the agent's instructions, served by the backend. Phase 3 writes the full text; this phase adds a short placeholder.
 - Operations, each with an `operation_id`, a one-line docstring and only required inputs:
 
@@ -98,7 +98,7 @@ Rules:
 - [x] `curl -X POST .../api/claims/CLM-1001/payment -d '{"amount": 5000}'` on an undecided claim returns 409
 - [x] `npm run check:python` passes with coverage of 80% or more
 
-## Phase 3: The UnderCover Agent
+## Phase 3: The Phantom Agent
 
 **Builds:** the agent that decides a claim, and the backend operations that start it.
 

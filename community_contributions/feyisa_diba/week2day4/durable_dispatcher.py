@@ -10,7 +10,7 @@ claims were worked again.
     uv run --env-file ../../../.env python durable_dispatcher.py cleanup   # drops this demo's schema
 
 The checkpoints go in a schema of their own, w2d4_feyisa_durable, never in the product's
-undercover schema. The workers are stand-ins, so the demo makes no model requests.
+phantom schema. The workers are stand-ins, so the demo makes no model requests.
 """
 
 import argparse

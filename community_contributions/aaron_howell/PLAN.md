@@ -1,6 +1,6 @@
 # Pilot Plan
 
-This plan delivers the UnderCover Travel Insurance claims pilot described in `docs/SPEC.md`, following `docs/TECH_STACK.md`, `docs/CODE_STANDARDS.md`, `docs/PROCESS.md`, and `docs/BRAND.md`.
+This plan delivers the Phantom Travel Insurance claims pilot described in `docs/SPEC.md`, following `docs/TECH_STACK.md`, `docs/CODE_STANDARDS.md`, `docs/PROCESS.md`, and `docs/BRAND.md`.
 
 ## Architecture Overview
 
@@ -14,7 +14,7 @@ This plan delivers the UnderCover Travel Insurance claims pilot described in `do
 ## Phase 1: Backend database, seed data, and read APIs
 
 ### What it builds
-- `backend/db.py`: SQLite schema initialization and idempotent seeding from `data/company.json`, `data/plans.json`, `data/policies.json`, `data/customers.json`, `data/handlers.json`, `data/claims.json`, and `data/policy_wording.md` (strictly excluding `data/evals/` and `data/claims_manual.md`). Stores the default read-only agent instructions in SQLite. Supports overriding the database path via environment variable (e.g. `UNDERCOVER_DB_PATH`) so tests use an isolated temporary database.
+- `backend/db.py`: SQLite schema initialization and idempotent seeding from `data/company.json`, `data/plans.json`, `data/policies.json`, `data/customers.json`, `data/handlers.json`, `data/claims.json`, and `data/policy_wording.md` (strictly excluding `data/evals/` and `data/claims_manual.md`). Stores the default read-only agent instructions in SQLite. Supports overriding the database path via environment variable (e.g. `PHANTOM_DB_PATH`) so tests use an isolated temporary database.
 - `backend/models.py`: Pydantic response models for claims, policies, plans, customers, handlers, policy wording, instructions, and agent steps.
 - `backend/main.py`: FastAPI lifespan hook to initialize/seed SQLite and read-only endpoints, each with an `operation_id`, a one-line docstring, and no optional inputs:
   - `GET /api/health` (`health`)
@@ -68,10 +68,10 @@ This plan delivers the UnderCover Travel Insurance claims pilot described in `do
 
 ---
 
-## Phase 3: UnderCover Agent tools, runner, and CLI
+## Phase 3: Phantom Agent tools, runner, and CLI
 
 ### What it builds
-- `agent/main.py`: Replaces the hello-world stub with the full UnderCover Agent using LangChain's `create_agent` on OpenRouter (`openai/gpt-6-luna` with `low` reasoning effort by default, or `MODEL_NAME` if set):
+- `agent/main.py`: Replaces the hello-world stub with the full Phantom Agent using LangChain's `create_agent` on OpenRouter (`openai/gpt-6-luna` with `low` reasoning effort by default, or `MODEL_NAME` if set):
   - Fetches its system instructions from `GET /api/instructions` before each run (never reading `data/` directly).
   - Marks the claim `in_progress` via `POST /api/claims/{claim_id}/start`.
   - Provides backend-backed tools that each log a clear progress step via `POST /api/claims/{claim_id}/steps`:

@@ -8,7 +8,7 @@ Phase 0 installs the Claude Code hook that stops a commit from skipping the pre-
 
 **The backend owns the rules.** It holds the claims and their state in SQLite, and every rule in the spec is enforced there, not in the agent's prompt. The most important rule is that a payout over $1,000 can't be paid until a handler signs off. The agent is asked to follow the rules, but the system doesn't rely on it.
 
-**The agent only works through the API.** The UnderCover Agent is LangChain's `create_agent` with a small set of tools, and each tool is one backend API call. It also fetches its instructions from the API at the start of each run. This means the dashboard and the agent see the same data, and the agent can't reach anything the API doesn't expose, including `data/evals/`.
+**The agent only works through the API.** The Phantom Agent is LangChain's `create_agent` with a small set of tools, and each tool is one backend API call. It also fetches its instructions from the API at the start of each run. This means the dashboard and the agent see the same data, and the agent can't reach anything the API doesn't expose, including `data/evals/`.
 
 **The agent reports each step to the backend.** The agent streams its own run (`agent.stream(..., stream_mode="updates", version="v2")`) and posts each step to the backend: what it said, which tool it called and what came back. While a claim is in progress, the dashboard polls these steps. This is simpler than a WebSocket and enough for three handlers.
 
@@ -89,7 +89,7 @@ Success criteria:
 
 **Why first:** everything else reads from these records.
 
-- `backend/db.py`: connect, create the tables and seed from `data/`. The path comes from `UNDERCOVER_DB` and defaults to `undercover.db`, which `*.db` in `.gitignore` already covers.
+- `backend/db.py`: connect, create the tables and seed from `data/`. The path comes from `PHANTOM_DB` and defaults to `phantom.db`, which `*.db` in `.gitignore` already covers.
 - `backend/seed.py`: `uv run -m backend.seed` rebuilds the database from `data/`, for a fresh start. `npm run reset` runs it.
 - `backend/models.py`: Pydantic models for the responses, with `Literal` types for the states and decisions.
 
@@ -102,7 +102,7 @@ Success criteria:
 - [x] `GET /api/claims/CLM-9999` returns 404.
 - [x] `GET /api/policies/POL-2001` returns the Premium plan, the trip to Rome and the traveler Maya Patel.
 - [x] `GET /api/customers/CUS-3001/history` returns Maya Patel's one earlier claim, CLM-0412, and no email, phone, address or date of birth.
-- [x] `GET /api/policy-wording` returns `data/policy_wording.md`, starting "# UnderCover Travel Insurance: Policy Wording".
+- [x] `GET /api/policy-wording` returns `data/policy_wording.md`, starting "# Phantom Travel Insurance: Policy Wording".
 - [x] `GET /api/instructions` returns the text of `backend/instructions.md`.
 - [x] `GET /api/handlers` returns the 3 handlers.
 - [x] `uv run -m backend.seed` rebuilds the database. A test runs it twice and finds 25 waiting claims.
@@ -129,7 +129,7 @@ Success criteria:
 - [x] `list_claims` returns `decision` and `payout` as `null` for an undecided claim, and the decision and payout once one is recorded.
 - [x] `npm run check:python` passes with coverage at or above 80%.
 
-## Phase 3: the UnderCover Agent
+## Phase 3: the Phantom Agent
 
 **Builds:** the agent in `agent/main.py`, replacing the hello-world one. Its single entry point is `run(claim_id, thread_id)`.
 
@@ -157,9 +157,9 @@ Success criteria:
 
 ## Phase 4: the dashboard, the queue and the claim
 
-**Builds:** the dashboard in UnderCover's brand, replacing the health page.
+**Builds:** the dashboard in Phantom's brand, replacing the health page.
 
-- A header with the UnderCover name and a short tagline in Instrument Serif. Instrument Sans for the text and JetBrains Mono for claim ids and amounts, loaded from Google Fonts.
+- A header with the Phantom name and a short tagline in Instrument Serif. Instrument Sans for the text and JetBrains Mono for claim ids and amounts, loaded from Google Fonts.
 - **The queue:** a count of claims in each state, and a table with the eight columns in `docs/SPEC.md`: Claim, Customer (with the summary beneath), Type, Submitted, Claimed, Status, Decision and Payout. The Status cell is a chip in the state's color. The Decision cell reuses `VerdictChip`, and the Payout cell uses `money()` right-aligned like Claimed. A decline or referral shows `$0.00`, as on the claim page. With no decision yet, both cells show a muted dash.
 - **The claim:** the summary, the story, the items, the documents, the policy (plan, add-ons, trip dates, trip cost and travelers) and the claim history. When there's a decision, it also shows the decision, the payout, the reason, the policy section, the payment and any sign-off.
 - Light and dark modes that follow the system setting, with the brand's page backgrounds and rounded panels without outlines. Amounts are formatted as $1,250.00.
@@ -246,7 +246,7 @@ Success criteria:
 
 - **Four state colors and one alert color carry everything.** The stylesheet already gives each decision the color of a claim state: Approved matches Decided, Declined matches In progress and Referred matches Waiting for sign-off. The color-blind mapping keeps those pairs. So `dashboard/src/styles.css` gets five variables (`--waiting`, `--in-progress`, `--sign-off`, `--decided` and `--alert`) plus the text color on each. The chips, the count-tile dots and the payment-on-hold box use them, and `:root[data-colors="color-blind"]` overrides them with the values and text colors in `docs/ACCESSIBILITY.md`.
 - **Set before the page draws, like dark mode.** The start-up lines in `dashboard/index.html` also set `data-colors` on `<html>`, from the saved choice or else `brand`. There is no computer setting to start from, so the mode starts off.
-- **One switch component for both modes.** `ThemeSwitch` becomes `ModeSwitch` in `dashboard/src/ModeSwitch.tsx`, which takes the label, the `<html>` attribute, its on and off values, and the storage key. It keeps Phase 7's slider, `role="switch"` and `aria-checked`. The header uses it twice: "Dark mode" (`data-theme`, `undercover-theme`) and "Color-blind mode" (`data-colors`, `undercover-colors`). Both look and behave the same. The slider's colors don't depend on the mode, so the color-blind palette leaves them alone.
+- **One switch component for both modes.** `ThemeSwitch` becomes `ModeSwitch` in `dashboard/src/ModeSwitch.tsx`, which takes the label, the `<html>` attribute, its on and off values, and the storage key. It keeps Phase 7's slider, `role="switch"` and `aria-checked`. The header uses it twice: "Dark mode" (`data-theme`, `phantom-theme`) and "Color-blind mode" (`data-colors`, `phantom-colors`). Both look and behave the same. The slider's colors don't depend on the mode, so the color-blind palette leaves them alone.
 - **Symbols on the decision chips.** `VerdictChip` in `dashboard/src/Chips.tsx` renders a small inline SVG before the word: a check for Approved, a cross for Declined and an arrow for Referred. Each has `aria-hidden="true"`, since the word already says it. CSS hides the symbols unless the mode is on, so React does not need to know the mode.
 
 **Why this approach:** it reuses Phase 7's pattern of one attribute on `<html>`, set before the page draws. The mode is pure CSS, and the default brand look cannot change by accident, because the brand values stay where they are and the mode only overrides them.

@@ -1,6 +1,6 @@
 # Plan: the claims pilot
 
-The pilot turns the hello-world skeleton into UnderCover's first claims platform: a backend that holds the queue and enforces the payment rules, the UnderCover Agent that decides claims through the backend's API, and a dashboard where the handlers watch the queue, follow the agent step by step and sign off large payouts.
+The pilot turns the hello-world skeleton into Phantom's first claims platform: a backend that holds the queue and enforces the payment rules, the Phantom Agent that decides claims through the backend's API, and a dashboard where the handlers watch the queue, follow the agent step by step and sign off large payouts.
 
 It works from `docs/SPEC.md` and follows `docs/TECH_STACK.md`, `docs/CODE_STANDARDS.md`, `docs/PROCESS.md` and `docs/BRAND.md`.
 
@@ -60,7 +60,7 @@ The backend runs the agent in the background so the request returns at once: one
 
 ### Storage
 
-SQLite through Python's built-in `sqlite3`, with no ORM. Records keep the shape they have in `data/`, stored as JSON in a table per kind, with columns only for what we query or change: a claim's state, its decision, its sign-off and its payment, plus a table of agent steps. The database file is `backend/undercover.db` (already ignored by git), or the path in `UNDERCOVER_DB`, which the tests and the end-to-end run use for a database of their own. `uv run -m backend.seed` rebuilds the database from `data/`, and the backend seeds it on startup when it is empty.
+SQLite through Python's built-in `sqlite3`, with no ORM. Records keep the shape they have in `data/`, stored as JSON in a table per kind, with columns only for what we query or change: a claim's state, its decision, its sign-off and its payment, plus a table of agent steps. The database file is `backend/phantom.db` (already ignored by git), or the path in `PHANTOM_DB`, which the tests and the end-to-end run use for a database of their own. `uv run -m backend.seed` rebuilds the database from `data/`, and the backend seeds it on startup when it is empty.
 
 ### The dashboard
 
@@ -99,7 +99,7 @@ Every operation has an `operation_id`, a one-line docstring and no optional inpu
 
 Builds the SQLite database, the seeding from `data/` and the read operations. Everything later builds on these.
 
-- `backend/db.py`: the schema, the connection (`UNDERCOVER_DB` or `backend/undercover.db`) and the seeding
+- `backend/db.py`: the schema, the connection (`PHANTOM_DB` or `backend/phantom.db`) and the seeding
 - `backend/seed.py`: `uv run -m backend.seed` rebuilds the database
 - `backend/main.py`: `list_claims`, `get_claim`, `get_policy`, `get_claim_history`, `get_policy_wording`, `get_instructions`, `list_handlers`, with 404 for an unknown id
 - `backend/instructions.md`: the agent's instructions
@@ -107,7 +107,7 @@ Builds the SQLite database, the seeding from `data/` and the read operations. Ev
 
 Success criteria:
 
-- [x] `uv run -m backend.seed` creates `backend/undercover.db` with 25 claims, 50 policies, 49 customers and 3 handlers
+- [x] `uv run -m backend.seed` creates `backend/phantom.db` with 25 claims, 50 policies, 49 customers and 3 handlers
 - [x] `GET /api/claims` returns 25 claims, all `waiting`
 - [x] `GET /api/claims/CLM-1001` returns the claim's story, items and documents, with no decision
 - [x] `GET /api/policies/POL-2001` returns the policy with the Premium plan's limits
@@ -140,7 +140,7 @@ Success criteria:
 - [x] Steps posted to a claim come back from `list_steps` in order
 - [x] `npm run check:python` passes, with coverage at 80% or more
 
-## Phase 3: the UnderCover Agent
+## Phase 3: the Phantom Agent
 
 Replaces the skeleton's hello-world agent with the claims agent, its tools and its step reporting, and lets the backend run it.
 
@@ -203,7 +203,7 @@ Success criteria:
 
 Ties it together with Playwright tests that never call a model, and brings the docs up to date.
 
-- `playwright.config.ts`: the end-to-end run uses its own freshly seeded database through `UNDERCOVER_DB`, its own backend on port 8100 and its own dashboard on port 5174, so it never touches the database you use with `npm run dev`. The dashboard's proxy target comes from `BACKEND_URL`, defaulting to port 8000
+- `playwright.config.ts`: the end-to-end run uses its own freshly seeded database through `PHANTOM_DB`, its own backend on port 8100 and its own dashboard on port 5174, so it never touches the database you use with `npm run dev`. The dashboard's proxy target comes from `BACKEND_URL`, defaulting to port 8000
 - `e2e/`: the agent's work is played through the API (start, steps, decision), so the tests are fast, free and the same every time
 - `docs/STATUS.md` with how to run the pilot. The root `README.md` is the course's own, so the pilot's notes stay in `docs/STATUS.md`
 

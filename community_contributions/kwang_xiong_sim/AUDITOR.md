@@ -1,6 +1,6 @@
-# The UnderCover Auditor
+# The Phantom Auditor
 
-My capstone: a third agent for UnderCover, beside the claim agent and the Copilot. It helps a claims operations manager judge how accurately the agent handles claims and see patterns across claims that nobody deciding one claim can see, such as repeated lenient approvals for the same or linked claimants.
+My capstone: a third agent for Phantom, beside the claim agent and the Copilot. It helps a claims operations manager judge how accurately the agent handles claims and see patterns across claims that nobody deciding one claim can see, such as repeated lenient approvals for the same or linked claimants.
 
 Code: https://github.com/kxs7733/undercover/tree/kx-auditor-capstone, on top of `week3day5-end`. Start with `docs/AUDITOR.md`, `backend/audit_checks.py` and `agent/auditor/graph.py`.
 

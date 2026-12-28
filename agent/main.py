@@ -1,4 +1,4 @@
-"""The UnderCover Agent."""
+"""The Phantom Agent."""
 
 import os
 
@@ -15,18 +15,18 @@ load_dotenv(override=True)
 BACKEND_URL = "http://localhost:8000"
 OPENROUTER_BASE_URL = "https://openrouter.ai/api/v1"
 DEFAULT_MODEL = "openai/gpt-6-luna"
-SYSTEM_PROMPT = """You are the UnderCover Agent.
+SYSTEM_PROMPT = """You are the Phantom Agent.
 Check that the backend is running, then say hello."""
 
 
 def backend() -> httpx.Client:
-    """Return a client for the UnderCover backend."""
+    """Return a client for the Phantom backend."""
     return httpx.Client(base_url=BACKEND_URL, timeout=10)
 
 
 @tool
 def check_backend() -> str:
-    """Check whether the UnderCover backend is running."""
+    """Check whether the Phantom backend is running."""
     with backend() as client:
         response = client.get("/api/health")
     response.raise_for_status()

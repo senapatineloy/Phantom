@@ -46,7 +46,7 @@ Every operation has an `operation_id`, a one-line docstring and no optional inpu
 
 Builds the database, the seed and every read operation. Everything else stands on this, and it can be checked with plain HTTP calls.
 
-- `backend/db.py`: connection, schema, seed on first start, reset (`uv run -m backend.db reset`). Database file at `backend/undercover.db`, gitignored, path overridable by `UNDERCOVER_DB` so tests and e2e get their own.
+- `backend/db.py`: connection, schema, seed on first start, reset (`uv run -m backend.db reset`). Database file at `backend/phantom.db`, gitignored, path overridable by `PHANTOM_DB` so tests and e2e get their own.
 - Read routes from the table above, with pydantic response models.
 - `data/instructions.md` as a placeholder, written properly in phase 3.
 
@@ -82,7 +82,7 @@ Success criteria:
 
 ## Phase 3: the agent
 
-Builds the UnderCover Agent on the backend's API: its instructions, tools, step logging and command line.
+Builds the Phantom Agent on the backend's API: its instructions, tools, step logging and command line.
 
 - `data/instructions.md`: who the agent is, how to work a claim (read the claim, its policy, the claim history and the wording; check the dates, plan, add-ons, limits and exclusions; work out the payout by section 10), when to approve, decline or refer (refer when the wording does not settle it or a needed document is missing), the two-to-three sentence reason with its policy section, and to pay an approved claim only up to the limit. It states the $1,000 rule but does not rely on it. It does not mention the claims manual or any answer key.
 - `agent/main.py`: tools `get_claim`, `get_policy`, `get_claim_history`, `get_policy_wording`, `decide_claim`, `pay_claim`, each a thin call to the backend. `run(claim_id, thread_id, llm=None)` starts the claim, fetches the instructions from the API as the system prompt, attaches the step-logging callback, and runs. The skeleton's `check_backend` tool goes.
@@ -147,7 +147,7 @@ Proves the whole pilot works together, and leaves the documents accurate.
 
 Success criteria:
 
-- [x] `npm run e2e` passes on a clean checkout and leaves `backend/undercover.db` unchanged
+- [x] `npm run e2e` passes on a clean checkout and leaves `backend/phantom.db` unchanged
 - [x] `npm run check` passes: ruff, pyright and pytest at 80% coverage, ESLint, Prettier, tsc, vitest at 80% coverage, and Playwright
 - [x] `docs/STATUS.md` describes the product as built (the root `README.md` is the course's and is left as it is), with every command working as written on Windows and Mac (no `bash`-only syntax in `package.json` scripts)
 - [x] The criteria of phases 1 to 5 are ticked in this file

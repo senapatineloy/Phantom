@@ -1,14 +1,14 @@
 
 ## About
 
-My implementation of Ed Donner's UnderCover pilot
+My implementation of Ed Donner's Phantom pilot
 (Week 1, Day 3), with minor QA and usability improvements.
 
 [Hanna Blinder — GitHub repository](https://github.com/byakushka-cmd/undercover/tree/chana_Blinder/day_3)
 
-# UnderCover claims pilot plan
+# Phantom claims pilot plan
 
-The pilot lets the UnderCover Agent work 25 seeded claims in queue order. Handlers can follow the run, inspect each decision and sign off on payouts over $1,000. The CLI and dashboard use the same FastAPI service and SQLite database.
+The pilot lets the Phantom Agent work 25 seeded claims in queue order. Handlers can follow the run, inspect each decision and sign off on payouts over $1,000. The CLI and dashboard use the same FastAPI service and SQLite database.
 
 ## System architecture
 
@@ -44,7 +44,7 @@ Make the queue and its supporting records available from a fresh backend startup
 
 ### Architecture
 
-- Keep route registration in `backend/main.py`. Put SQLite schema, seed and queries in `backend/store.py`, and define the API response models in `backend/schemas.py` using Pydantic. Initialize the schema and seed from the FastAPI lifespan. Use `undercover.sqlite3` in the repo root by default and `UNDERCOVER_DB` to point each test at a temporary file.
+- Keep route registration in `backend/main.py`. Put SQLite schema, seed and queries in `backend/store.py`, and define the API response models in `backend/schemas.py` using Pydantic. Initialize the schema and seed from the FastAPI lifespan. Use `phantom.sqlite3` in the repo root by default and `PHANTOM_DB` to point each test at a temporary file.
 - Seed `plans`, `customers`, `policies`, `claims` and `handlers` from the corresponding JSON files. Store primary keys and relationships as columns, and keep nested source fields such as trips, documents and prior claims in JSON. Store `queue_position` on each claim and translate source status `open` to `waiting`. Insert the data in one transaction on a new database and enable SQLite foreign keys on each connection.
 - Read only the required company settings from `company.json` and use the full `policy_wording.md`. Parse numbered wording headings for citation validation. Convert USD amounts at the boundary using decimal arithmetic and use integer cents for API money fields and SQLite payout comparisons. Load seed files by name. The API serves operational records and the published wording.
 
@@ -169,7 +169,7 @@ Prove the CLI, API and browser work together and leave a repeatable startup and 
 
 ### Architecture
 
-- Extend the existing Playwright setup with isolated backend and Vite processes. Set `UNDERCOVER_DB` to a temporary SQLite file and point the Vite test proxy at that backend so the suite cannot reuse or write to a development queue. Drive the real runner with a scripted model from a test fixture. Use a fixture-controlled pause for in-progress checks and poll observable UI or API state for assertions.
+- Extend the existing Playwright setup with isolated backend and Vite processes. Set `PHANTOM_DB` to a temporary SQLite file and point the Vite test proxy at that backend so the suite cannot reuse or write to a development queue. Drive the real runner with a scripted model from a test fixture. Use a fixture-controlled pause for in-progress checks and poll observable UI or API state for assertions.
 - Run Pytest for storage, API and agent behavior, Vitest for component behavior, and Playwright for the integrated flow. Verify the browser views with Playwright MCP where available and use the repository’s Chromium suite otherwise. Keep any later evaluation against handler decisions separate from the app and its tests. Measure decision and payout agreement when that evaluation is authorized, with held-out claims outside the pilot queue.
 
 ### Success criteria

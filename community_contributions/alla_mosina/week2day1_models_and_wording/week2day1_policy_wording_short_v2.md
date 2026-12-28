@@ -26,7 +26,7 @@ which says what the agent does where the full wording says the claim waits.
 
 The notebook strips this comment before the wording goes into the prompt.
 -->
-# UnderCover Travel Insurance: Policy Wording, short version 2
+# Phantom Travel Insurance: Policy Wording, short version 2
 
 All amounts are in US dollars. The policy record shows the plan, the add-ons, the dates of the covered trip, the trip cost and the travelers.
 

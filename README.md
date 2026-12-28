@@ -1,12 +1,12 @@
 # AI FDE: The Forward Deployed Engineer & Agentic AI Architect
 
-## UnderCover Agent: the Travel Insurance Platform
+## Phantom Agent: the Travel Insurance Platform
 
-![An alien in disguise joins a line of travelers](assets/undercover.jpg)
+![An alien in disguise joins a line of travelers](assets/phantom.jpg)
 
 Welcome to the most substantive commercial project I've ever made on any course! We will work on this project throughout the 3-week journey, culminating in a capstone that is truly enterprise grade.
 
-This is the repo that accompanies the course. UnderCover is a fictional travel insurer. Over the three weeks we build its claims platform and an AI agent that handles claims, and in Week 3 we deploy it all to AWS.
+This is the repo that accompanies the course. Phantom is a fictional travel insurer. Over the three weeks we build its claims platform and an AI agent that handles claims, and in Week 3 we deploy it all to AWS.
 
 _If you're looking at this in VS Code or Cursor, right-click `README.md` in the Explorer on the left and choose **Open Preview** to see it formatted._
 
@@ -99,7 +99,7 @@ Commit your own changes before you switch branches. Your `.env` file isn't in gi
 
 ### Week 3: Become an AI FDE
 
-This week UnderCover goes into production on AWS, and the free route uses Render. To see what you're spending on AWS, run `uv run monitor.py`.
+This week Phantom goes into production on AWS, and the free route uses Render. To see what you're spending on AWS, run `uv run monitor.py`.
 
 **Day 1: AI Solutions Architect**
 - Lab: [labs/week3day1.ipynb](labs/week3day1.ipynb), setting up AWS, or [labs/week3day1free.ipynb](labs/week3day1free.ipynb), setting up Render
@@ -108,7 +108,7 @@ This week UnderCover goes into production on AWS, and the free route uses Render
 - To start from my build: `git checkout week3day2-start`
 - Lab 1: [labs/week3day2_lab1.ipynb](labs/week3day2_lab1.ipynb), or [labs/week3day2_lab1free.ipynb](labs/week3day2_lab1free.ipynb) on free models
 - Product brief: [labs/week3day2_product_SECURE.md](labs/week3day2_product_SECURE.md), copied to `docs/SECURE.md`
-- My build: `git checkout week3day2-end`, then add `UNDERCOVER_API_KEY` to your `.env` with a random value from `uv run python -c "import secrets; print(secrets.token_hex(32))"`
+- My build: `git checkout week3day2-end`, then add `PHANTOM_API_KEY` to your `.env` with a random value from `uv run python -c "import secrets; print(secrets.token_hex(32))"`
 - Lab 2: [labs/week3day2_lab2.ipynb](labs/week3day2_lab2.ipynb) on AWS, or [labs/week3day2_lab2free.ipynb](labs/week3day2_lab2free.ipynb) on Render
 
 **Day 3: Enterprise Context Layer & Integrations**
@@ -152,4 +152,4 @@ This week UnderCover goes into production on AWS, and the free route uses Render
 | `git checkout week3day4-start` | My build so far, with the brief in `docs/RUNTIME.md` and the `runtime/` and `agentcore/` folders for deploying the agent |
 | `git checkout week3day4-end` | The agent as an AgentCore app, and Sign off or Send back for a claim waiting on a handler |
 | `git checkout week3day5-start` | My build so far, with the brief in `docs/COPILOT.md` |
-| `git checkout week3day5-end` | The finished product, with the UnderCover Copilot, a chat for handlers in the dashboard's sidebar |
+| `git checkout week3day5-end` | The finished product, with the Phantom Copilot, a chat for handlers in the dashboard's sidebar |

@@ -1,9 +1,9 @@
-"""UnderCover's pieces from Day 3 on AWS, brought back for today's Lab 2 in a few calls.
+"""Phantom's pieces from Day 3 on AWS, brought back for today's Lab 2 in a few calls.
 
 Each function does what a part of Day 3's lab did, in the same way: it creates what's
 missing and updates what's already there. The app and the context layer go on Lambda,
 the Gateway gets both as targets with the Policy enforced, and the Memory gets its two
-strategies. Everything is named undercover... and tagged project=undercover, and
+strategies. Everything is named phantom... and tagged project=phantom, and
 tear_down deletes the AgentCore pieces by name, keeping the two functions.
 """
 
@@ -19,18 +19,18 @@ import requests
 REPO = Path(__file__).resolve().parent.parent
 BUILD = REPO / "build"
 
-APP_FUNCTION = "undercover-app"
-APP_ROLE_NAME = "undercover-app-role"
-CONTEXT_FUNCTION = "undercover-context"
-CONTEXT_ROLE_NAME = "undercover-context-role"
-KEY_PROVIDER_NAME = "undercover-app-key"
-GATEWAY_ROLE_NAME = "undercover-gateway-role"
-GATEWAY_NAME = "undercover-gateway"
-APP_TARGET = "undercover-app"
-CONTEXT_TARGET = "undercover-context"
-ENGINE_NAME = "undercover_policy_engine"
-MEMORY_NAME = "undercover_memory"
-PROJECT_TAG = {"project": "undercover"}
+APP_FUNCTION = "phantom-app"
+APP_ROLE_NAME = "phantom-app-role"
+CONTEXT_FUNCTION = "phantom-context"
+CONTEXT_ROLE_NAME = "phantom-context-role"
+KEY_PROVIDER_NAME = "phantom-app-key"
+GATEWAY_ROLE_NAME = "phantom-gateway-role"
+GATEWAY_NAME = "phantom-gateway"
+APP_TARGET = "phantom-app"
+CONTEXT_TARGET = "phantom-context"
+ENGINE_NAME = "phantom_policy_engine"
+MEMORY_NAME = "phantom_memory"
+PROJECT_TAG = {"project": "phantom"}
 LINUX = ["--python-platform", "x86_64-manylinux2014", "--python-version", "3.12", "--only-binary", ":all:"]
 
 session = boto3.Session()
@@ -141,7 +141,7 @@ def deploy_app(environment):
     zip_path = package("lambda", "server", {"backend": "backend", "data": "data", "dashboard/dist": "dashboard/dist"})
     log_group = f"/aws/lambda/{APP_FUNCTION}"
     make_log_group(log_group)
-    role = make_function_role(APP_ROLE_NAME, log_group, "The role the UnderCover app runs as on Lambda")
+    role = make_function_role(APP_ROLE_NAME, log_group, "The role the Phantom app runs as on Lambda")
     settings = {
         "Runtime": "python3.12",
         "Handler": "backend.main.handler",
@@ -168,7 +168,7 @@ def deploy_context():
     zip_path = package("context", "context", {"context": "context"})
     log_group = f"/aws/lambda/{CONTEXT_FUNCTION}"
     make_log_group(log_group)
-    role = make_function_role(CONTEXT_ROLE_NAME, log_group, "The role UnderCover's context layer runs as on Lambda")
+    role = make_function_role(CONTEXT_ROLE_NAME, log_group, "The role Phantom's context layer runs as on Lambda")
     settings = {"Runtime": "python3.12", "Handler": "context.server.handler", "Timeout": 30, "MemorySize": 512}
     deploy_function(CONTEXT_FUNCTION, role, zip_path, settings)
     return function_url(CONTEXT_FUNCTION, "AWS_IAM")
@@ -191,13 +191,13 @@ def wait_for(get_resource, label):
 
 
 def find_key_providers():
-    """The API key credential providers named undercover-..."""
+    """The API key credential providers named phantom-..."""
     pages = agentcore.get_paginator("list_api_key_credential_providers").paginate()
-    return [p["name"] for page in pages for p in page["credentialProviders"] if p["name"].startswith("undercover-")]
+    return [p["name"] for page in pages for p in page["credentialProviders"] if p["name"].startswith("phantom-")]
 
 
 def find_gateways():
-    """The gateways named undercover-gateway."""
+    """The gateways named phantom-gateway."""
     pages = agentcore.get_paginator("list_gateways").paginate()
     return [g for page in pages for g in page["items"] if g["name"].startswith(GATEWAY_NAME)]
 
@@ -209,9 +209,9 @@ def find_targets(gateway_id):
 
 
 def find_policy_engines():
-    """The policy engines named undercover..."""
+    """The policy engines named phantom..."""
     pages = agentcore.get_paginator("list_policy_engines").paginate()
-    return [e for page in pages for e in page["policyEngines"] if e["name"].startswith("undercover")]
+    return [e for page in pages for e in page["policyEngines"] if e["name"].startswith("phantom")]
 
 
 def find_policies(engine_id):
@@ -221,15 +221,15 @@ def find_policies(engine_id):
 
 
 def find_memories():
-    """The memories named undercover_memory, leaving out any being deleted."""
+    """The memories named phantom_memory, leaving out any being deleted."""
     pages = agentcore.get_paginator("list_memories").paginate()
     return [m for page in pages for m in page["memories"] if m["id"].startswith(MEMORY_NAME) and m["status"] != "DELETING"]
 
 
 def find_roles():
-    """The IAM roles named undercover..."""
+    """The IAM roles named phantom..."""
     pages = iam.get_paginator("list_roles").paginate()
-    return [r["RoleName"] for page in pages for r in page["Roles"] if r["RoleName"].startswith("undercover")]
+    return [r["RoleName"] for page in pages for r in page["Roles"] if r["RoleName"].startswith("phantom")]
 
 
 def put_key_provider(api_key):
@@ -263,7 +263,7 @@ def make_gateway_role(provider, context_arn):
         role = iam.create_role(
             RoleName=GATEWAY_ROLE_NAME,
             AssumeRolePolicyDocument=json.dumps(gateway_trust),
-            Description="The role the UnderCover gateway runs as",
+            Description="The role the Phantom gateway runs as",
             Tags=[{"Key": key, "Value": value} for key, value in PROJECT_TAG.items()],
         )["Role"]
         print(f"Created role {GATEWAY_ROLE_NAME}")
@@ -287,8 +287,8 @@ def make_gateway_role(provider, context_arn):
         "Version": "2012-10-17",
         "Statement": [{"Effect": "Allow", "Action": ["lambda:InvokeFunctionUrl", "lambda:InvokeFunction"], "Resource": context_arn}],
     }
-    iam.put_role_policy(RoleName=GATEWAY_ROLE_NAME, PolicyName="undercover-gateway-api-key", PolicyDocument=json.dumps(api_key_policy))
-    iam.put_role_policy(RoleName=GATEWAY_ROLE_NAME, PolicyName="undercover-gateway-context", PolicyDocument=json.dumps(context_policy))
+    iam.put_role_policy(RoleName=GATEWAY_ROLE_NAME, PolicyName="phantom-gateway-api-key", PolicyDocument=json.dumps(api_key_policy))
+    iam.put_role_policy(RoleName=GATEWAY_ROLE_NAME, PolicyName="phantom-gateway-context", PolicyDocument=json.dumps(context_policy))
     return role
 
 
@@ -302,7 +302,7 @@ def make_gateway(role):
             try:
                 gateway_id = agentcore.create_gateway(
                     name=GATEWAY_NAME,
-                    description="UnderCover's systems as tools for the claim agent",
+                    description="Phantom's systems as tools for the claim agent",
                     roleArn=role["Arn"],
                     protocolType="MCP",
                     authorizerType="AWS_IAM",
@@ -355,7 +355,7 @@ def put_targets(gateway_id, app_url, context_url, provider, api_key):
         gateway_id,
         {
             "name": APP_TARGET,
-            "description": "The UnderCover app's routes for the claim agent",
+            "description": "The Phantom app's routes for the claim agent",
             "targetConfiguration": {"mcp": {"openApiSchema": {"inlinePayload": json.dumps(agent_api(app_url, api_key))}}},
             "credentialProviderConfigurations": [
                 {
@@ -375,7 +375,7 @@ def put_targets(gateway_id, app_url, context_url, provider, api_key):
         gateway_id,
         {
             "name": CONTEXT_TARGET,
-            "description": "UnderCover's context layer: definitions, plans, rules, reference data and documents",
+            "description": "Phantom's context layer: definitions, plans, rules, reference data and documents",
             "targetConfiguration": {"mcp": {"mcpServer": {"endpoint": f"{context_url}/mcp"}}},
             "credentialProviderConfigurations": [
                 {
@@ -415,7 +415,7 @@ def enforce_policy(gateway, role):
     if existing:
         engine_id = existing[0]["policyEngineId"]
     else:
-        engine_id = agentcore.create_policy_engine(name=ENGINE_NAME, description="Rules for the UnderCover gateway", tags=PROJECT_TAG)["policyEngineId"]
+        engine_id = agentcore.create_policy_engine(name=ENGINE_NAME, description="Rules for the Phantom gateway", tags=PROJECT_TAG)["policyEngineId"]
     engine = wait_for(lambda: agentcore.get_policy_engine(policyEngineId=engine_id), f"Policy engine {engine_id}")
     engine_arn = engine["policyEngineArn"]
     gateway_id, gateway_arn = gateway["gatewayId"], gateway["gatewayArn"]
@@ -431,7 +431,7 @@ def enforce_policy(gateway, role):
             },
         ],
     }
-    iam.put_role_policy(RoleName=GATEWAY_ROLE_NAME, PolicyName="undercover-gateway-policy-engine", PolicyDocument=json.dumps(policy_engine_policy))
+    iam.put_role_policy(RoleName=GATEWAY_ROLE_NAME, PolicyName="phantom-gateway-policy-engine", PolicyDocument=json.dumps(policy_engine_policy))
 
     for attempt in range(20):
         try:
@@ -454,9 +454,9 @@ def enforce_policy(gateway, role):
     wait_for(lambda: agentcore.get_gateway(gatewayIdentifier=gateway_id), f"Gateway {gateway_id}")
 
     policies = {
-        "undercover_allow_app_tools": permit(APP_TARGET, gateway_arn),
-        "undercover_allow_context_tools": permit(CONTEXT_TARGET, gateway_arn),
-        "undercover_payment_limit": payment_limit(gateway_arn),
+        "phantom_allow_app_tools": permit(APP_TARGET, gateway_arn),
+        "phantom_allow_context_tools": permit(CONTEXT_TARGET, gateway_arn),
+        "phantom_payment_limit": payment_limit(gateway_arn),
     }
     existing = {p["name"]: p for p in find_policies(engine_id)}
     for name, statement in policies.items():
@@ -496,7 +496,7 @@ def create_memory():
     else:
         memory_id = agentcore.create_memory(
             name=MEMORY_NAME,
-            description="The UnderCover Agent's memory of each customer",
+            description="The Phantom Agent's memory of each customer",
             eventExpiryDuration=7,
             memoryStrategies=[
                 {"semanticMemoryStrategy": {"name": "customer_facts", "namespaceTemplates": ["/customers/{actorId}/facts/"]}},
@@ -526,19 +526,19 @@ def find_stacks():
     """The agent's stack and the CDK bootstrap, if they exist."""
     pages = cloudformation.get_paginator("describe_stacks").paginate()
     names = [stack["StackName"] for page in pages for stack in page["Stacks"]]
-    return [name for name in names if name.startswith(("AgentCore-undercover", "CDKToolkit"))]
+    return [name for name in names if name.startswith(("AgentCore-phantom", "CDKToolkit"))]
 
 
 def show_resources():
-    """Print the Lambda functions, AgentCore pieces and IAM roles named undercover..."""
+    """Print the Lambda functions, AgentCore pieces and IAM roles named phantom..."""
     lambda_pages = lambda_client.get_paginator("list_functions").paginate()
     found = {
-        "Lambda functions": [f["FunctionName"] for page in lambda_pages for f in page["Functions"] if f["FunctionName"].startswith("undercover")],
+        "Lambda functions": [f["FunctionName"] for page in lambda_pages for f in page["Functions"] if f["FunctionName"].startswith("phantom")],
         "Gateways": [g["name"] for g in find_gateways()],
         "Policy engines": [e["name"] for e in find_policy_engines()],
         "API key providers": find_key_providers(),
         "Memories": [m["id"] for m in find_memories()],
-        "Runtimes": [r["agentRuntimeName"] for r in find_runtimes("undercover")],
+        "Runtimes": [r["agentRuntimeName"] for r in find_runtimes("phantom")],
         "Stacks": find_stacks(),
         "IAM roles": find_roles(),
     }

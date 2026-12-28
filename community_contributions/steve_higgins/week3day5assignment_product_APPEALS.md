@@ -2,7 +2,7 @@
 
 From the head of claims operations, with our complaints team and our compliance team.
 
-This isn't one of the course's briefs. It's the student's own extension of the product, written as UnderCover's brief so the plan can follow it.
+This isn't one of the course's briefs. It's the student's own extension of the product, written as Phantom's brief so the plan can follow it.
 
 ## Where we're heading
 
@@ -95,7 +95,7 @@ Data governance has agreed these changes to the context layer's files in `contex
 ## Our IT team's choices
 
 - **No model decides an appeal.** A model's only part in appeals is the check for hidden instructions and the Copilot's reading, recording and paying through the tools above.
-- **Our app keeps the appeals** in our Supabase database, in new tables in the `undercover` schema, with the redress payment separate from the claim's own payment. The database, not the code alone, refuses a second appeal for a claim and a second payment of an appeal's redress.
+- **Our app keeps the appeals** in our Supabase database, in new tables in the `phantom` schema, with the redress payment separate from the claim's own payment. The database, not the code alone, refuses a second appeal for a claim and a second payment of an appeal's redress.
 - **The routes follow `docs/TECH_STACK.md`:** an `operation_id`, a one-line docstring, no optional inputs, and recording and paying as separate operations. Each takes a signed-in handler's sign-in and none takes the agent's key. The Gateway's six operations for the agent stay as they are.
 - **Our app checks the handler on every action,** as it does today. Recording an appeal or an outcome needs any signed-in handler. Paying redress needs a handler who can sign off over the limit.
 - **The Copilot's tools** are added to the Copilot's agent package as the others are, calling the same routes with the handler's sign-in. Its instructions say what appeals are and what it may do with them.

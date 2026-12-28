@@ -1,4 +1,4 @@
-# Stephan Taljaard's UnderCover pilot
+# Stephan Taljaard's Phantom pilot
 
 This is my Week 1 pilot for Ed Donner's AI FDE course, built from the project
 brief with Hermes Agent as my coding agent.

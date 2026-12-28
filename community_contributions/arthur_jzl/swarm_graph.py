@@ -51,7 +51,7 @@ labels = {decision["claim_id"]: decision for decision in load("decisions.json")}
 policies = {policy["policy_id"]: policy for policy in load("policies.json")}
 policy_wording = (ROOT / "data" / "policy_wording.md").read_text(encoding="utf-8")
 
-INSTRUCTIONS = """You are a claims handler at UnderCover Travel Insurance.
+INSTRUCTIONS = """You are a claims handler at Phantom Travel Insurance.
 Decide the claim you are given, using the policy wording below and the customer's policy record.
 
 Choose one decision:
@@ -112,7 +112,7 @@ def record_decision(
 def calculate_payout(
     policy_id: str, benefit: Benefit, lines: list[Line], paid_by_others: float = 0.0
 ) -> Payout:
-    """Work out the payout on an approved claim with UnderCover's payout rules.
+    """Work out the payout on an approved claim with Phantom's payout rules.
 
     Args:
         policy_id: The customer's policy id
@@ -186,7 +186,7 @@ def is_right(answer, expected):
 
 
 def mistake_cost(answer, expected):
-    """What the agent's answer costs UnderCover, against the handler's decision."""
+    """What the agent's answer costs Phantom, against the handler's decision."""
     if answer["decision"] == expected["decision"]:
         return (
             abs(answer["payout"] - expected["payout"])

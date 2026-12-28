@@ -1,6 +1,6 @@
-# UnderCover Claims Pilot — Albertons
+# Phantom Claims Pilot — Albertons
 
-My implementation of the UnderCover insurance claims pilot, developed during Ed Donner's Forward Deployed Engineer course using GitHub Copilot.
+My implementation of the Phantom insurance claims pilot, developed during Ed Donner's Forward Deployed Engineer course using GitHub Copilot.
 
 ## Implementation
 
@@ -36,6 +36,6 @@ This is an educational pilot, not a production insurance system. Payments are si
 
 ## Source code
 
-[View my UnderCover implementation on GitHub](https://github.com/Albertons03/undercover/tree/week1day3-albertons)
+[View my Phantom implementation on GitHub](https://github.com/Albertons03/undercover/tree/week1day3-albertons)
 
 Built as part of Ed Donner's FDE course.   

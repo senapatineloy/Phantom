@@ -67,7 +67,7 @@ Success criteria:
 
 ## Phase 3: The agent
 
-Replace the hello-world agent with the UnderCover Agent.
+Replace the hello-world agent with the Phantom Agent.
 
 - Tools, each a thin call to one API operation: `get_claim`, `get_policy`, `get_plan`, `get_customer`, `get_policy_wording`, `record_decision`, `pay_claim`.
 - `run(claim_id, thread_id, llm=None)` fetches the instructions from the backend, calls `start_claim`, runs the agent and returns the final reply. A callback logs each tool call with `add_step`.

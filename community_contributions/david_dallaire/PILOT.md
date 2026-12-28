@@ -1,12 +1,12 @@
-# The UnderCover pilot, built from its plan
+# The Phantom pilot, built from its plan
 
-This comes from Ed Donner's Udemy course, [AI FDE: The Forward Deployed Engineer & Agentic AI Architect](https://www.udemy.com/course/ai-fde-forward-deployed-engineer-agentic-ai-architect/). In the Week 1 Day 3 build, I am UnderCover's forward deployed engineer (FDE), and I direct a coding agent, Claude Code. It plans the pilot from the customer's documents, I review the plan, it builds the plan phase by phase, and I review the result.
+This comes from Ed Donner's Udemy course, [AI FDE: The Forward Deployed Engineer & Agentic AI Architect](https://www.udemy.com/course/ai-fde-forward-deployed-engineer-agentic-ai-architect/). In the Week 1 Day 3 build, I am Phantom's forward deployed engineer (FDE), and I direct a coding agent, Claude Code. It plans the pilot from the customer's documents, I review the plan, it builds the plan phase by phase, and I review the result.
 
 My build: https://github.com/dallaire44/undercover/tree/week1day3-redo
 
 The plan it implemented is [PLAN.md](PLAN.md), a copy of `docs/PLAN.md`.
 
-- [The UnderCover pilot, built from its plan](#the-undercover-pilot-built-from-its-plan)
+- [The Phantom pilot, built from its plan](#the-phantom-pilot-built-from-its-plan)
   - [What was built](#what-was-built)
   - [The commit path](#the-commit-path)
   - [My takeaways](#my-takeaways)
@@ -18,7 +18,7 @@ The plan it implemented is [PLAN.md](PLAN.md), a copy of `docs/PLAN.md`.
 
 ## What was built
 
-UnderCover Travel Insurance is a fictional travel insurer. Its three claims handlers work through a queue of 25 claims by hand. The pilot gives them the UnderCover Agent, which decides claims, and a dashboard to see its work.
+Phantom Travel Insurance is a fictional travel insurer. Its three claims handlers work through a queue of 25 claims by hand. The pilot gives them the Phantom Agent, which decides claims, and a dashboard to see its work.
 
 Four choices in the plan shape it:
 
@@ -62,8 +62,8 @@ Each phase had its own success criteria (75 in all), was built with tests, and e
 | 0. The commit guard                        | A Claude Code `PreToolUse` hook that blocks `--no-verify`, `git commit -n`, `LEFTHOOK=0` and `core.hooksPath`, and logs every git command it sees                                   | 5        |
 | 1. The records and the queue               | The SQLite database seeded from `data/`, the seven read operations, and the agent's instructions in `backend/instructions.md`                                                       | 13       |
 | 2. Decisions, payments, sign-off and steps | The payment rules: an approval over $1,000 waits for sign-off, and `pay_claim` refuses it with HTTP 409 until a handler signs off                                                   | 11       |
-| 3. The UnderCover Agent                    | `create_agent` with six tools. The backend runs it on one claim or the whole queue, and puts a claim back to waiting if a run ends without a decision                               | 10       |
-| 4. The dashboard: the queue and the claim  | React, Vite and TypeScript in UnderCover's brand: the state counts, the eight-column queue and each claim in full. Playwright gets its own backend and database                     | 6        |
+| 3. The Phantom Agent                    | `create_agent` with six tools. The backend runs it on one claim or the whole queue, and puts a claim back to waiting if a run ends without a decision                               | 10       |
+| 4. The dashboard: the queue and the claim  | React, Vite and TypeScript in Phantom's brand: the state counts, the eight-column queue and each claim in full. Playwright gets its own backend and database                     | 6        |
 | 5. The dashboard: the agent at work        | "Run the agent", "Work the queue", the agent's steps as a timeline, the sign-off panel and the read-only instructions                                                               | 6        |
 | 6. End to end, and handover                | The real agent run from the dashboard on CLM-1001, CLM-1013, CLM-1004 and CLM-1003, checking that a payout over $1,000 waits for sign-off. `docs/STATUS.md` and `README.md` updated | 6        |
 | 7. A light and dark slider (mine)          | A "Dark mode" switch on every page. The mode is one attribute on `<html>`, set before the page draws, so the wrong mode never flashes                                               | 8        |
@@ -119,7 +119,7 @@ How? Ed's Agentic Development Lifecycle (ADLC), an evolving discipline built on 
 - **Process/Harden:** hooks, linters, CI/CD, sandboxes, gateways, tests, evals
 - **People/Humans (you):** named accountability, meaningful review, ownership end to end
 
-The course's UnderCover project shows the Process/Harden layer before any LLM is called. The repo ships with [Lefthook](https://github.com/evilmartians/lefthook), an open-source git hooks manager from Evil Martians. On every commit that touches code, it runs formatters, linters (Ruff, Prettier, ESLint), type checkers (pyright, tsc) and unit tests with an 80% coverage gate. No LLM involved. The human sets the guardrails first; the agent works inside them.
+The course's Phantom project shows the Process/Harden layer before any LLM is called. The repo ships with [Lefthook](https://github.com/evilmartians/lefthook), an open-source git hooks manager from Evil Martians. On every commit that touches code, it runs formatters, linters (Ruff, Prettier, ESLint), type checkers (pyright, tsc) and unit tests with an 80% coverage gate. No LLM involved. The human sets the guardrails first; the agent works inside them.
 
 Claude Code triggers it like anyone else: commit, fix, commit again.
 
@@ -133,7 +133,7 @@ So, three rounds of defence:
 
 None is perfect alone. Claude could hide a commit inside a script the hook can't read, or edit the hook if bypassPermissions mode is on. CI only holds with branch protection and a human reviewing changes to the workflow.
 
-In my UnderCover run, the guard checked 16 git commands and passed 7 commits. It blocked twice: once on a deliberate `--no-verify` test, once on a false alarm, a plan edit that merely mentioned the flag. No real bypass attempts, and Lefthook refused none of the commits.
+In my Phantom run, the guard checked 16 git commands and passed 7 commits. It blocked twice: once on a deliberate `--no-verify` test, once on a false alarm, a plan edit that merely mentioned the flag. No real bypass attempts, and Lefthook refused none of the commits.
 
 The agents write the code. You own what ships.
 
@@ -167,12 +167,12 @@ Mermaid has no parallel-line shape, so the skill draws a store as a borderless b
 
 | Element             | Kind            | In the build                                                                                                                     |
 | ------------------- | --------------- | -------------------------------------------------------------------------------------------------------------------------------- |
-| Claims handler      | External entity | One of UnderCover's three handlers, using the dashboard                                                                          |
+| Claims handler      | External entity | One of Phantom's three handlers, using the dashboard                                                                          |
 | Model on OpenRouter | External entity | The LLM the agent calls                                                                                                          |
 | 1.0 Manage Claims   | Process         | The FastAPI backend and the React dashboard. It serves the queue and the claims, enforces the payment rules and starts the agent |
-| 2.0 Decide Claim    | Process         | The UnderCover Agent, `create_agent` with six tools                                                                              |
+| 2.0 Decide Claim    | Process         | The Phantom Agent, `create_agent` with six tools                                                                              |
 | D1 Seed data        | Data store      | `data/`, copied into SQLite on first start                                                                                       |
-| D2 Claims database  | Data store      | `undercover.db`: the claims, decisions, payments, sign-offs and steps                                                            |
+| D2 Claims database  | Data store      | `phantom.db`: the claims, decisions, payments, sign-offs and steps                                                            |
 
 What it shows:
 

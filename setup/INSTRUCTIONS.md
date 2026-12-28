@@ -48,12 +48,12 @@ git clone https://github.com/ed-donner/undercover
 
 Skip the `mkdir` if you already have a projects folder. Keep it out of folders that OneDrive or iCloud sync.
 
-Then choose **File**, **Open Folder** and pick the `undercover` folder. If VS Code asks whether you trust the authors, choose yes.
+Then choose **File**, **Open Folder** and pick the `phantom` folder. If VS Code asks whether you trust the authors, choose yes.
 
 ### Set up the environment
 
-1. In a terminal in the `undercover` folder, run `uv sync`. It installs Python and the packages in a `.venv` folder.
-2. Create a file called `.env` in the `undercover` folder with your OpenRouter key:
+1. In a terminal in the `phantom` folder, run `uv sync`. It installs Python and the packages in a `.venv` folder.
+2. Create a file called `.env` in the `phantom` folder with your OpenRouter key:
    ```
    OPENROUTER_API_KEY=sk-or-v1-...
    ```
@@ -77,7 +77,7 @@ Pick one of Claude Code, Codex or OpenCode. I use Claude Code.
 - PC: `irm https://claude.ai/install.ps1 | iex`
 - Mac: `curl -fsSL https://claude.ai/install.sh | bash`
 
-Run `claude` in the `undercover` folder and sign in with `/login`.
+Run `claude` in the `phantom` folder and sign in with `/login`.
 
 **Codex** comes with a ChatGPT plan such as Plus. Sign up at https://chatgpt.com, then:
 
@@ -102,7 +102,7 @@ On a Mac, if `npm i -g` fails with an EACCES permission error, run it again with
 
 ### Install the project's Node packages
 
-In a terminal in the `undercover` folder:
+In a terminal in the `phantom` folder:
 
 ```
 npm install
@@ -112,7 +112,7 @@ This installs the dashboard's packages, the git pre-commit hook and Playwright's
 
 ### Add the Playwright MCP server
 
-The Playwright MCP server lets the coding agent open the dashboard in a browser. Add it in the `undercover` folder:
+The Playwright MCP server lets the coding agent open the dashboard in a browser. Add it in the `phantom` folder:
 
 - Claude Code: `claude mcp add playwright -- npx -y @playwright/mcp@latest`, then `claude mcp list` to check it
 - Codex: `codex mcp add playwright -- npx -y @playwright/mcp@latest`
